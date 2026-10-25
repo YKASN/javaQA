@@ -1,0 +1,54 @@
+name: javaQA checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: javaqa-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      AGENT_BASE_URL: http://127.0.0.1:8000
+      ATTACHMENTS_ENABLED: 'false'
+      PYTHONPATH: ${{ github.workspace }};${{ github.workspace }}\agent;${{ github.workspace }}\toolset;${{ github.workspace }}\data-pipeline;${{ github.workspace }}\data-persistence
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Test Agent
+        working-directory: agent
+        run: python -m pytest
+      - name: Test retrieval, parsing and storage
+        run: python -m pytest toolset/tests data-pipeline/tests data-persistence/tests -q
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - name: Install Web dependencies
+        working-directory: frontend
+        run: pnpm install --frozen-lockfile
+      - name: Test Web
+        working-directory: frontend
+        run: pnpm test
+      - name: Typecheck Web
+        working-directory: frontend
+        run: pnpm exec vue-tsc -p tsconfig.app.json --noEmit
+      - name: Build Web with a disposable database
+        working-directory: frontend
+        run: |
+          $env:TURSO_DATABASE_URL = 'file:' + (Join-Path $env:RUNNER_TEMP 'javaqa-build.db').Replace('\','/')
+          pnpm build

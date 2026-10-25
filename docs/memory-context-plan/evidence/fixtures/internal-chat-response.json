@@ -1,0 +1,10 @@
+{
+  "response": {
+    "trace_id": "trace-fixture-1",
+    "status": "success",
+    "answer": "Answer.",
+    "message": "",
+    "citations": []
+  },
+  "memory_decision": {}
+}
