@@ -1,0 +1,33 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "PLAN-RERANK-20261025-V1",
+  "label": "Reranker 并发优化方案与学习说明 V1",
+  "kind": "optimization-plan",
+  "outcome": "planned",
+  "access_policy": "confluence_space_local",
+  "change": "提出边界内校验去重、线程与批大小实验、有界调度的分阶段方案；未实施",
+  "notes": "先给方案，本轮没有运行新性能测试，也没有已实现收益。两个配套文档已冻结；每项后续优化都沿用双文档要求。",
+  "previous_id": "PERF-20261025-009",
+  "recorded_at_utc": "2026-10-25T10:58:44.141505+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/reranker-plan-20261025-v1",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/RERANK-20261025-V1/plan.md",
+    "docs/optimizations/RERANK-20261025-V1/learning.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/reranker-plan-20261025-v1/planning-evidence.json": "209f875e1bccdba3c0f65629d3bd10cdbee489d81e284617c22ea3800a5d1b96",
+    "docs/optimizations/RERANK-20261025-V1/plan.md": "57288a561831ea54d73ababeb5c773adb65b354e6f90a54219dfd27320c782b0",
+    "docs/optimizations/RERANK-20261025-V1/learning.md": "50dae1fc3a5485faed25cdb1a971d3111e33ce6aaf745c635ce7d12a775eb44e"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/PLAN-RERANK-20261025-V1.zip",
+    "sha256": "3c882ad7244b8ddfdcec30e60e9056042e38c6b63a3668c4af6d487a20257321"
+  }
+}

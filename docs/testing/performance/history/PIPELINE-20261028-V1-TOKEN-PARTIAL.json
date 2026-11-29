@@ -1,0 +1,60 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "PIPELINE-20261028-V1-TOKEN-PARTIAL",
+  "label": "分词诊断开关：部分实施",
+  "kind": "implementation-unverified",
+  "outcome": "incomplete",
+  "access_policy": "confluence_space_local",
+  "change": "Make duplicate token-length diagnostics opt-in; remaining permission and pipeline changes outstanding",
+  "notes": "No tests or performance runs; original plan superseded where inconsistent with user requirements.",
+  "previous_id": "PIPELINE-20261028-V1-PARTIAL",
+  "recorded_at_utc": "2026-10-28T03:14:21.391398+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/pipeline-20261028-v1-token-partial",
+  "source_revisions": [
+    {
+      "commit": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "dirty": true,
+      "source_sha256": "7009b2bed437424f28515a5e747be9ba40d06bd881957c7944ae3f90e0b26724"
+    }
+  ],
+  "runs": [
+    {
+      "name": "pipeline-20261028-v1-token-partial",
+      "selected": true,
+      "workload": {
+        "type": "partial-implementation",
+        "requests": 0
+      },
+      "source_sha256": "7009b2bed437424f28515a5e747be9ba40d06bd881957c7944ae3f90e0b26724",
+      "questions_sha256": null,
+      "comparability": null,
+      "requests": 0,
+      "successes": 0,
+      "p95_ms": null,
+      "successful_rps": null,
+      "gate_failures": [
+        "partial_implementation_not_tested"
+      ]
+    }
+  ],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/PIPELINE-20261028-V1/plan.md",
+    "docs/optimizations/PIPELINE-20261028-V1/learning.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/pipeline-20261028-v1-token-partial/change.txt": "9b1ce8adda9506745d35f6c9d8effa2087133120bc049409d63272479b1d88b7",
+    "artifacts/performance/pipeline-20261028-v1-token-partial/manifest.json": "9ade4cb04743470c4f5e35e8bc94908a0fccccdccb82f0ef87ce77072f540f68",
+    "artifacts/performance/pipeline-20261028-v1-token-partial/summary.json": "2681e204a107cdfafb61609410353ba98c3e423250ea2f4fa49dc95fa04f479a",
+    "docs/optimizations/PIPELINE-20261028-V1/plan.md": "5b13c01b5fcf8c9763c9ec2dd3b6b37ebe58928a3f9bd7cfd939293dc904a2d0",
+    "docs/optimizations/PIPELINE-20261028-V1/learning.md": "b2fa93717b61503a42b5be572fad557ef222ce554d4fc9a90a6fbaf22088d1cd"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/PIPELINE-20261028-V1-TOKEN-PARTIAL.zip",
+    "sha256": "37bea189e36c20e9983599546f13f4c2b1cf21601d135587bdd70148ef4f3fe5"
+  }
+}

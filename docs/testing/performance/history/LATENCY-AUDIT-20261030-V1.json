@@ -1,0 +1,35 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "LATENCY-AUDIT-20261030-V1",
+  "label": "Historical online P95 regression diagnosis",
+  "kind": "diagnostic",
+  "outcome": "incomplete",
+  "access_policy": "confluence_space_local",
+  "change": "Recomputed V4/V5 request spans; controlled actual BM25 cache-cardinality replay; no runtime changes",
+  "notes": "Historical evidence only. Confirmed retrieval regression and eight-entry per-user cache thrash under controlled ten-user replay; actual historical rebuild rate and MQ causality unmeasured. No new load test or speedup claim.",
+  "previous_id": "ASYNC-DOCUMENT-20261029-V5",
+  "recorded_at_utc": "2026-10-30T02:19:01.855985+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/LATENCY-AUDIT-20261030-V1",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/LATENCY-AUDIT-20261030-V1/plan.md",
+    "docs/optimizations/LATENCY-AUDIT-20261030-V1/learning.md",
+    "docs/optimizations/LATENCY-AUDIT-20261030-V1/results.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/LATENCY-AUDIT-20261030-V1/audit.json": "34151b779b6054c90197cdc0d374b38a29dcb32dd7b6dc6a60044f30444e3356",
+    "docs/optimizations/LATENCY-AUDIT-20261030-V1/plan.md": "f5fdcb0549c40056c020a7c2883c456dd5165ad7c44d4d8b279a1a34098c2fec",
+    "docs/optimizations/LATENCY-AUDIT-20261030-V1/learning.md": "cfe0ada53a3935eb43f16762532515ae606c7de0ddb30296625f1165b04dbc6e",
+    "docs/optimizations/LATENCY-AUDIT-20261030-V1/results.md": "c3577a700123f0a74f4eaf9aa0117207cedcb4da61aeb3a5e0786d10f1a18eb9"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/LATENCY-AUDIT-20261030-V1.zip",
+    "sha256": "c3d367a025e7771d91fbab1a39b9a069f5b6c583928d7c77f397908fe24fd07d"
+  }
+}

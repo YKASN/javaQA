@@ -1,3 +1,4 @@
+from runtime_support.performance import observe, span, count
 import json
 import logging
 import math
@@ -6,13 +7,13 @@ import re
 import time
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
-from data_persistence.vector import matches_filters, normalize_filters
+from backend_data.vectors import matches_filters, normalize_filters
 from .base_tool import BaseTool
 from .evidence_metadata import chunk_metadata, source_metadata
 from retrieval.reranker import candidate_count, enabled as rerank_enabled, rerank
-from data_persistence.content_cache import (current_actor,enabled as cache_enabled,
+from runtime_support.content_cache import (current_actor,enabled as cache_enabled,
     get_or_load,file_stamp,load_projection,skip_write,projection_scope)
-from data_persistence.static_resources import resource,RETRIEVAL_RULES,RETRIEVAL_CONSTANTS
+from runtime_support.static_resources import resource,RETRIEVAL_RULES,RETRIEVAL_CONSTANTS
 
 
 logging.getLogger(__name__).addHandler(logging.NullHandler())
@@ -211,7 +212,7 @@ class SearchTool(BaseTool):
         min_score: float = 0.0,
         rrf_k: int = 60,
     ):
-        from data_persistence.documents import resolve_documents_dir
+        from backend_data.documents import resolve_documents_dir
 
         default_documents_dir = resolve_documents_dir()
         self.documents_dir = (
@@ -228,16 +229,20 @@ class SearchTool(BaseTool):
 
         self._milvus_store = None
         self._bm25_index = None
+        self._java_persistence = documents_dir is None and backend is None
 
     @property
     def milvus_store(self):
         if self._milvus_store is None:
-            from data_persistence.vector import MilvusStore
+            from backend_data.vectors import MilvusStore
             self._milvus_store = MilvusStore()
         return self._milvus_store
 
     @property
     def bm25_index(self):
+        if self._java_persistence and self._bm25_index is None:
+            from backend_data.lexical import index
+            return index()
         if self._bm25_index is None:
             from retrieval.bm25_index import BM25Index
             if self.bm25_path.exists():
@@ -363,7 +368,7 @@ class SearchTool(BaseTool):
             results = self._normalize_results(raw_results, filters, float(min_score))
             results = self._rank_results(query, results, top_k)
         except Exception as exc:
-            if getattr(exc, "source_access_failure", False):
+            if getattr(exc, "source_access_failure", False) or getattr(exc, "retrieval_control_failure", False):
                 raise
             latency_ms = int((time.perf_counter() - started) * 1000)
             self._log(trace, mode, top_k, 0, latency_ms, [])
@@ -385,6 +390,7 @@ class SearchTool(BaseTool):
         return results
 
     @projection_scope()
+    @observe('retrieval.search')
     def search_direct(self, query: str, top_k: int = 5, mode: str = "hybrid",
                       filters: Optional[Dict] = None, min_score: float = 0.0,
                       trace_id: Optional[str] = None) -> List[Dict]:
@@ -398,7 +404,7 @@ class SearchTool(BaseTool):
             rows = self._rank_results(query, self._normalize_results(raw, filters, float(min_score)), top_k)
             rows = self._with_context(rows, filters)
         except Exception as exc:
-            if getattr(exc, "source_access_failure", False):
+            if getattr(exc, "source_access_failure", False) or getattr(exc, "retrieval_control_failure", False):
                 raise
             self._log(trace_id or "-", mode, top_k, 0, int((time.perf_counter() - started) * 1000), [])
             raise RetrievalError("retrieval_error: direct search failed") from exc
@@ -406,37 +412,26 @@ class SearchTool(BaseTool):
                   [row["score"] for row in rows[:5]])
         return rows
 
+    @observe('retrieval.ranking')
     def _rank_results(self, query, rows, top_k):
-        if rerank_enabled():
-            # A stale vector hit must not become an input to a semantic model
-            # before it has matched a current authoritative source chunk.
-            trusted = [row for row in rows if row.get('read_status') == 'original_excerpt_loaded']
-            if len(trusted) != len(rows):
-                self.logger.warning('RERANK_UNTRUSTED_HITS_EXCLUDED count=%d', len(rows)-len(trusted))
-            rows = trusted
         return rerank(query, rows, top_k)
 
+    @observe('retrieval.context')
     def _with_context(self, rows, filters):
         from retrieval.context import attach_context
-        documents = {}
         def lookup(parent, neighbor_id):
-            doc_id = parent['doc_id']
-            if doc_id not in documents:
-                documents[doc_id] = self._load_document_meta(doc_id)
-            document = documents[doc_id]
-            for chunk in document.get('chunks') or []:
-                if chunk.get('chunk_id') == neighbor_id:
-                    raw = {'doc_id':doc_id, 'chunk_index':chunk['index'],
-                           'chunk_text':chunk.get('text') or '', 'score':parent['score']}
-                    normalized = self._normalize_results([raw], filters, 0)
-                    return normalized[0] if normalized else None
-            return None
+            reader=getattr(self.bm25_index, 'chunk_by_id', None)
+            raw=reader(parent['doc_id'], neighbor_id) if callable(reader) else None
+            if raw is None:return None
+            normalized=self._normalize_results([{**raw, 'score':parent['score']}], filters, 0)
+            return normalized[0] if normalized else None
         return attach_context(rows, lookup)
 
     def _focus_scoped_section(self, query: str, doc_id: str, raw: List[Dict], top_k: int) -> List[Dict]:
         """Keep the relevant section together after selecting one authorized page."""
-        document = self._load_document_meta(doc_id)
-        chunks = document.get("chunks") or []
+        reader=getattr(self.bm25_index, 'document_chunks', None)
+        chunks=reader(doc_id) if callable(reader) else []
+        document={'title':next((row.get('title') for row in chunks if row.get('title')), '')}
         sections: Dict[str, List[Dict]] = {}
         for chunk in chunks:
             if not isinstance(chunk, dict):
@@ -491,13 +486,22 @@ class SearchTool(BaseTool):
         selected = {(str(row.get("doc_id")), row.get("chunk_index")) for row in focused}
         return (focused + [row for row in raw if (str(row.get("doc_id")), row.get("chunk_index")) not in selected])[:top_k]
 
+    def _scope_titles(self, doc_ids: list[str]) -> dict[str, str]:
+        # Refinement must not reintroduce a full JSON scan after Java scope
+        # resolution. Missing title-index metadata only disables this heuristic;
+        # the original authorized filter remains mandatory.
+        if not self._java_persistence and self._bm25_index is None and not self.bm25_path.exists():
+            return {}
+        reader = getattr(self.bm25_index, 'document_titles', None)
+        return reader(doc_ids) if callable(reader) else {}
+
     def _narrow_named_scope(self, query: str, filters: Dict) -> Dict:
         """Match a full document title only within the caller's authorized allowlist."""
         allowed = filters.get("doc_ids") or []
         if len(allowed) < 2:
             return filters
         from tool_layer.document_matching import named_document_ids
-        matching = named_document_ids(query, [{"doc_id": i, "title": self._load_document_meta(i).get("title", "")} for i in allowed])
+        matching = named_document_ids(query, [{"doc_id": i, "title": title} for i, title in self._scope_titles(allowed).items()])
         return {**filters, "doc_ids": matching} if matching else filters
 
     def _narrow_week_scope(self, query: str, filters: Dict) -> Dict:
@@ -507,7 +511,7 @@ class SearchTool(BaseTool):
         if len(weeks) != 1 or len(allowed) < 2:
             return filters
         week = next(iter(weeks)).casefold()
-        matching = [doc_id for doc_id in allowed if week in str(self._load_document_meta(doc_id).get("title", "")).casefold()]
+        matching = [doc_id for doc_id, title in self._scope_titles(allowed).items() if week in title.casefold()]
         return {**filters, "doc_ids": matching} if matching else filters
 
     def _narrow_dated_scope(self, query: str, filters: Dict) -> Dict:
@@ -527,8 +531,7 @@ class SearchTool(BaseTool):
             return filters
         year, month, day = next(iter(dates))
         matching = []
-        for doc_id in allowed:
-            title = str(self._load_document_meta(doc_id).get("title", ""))
+        for doc_id, title in self._scope_titles(allowed).items():
             title_dates = re.findall(r"(?<!\d)(\d{4})[-_/ +](\d{1,2})[-_/ +](\d{1,2})(?!\d)", title)
             if any(int(m) == month and int(d) == day and (not year or int(y) == year) for y, m, d in title_dates):
                 matching.append(doc_id)
@@ -549,6 +552,11 @@ class SearchTool(BaseTool):
         if isinstance(ids,str):ids=[ids]
         if not actor or not isinstance(ids,list) or not ids or len(ids)>5000:return None
         if self.backend is not None and not getattr(self.backend,'cache_identity',None):return None
+        if self._java_persistence:
+            from backend_data.client import request
+            revision=request('GET','/internal/python/data/revision',params={'user_id':actor})['revision']
+            return {'actor':actor,'query':query,'top_k':top_k,'mode':mode,'filters':filters,
+                    'index_revision':revision,'rrf_k':self.rrf_k,'backend':'java-persistence-v1'}
         stamps=[]
         for doc_id in sorted(set(ids)):
             if not isinstance(doc_id,str) or any(char in doc_id for char in ('/', '\\', ':')) or doc_id in {'.','..'}:return None
@@ -560,6 +568,7 @@ class SearchTool(BaseTool):
                 'ranking_constants':resource('retrieval.constants',RETRIEVAL_CONSTANTS,'constants') if mode=='hybrid' else None,
                 'backend':getattr(self.backend,'cache_identity','milvus-bm25')}
 
+    @observe('retrieval.candidates')
     def _search_uncached(self, query: str, top_k: int, mode: str, filters: Dict) -> List[Dict]:
         # 空白名单短路：doc_ids 显式为空列表表示用户无可访问文件，直接返回空结果。
         if self._has_empty_doc_id_allowlist(filters):
@@ -578,6 +587,8 @@ class SearchTool(BaseTool):
         try:
             vector_rows = self._vector_search(query, candidate_limit, filters)
         except Exception as e:
+            if getattr(e, "source_access_failure", False) or getattr(e, "retrieval_control_failure", False):
+                raise
             skip_write()  # Do not keep a degraded fallback after recovery.
             self.logger.warning(f"Vector search failed, falling back to BM25: {e}")
 
@@ -604,17 +615,20 @@ class SearchTool(BaseTool):
                 return isinstance(value, (list, tuple, set)) and len(value) == 0
         return False
 
+    @observe('retrieval.vector')
     def _vector_search(self, query: str, top_k: int, filters: Dict) -> List[Dict]:
-        from pipeline.indexing.embedder import embed_texts
+        from retrieval.embedding_runtime import embed_query
 
-        query_vector = embed_texts([query])[0]
+        with span("retrieval.embedding"):
+            query_vector = embed_query(query)
 
         try:
-            hits = self.milvus_store.search_similar(
-                query_vector=query_vector,
-                top_k=top_k,
-                filters=filters,
-            )
+            with span("retrieval.milvus"):
+                hits = self.milvus_store.search_similar(
+                    query_vector=query_vector,
+                    top_k=top_k,
+                    filters=filters,
+                )
         except Exception as e:
             raise RetrievalError(f"milvus_search_failed: {e}") from e
 
@@ -622,6 +636,7 @@ class SearchTool(BaseTool):
         for hit in hits:
             entity = hit.entity
             row = {
+                "chunk_id": entity.get("chunk_id"),
                 "doc_id": entity.get("doc_id"),
                 "chunk_index": entity.get("chunk_index"),
                 "chunk_text": entity.get("chunk_text") or entity.get("text") or "",
@@ -652,6 +667,7 @@ class SearchTool(BaseTool):
 
         return rows
 
+    @observe('retrieval.bm25')
     def _bm25_search(self, query: str, top_k: int, filters: Dict) -> List[Dict]:
         try:
             hits = self.bm25_index.search(query, top_k=top_k, filters=filters)
@@ -663,6 +679,7 @@ class SearchTool(BaseTool):
             doc_id = hit.get("doc_id")
             chunk_index = hit.get("chunk_index")
             row = {
+                **hit,
                 "doc_id": doc_id,
                 "chunk_index": chunk_index,
                 "chunk_text": hit.get("chunk_text", hit.get("text")),
@@ -671,8 +688,7 @@ class SearchTool(BaseTool):
                 "bm25_score": hit.get("score", 0.0),
             }
 
-            doc_meta = self._load_document_meta(str(doc_id))
-            if not _matches_filters(row, filters, doc_meta):
+            if not _matches_filters(row, filters):
                 continue
             if re.fullmatch(r"(?:表格|Table)[:：]\s*[^\n]+", str(row['chunk_text']).strip(), re.I):
                 continue
@@ -712,6 +728,7 @@ class SearchTool(BaseTool):
         except (TypeError, ValueError) as exc:
             raise RetrievalParameterError("invalid_min_score: min_score must be numeric") from exc
 
+    @observe('retrieval.normalize')
     def _normalize_results(self, raw_results: List[Dict], filters: Dict, min_score: float) -> List[Dict]:
         if not raw_results:
             return []
@@ -730,22 +747,16 @@ class SearchTool(BaseTool):
             doc_id = str(doc_id)
             chunk_index = int(chunk_index)
 
-            doc_meta = self._load_document_meta(doc_id)
-            if doc_meta.get("active_version", True) is not True:
+            if not _matches_filters(item, filters):
                 continue
-            if not _matches_filters(item, filters, doc_meta):
-                continue
-
             if float(score) < min_score:
                 continue
-
-            title = item.get("title") or doc_meta.get("title") or doc_id
-            source_url = item.get("source_url") or doc_meta.get("source_url") or ""
-            provenance = self._read_provenance(doc_meta, chunk_index, str(chunk_text))
-
+            from .indexed_chunk import indexed_chunk
+            provenance = indexed_chunk({**item, "doc_id":doc_id, "chunk_index":chunk_index, "chunk_text":str(chunk_text)})
+            title = item.get("title") or doc_id
+            source_url = item.get("source_url") or ""
             normalized.append(
                 {
-                    **source_metadata(doc_meta),
                     **provenance,
                     "doc_id": doc_id,
                     "chunk_id": provenance.get("locator", {}).get("chunk_id") if provenance.get("locator") else item.get("chunk_id") or f"{doc_id}::chunk_{chunk_index}",
@@ -762,44 +773,11 @@ class SearchTool(BaseTool):
         normalized.sort(key=lambda row: row["score"], reverse=True)
         return normalized
 
-    @staticmethod
-    def _read_provenance(document: Dict, chunk_index: int, text: str) -> Dict:
-        for chunk in document.get("chunks") or []:
-            if not isinstance(chunk, dict):
-                continue
-            try:
-                matches_index = int(chunk.get("index", -1)) == chunk_index
-            except (TypeError, ValueError):
-                continue
-            if matches_index and str(chunk.get("text") or chunk.get("chunk_text") or "") == text:
-                # Geometry comes from the current authoritative projection,
-                # after the hit's exact text has matched, never from stale vectors.
-                metadata = chunk.get("metadata")
-                metadata = dict(metadata) if isinstance(metadata, dict) else {}
-                metadata.update({
-                    "source": chunk.get("source"),
-                    "source_pages": chunk.get("source_pages", []),
-                    "section_path": chunk.get("section_path", []),
-                    "index_text": chunk.get("index_text") or text,
-                    "page_regions": chunk.get("page_regions", []),
-                })
-                bbox = _bbox_list(chunk.get("bbox"))
-                return {
-                    **chunk_metadata(document, chunk),
-                    "chunk_type": chunk.get("chunk_type", "text"),
-                    "block_id": chunk.get("block_id", ""),
-                    "table_id": chunk.get("table_id", ""),
-                    "page_number": chunk.get("page_number"),
-                    "page_regions": _page_regions_from_provenance(
-                        chunk.get("page_number"),
-                        json.dumps(bbox) if bbox else "",
-                        json.dumps(metadata),
-                    ),
-                    "source_pages": chunk.get("source_pages", []),
-                }
-        return {"read_status": "retrieval_hit", "evidence_ref": None, "locator": None}
-
+    @observe('retrieval.document_load')
     def _load_document_meta(self, doc_id: str) -> Dict:
+        if self._java_persistence:
+            from backend_data.documents import load_document
+            return load_document(doc_id) or {}
         if not doc_id or doc_id in {".", ".."} or any(char in doc_id for char in ("/", "\\", ":")):
             return {}
         path = self.documents_dir / f"{doc_id}.json"

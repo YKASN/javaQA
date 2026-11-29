@@ -66,6 +66,10 @@ class ObservedLLM(BaseLLM):
         self.llm = llm
         self.stage = stage
 
+    def prepare_chat_payload(self, messages, tools=None, **kwargs):
+        """Pure preparation is not a model call and must not count as one."""
+        return self.llm.prepare_chat_payload(messages, tools=tools, **kwargs)
+
     def generate(self, prompt: str) -> str:
         from agent.service.access_guard import check_model_access
         check_model_access()

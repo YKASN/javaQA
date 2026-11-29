@@ -1,0 +1,24 @@
+# Independent durable quota ledger. Never share the disposable cache's eviction policy.
+name: javaqa-model-quota
+services:
+  quota-redis:
+    labels:
+      io.javaqa.model-quota: "true"
+    image: redis@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499
+    ports:
+      - "127.0.0.1:${MODEL_QUOTA_REDIS_PORT:-16380}:6379"
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf", "--requirepass", "${MODEL_QUOTA_REDIS_PASSWORD:?Set a private quota Redis password}"]
+    environment:
+      MODEL_QUOTA_REDIS_PASSWORD: ${MODEL_QUOTA_REDIS_PASSWORD:?Set a private quota Redis password}
+    volumes:
+      - ./model-quota-redis.conf:/usr/local/etc/redis/redis.conf:ro
+      - quota-data:/data
+    mem_limit: 768m
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$MODEL_QUOTA_REDIS_PASSWORD\" redis-cli ping"]
+      interval: 5s
+      timeout: 2s
+      retries: 5
+volumes:
+  quota-data:

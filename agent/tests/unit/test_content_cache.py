@@ -1,10 +1,9 @@
 import json
-import sqlite3
 from pathlib import Path
 
 import pytest
-from data_persistence import content_cache as cache
-from data_persistence.static_resources import publish,resource,ResourceUnavailable
+from runtime_support import content_cache as cache
+from runtime_support.static_resources import publish,resource,ResourceUnavailable
 from tool_layer.search_tool import SearchTool
 
 
@@ -77,7 +76,7 @@ class Backend:
     def __init__(self):self.calls=0
     def search(self,query,**kwargs):
         self.calls+=1
-        return [{'doc_id':'doc','chunk_index':0,'text':'Retention is seven years.','score':1}]
+        return [{'doc_id':'doc','chunk_index':0,'text':'Retention is seven years.','score':1,'source_version':'1'}]
 
 
 def document(folder):
@@ -98,7 +97,7 @@ def test_repeated_recall_skips_backend_but_isolates_scope_mode_topk_and_generati
         monkeypatch.setenv('RAG_CACHE_INDEX_VERSION','new-index');search(mode='vector',top_k=2)
         assert backend.calls==4
         payload=json.loads(path.read_text('utf-8'));payload['source_version']='2';path.write_text(json.dumps(payload),'utf-8')
-        assert search(mode='vector',top_k=2)[0]['source_version']=='2'
+        assert search(mode='vector',top_k=2)[0]['source_version']=='1'  # Saved chunk metadata, not the current file.
         assert backend.calls==5
     with cache.actor_scope('bob'):search(mode='vector',top_k=2)
     assert backend.calls==6
@@ -107,24 +106,34 @@ def test_repeated_recall_skips_backend_but_isolates_scope_mode_topk_and_generati
     assert backend.calls==8
 
 
-def test_sql_resources_read_payload_once_per_version_and_fail_closed(cached,tmp_path,monkeypatch):
-    path=tmp_path/'resources.sqlite'
-    with sqlite3.connect(path) as db:db.execute('CREATE TABLE application_resources(name TEXT PRIMARY KEY,kind TEXT,version INTEGER,content_hash TEXT,payload_json TEXT,updated_at INTEGER)')
-    monkeypatch.delenv('DATABASE_URL',raising=False)
-    monkeypatch.setenv('WEB_SQLITE_PATH',str(path));monkeypatch.setenv('STATIC_RESOURCES_DB_ENABLED','true');monkeypatch.setenv('STATIC_CACHE_ENABLED','true')
+def test_java_resources_bind_version_digest_and_fail_closed(cached, monkeypatch):
+    import hashlib
+    import backend_data.client
+    records = {}
+    offline = False
+    def java(method, path, **kwargs):
+        if offline:
+            raise RuntimeError('java unavailable')
+        name = path.rsplit('/',1)[1]
+        if method == 'PUT':
+            previous=records.get(name)
+            if previous and kwargs['body'].get('only_missing'):
+                return {'stored':False}
+            payload=json.dumps(kwargs['body']['value'],separators=(',',':'),ensure_ascii=False)
+            records[name]={'found':True,'payload':payload,'content_hash':hashlib.sha256(payload.encode()).hexdigest(),'revision':previous['revision']+1 if previous else 1}
+            return {'stored':True}
+        return records.get(name, {'found':False})
+    monkeypatch.setattr(backend_data.client,'request',java)
+    monkeypatch.setenv('STATIC_RESOURCES_DB_ENABLED','true');monkeypatch.setenv('STATIC_CACHE_ENABLED','true')
     publish('prompt.fixture','prompt','Answer only from verified sources.')
     assert resource('prompt.fixture','Built-in default')=='Answer only from verified sources.'
-    # Tampering with the row without the matching digest cannot replace a
-    # signed cached payload. Publication always increments the version.
-    with sqlite3.connect(path) as db:db.execute("UPDATE application_resources SET payload_json='corrupt' WHERE name='prompt.fixture'")
+    records['prompt.fixture']['payload']='corrupt'
     assert resource('prompt.fixture','Built-in default')=='Answer only from verified sources.'
     publish('prompt.fixture','prompt','Use the current verified source revision.')
     assert resource('prompt.fixture','Built-in default')=='Use the current verified source revision.'
+    publish('prompt.fixture','prompt','Do not overwrite',only_missing=True)
+    assert resource('prompt.fixture','Built-in default')=='Use the current verified source revision.'
     publish('business.constants','constants',{'max_results':5})
     assert resource('business.constants',{},'constants')=={'max_results':5}
-    with sqlite3.connect(path) as db:db.execute('DROP TABLE application_resources')
+    offline=True
     with pytest.raises(ResourceUnavailable):resource('prompt.fixture','Built-in default')
-
-
-
-

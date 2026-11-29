@@ -1,0 +1,33 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "SOURCE-DIFF-20261027-V1-CORRECTION",
+  "label": "重排缓存移除与租用版本的差异清单校正",
+  "kind": "metadata-correction",
+  "outcome": "corrected-diff-only-runtime-still-unverified",
+  "access_policy": "confluence_space_local",
+  "change": "修正差异工具漏选agent/requirements.txt造成的假新增；实际源码及整体指纹不变，正确变更路径数19与3",
+  "notes": "只校正附属差异清单，不修改原始归档、源码指纹、性能成绩或未测试状态。0运行请求。",
+  "previous_id": "RERANK-LEASE-20261027-V1",
+  "recorded_at_utc": "2026-10-27T14:30:55.294359+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/source-diff-20261027-v1-correction",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/testing/performance/source-diff-correction-20261027.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/source-diff-20261027-v1-correction/corrected-diffs.json": "b2076734ad6cf4650494e111f95e0ad717139b26851a60f8d27b21e30722c636",
+    "artifacts/performance/source-diff-20261027-v1-correction/REMOVE-RANK-CACHE-20261027-V1.patch.txt": "465cbe6f9c28a46fc26ea9f219501a3551f82c7f416a67019b64ad4d962032d7",
+    "artifacts/performance/source-diff-20261027-v1-correction/RERANK-LEASE-20261027-V1.patch.txt": "bc37d0c3dbd7f5a39aacc7a2db5287f028e0919ce7c4813085df7f5180d36a9f",
+    "docs/testing/performance/source-diff-correction-20261027.md": "a6ab09ce29f102ecf07656ba5b7b07de6b09145392acedeb20a19fc49e7c2761"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/SOURCE-DIFF-20261027-V1-CORRECTION.zip",
+    "sha256": "97880b9a13da002926676456ff7a5f4215f5df257397a0fdf6f2bf881c0c0ab6"
+  }
+}

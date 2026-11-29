@@ -1,0 +1,145 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "RUN-20261027T081348870564Z",
+  "label": "JMeter / r1-compute-0.5",
+  "kind": "jmeter-run",
+  "outcome": "passed",
+  "access_policy": "confluence_space_local",
+  "change": "Automatic capture of completed JMeter run",
+  "notes": "Single-run gates only; fixture/real-data classification, expected negatives and formal acceptance belong to the linked version report.",
+  "previous_id": null,
+  "recorded_at_utc": "2026-10-27T08:13:49.000800+00:00",
+  "first_recorded_run_at_utc": "2026-10-27T08:10:44.482585+00:00",
+  "artifact_directory": "artifacts/performance/rerank-gpu-20261027-v1-compute/screen-cpu-c1-t4-b8/r1-compute-0.5",
+  "source_revisions": [
+    {
+      "commit": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "dirty": true,
+      "source_sha256": "5d6c291beb1d9740911df475e530cbe2fc39ca6e85a28f7369801d24d0151017"
+    }
+  ],
+  "runs": [
+    {
+      "name": "r1-compute-0.5",
+      "selected": true,
+      "workload": {
+        "model": "arrival",
+        "users": 30,
+        "loops": 2,
+        "ramp_seconds": 0,
+        "rate": 0.5,
+        "duration_seconds": 60,
+        "drain_seconds": 60,
+        "arrival_seed": 42,
+        "warmup": 0,
+        "top_k": 5,
+        "weight_mode": "fast",
+        "access_policy": "confluence_space_local",
+        "allow_admission_rejections": true,
+        "employee_pattern": "balanced",
+        "track": "retrieval",
+        "identity_mode": "independent",
+        "identity_topology_sha256": "bda96cdc21dafa1e3c6cc3451fe50971eaeeed403ea11ea0f2faf4757112bc91",
+        "stages": [
+          {
+            "name": "steady",
+            "rate": 0.5,
+            "seconds": 60
+          }
+        ]
+      },
+      "source_sha256": "5d6c291beb1d9740911df475e530cbe2fc39ca6e85a28f7369801d24d0151017",
+      "questions_sha256": "ef6cd7c89ed9c9790ae38eda3711871b6267e18b8418c90eafc0142dd322f145",
+      "comparability": {
+        "engine": "Apache JMeter",
+        "jmeter_version": "5.6.3",
+        "java_runtime": "java version \"21.0.11\" 2026-04-21 LTS\nJava(TM) SE Runtime Environment (build 21.0.11+9-LTS-211)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.11+9-LTS-211, mixed mode, sharing)",
+        "jmeter_heap": "-Xms256m -Xmx1g",
+        "simulator": {
+          "status": "ok",
+          "profile": "simulated-generation",
+          "min_delay_seconds": 3.0,
+          "max_delay_seconds": 4.0,
+          "max_inflight": 1000,
+          "response_chars": 256
+        },
+        "machine": {
+          "system": "Windows",
+          "architecture": "AMD64",
+          "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+          "logical_cpus": 24
+        },
+        "workload": {
+          "model": "arrival",
+          "users": 30,
+          "loops": 2,
+          "ramp_seconds": 0,
+          "rate": 0.5,
+          "duration_seconds": 60,
+          "drain_seconds": 60,
+          "arrival_seed": 42,
+          "warmup": 0,
+          "top_k": 5,
+          "weight_mode": "fast",
+          "access_policy": "confluence_space_local",
+          "allow_admission_rejections": true,
+          "employee_pattern": "balanced",
+          "track": "retrieval",
+          "identity_mode": "independent",
+          "identity_topology_sha256": "bda96cdc21dafa1e3c6cc3451fe50971eaeeed403ea11ea0f2faf4757112bc91",
+          "stages": [
+            {
+              "name": "steady",
+              "rate": 0.5,
+              "seconds": 60
+            }
+          ]
+        },
+        "questions_sha256": "ef6cd7c89ed9c9790ae38eda3711871b6267e18b8418c90eafc0142dd322f145",
+        "environment_id": "javaqa-real-85docs-771chunks-30-employees-compute-screen-v3",
+        "auth_mode": "independent",
+        "contract": "performance-only-json-v1",
+        "plan_files": {
+          "arrival.jmx": "a6807ae54a9807388339961c7badefbe3d0e490a701cd29a05ff9f16563cdb56",
+          "check_chat.groovy": "2e8e888d9b9c8ab4446c0809b08dc202467a64b976b8eaa8f148039f1e903cba",
+          "check_probe.groovy": "1d4e4074f9531c3e69079feedb9aeadb6cd2daaf5ff399b2d6c250638185acc0",
+          "check_setup.groovy": "9733cb7e14a5cb807529c6b4e2a279ebc6f45e0817cc3f28361cde24ee4188c8",
+          "closed.jmx": "5e96bc7aad059cdaaac692e5d9789265af7485c606ddf6c07f7326288e5589a4",
+          "enterprise-arrival-chat-read.jmx": "198c67cbd28ed3639e999da528e240bb09ade41e2b409f332073448ec15069f0",
+          "enterprise-arrival-retrieval.jmx": "0664fc73201271bf7e45bd96b8aa0f2edd58415cedd1b2a3d404d267e6ffae38",
+          "enterprise-burst-chat-read.jmx": "198c67cbd28ed3639e999da528e240bb09ade41e2b409f332073448ec15069f0",
+          "enterprise-burst-retrieval.jmx": "0664fc73201271bf7e45bd96b8aa0f2edd58415cedd1b2a3d404d267e6ffae38",
+          "enterprise-closed-chat-read.jmx": "b68dc2543e9c70083746ac4d432a84d6091a8de9bab76c9924a78a7c88a25243",
+          "enterprise-closed-retrieval.jmx": "a0674e1d9228c6321686c294e2230582587754d69237eda6632dc754c7cb99c1",
+          "load_clock.groovy": "d2a2675edb8a351fa7ab3c6ad441ffcf801a9dfa25720934c5626ed62088ae07",
+          "prepare_probe.groovy": "d1bfad4f9c29df49cebf9dfa5b87b3cdad62b459df0ebc901f06c326f6be3de4",
+          "prepare_setup.groovy": "53393879d147b183fa86dfdc3c8636d476db27442eed63390fe5a2c9633bb8c1"
+        }
+      },
+      "requests": 30,
+      "successes": 30,
+      "p95_ms": 14949.0,
+      "successful_rps": 0.451,
+      "gate_failures": []
+    }
+  ],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 30,
+  "accepted_successes": 30,
+  "reports": [],
+  "file_hashes": {
+    "artifacts/performance/rerank-gpu-20261027-v1-compute/screen-cpu-c1-t4-b8/r1-compute-0.5/console.log": "c6f257a452153a0ccb5502e442862cfc5f7b80a9bd3dbe595f7f40c45fd389eb",
+    "artifacts/performance/rerank-gpu-20261027-v1-compute/screen-cpu-c1-t4-b8/r1-compute-0.5/dashboard-jmeter.log": "0ff9503171269a804e2f2bc77afe7af32d4802d5e83f45701872524a5c1de83f",
+    "artifacts/performance/rerank-gpu-20261027-v1-compute/screen-cpu-c1-t4-b8/r1-compute-0.5/dashboard.log": "53c9a5bec33acd10c70cff8eaa2550cbb66838c8e74cddcce0a238d2d86d450f",
+    "artifacts/performance/rerank-gpu-20261027-v1-compute/screen-cpu-c1-t4-b8/r1-compute-0.5/jmeter.log": "d64b9f8b6d0f9c10cd0c5ef06b92a051c75b841cb8fa9bee4f55ac24cfc00bdc",
+    "artifacts/performance/rerank-gpu-20261027-v1-compute/screen-cpu-c1-t4-b8/r1-compute-0.5/manifest.json": "1e9190a0898116444405229d34e33abea78f207ecbacc97d0c000a9ce61c0683",
+    "artifacts/performance/rerank-gpu-20261027-v1-compute/screen-cpu-c1-t4-b8/r1-compute-0.5/results.jtl": "2694239d34a50af947b025286ae558f03b2c6d37a7cbffa4e1d4cb764f9ef540",
+    "artifacts/performance/rerank-gpu-20261027-v1-compute/screen-cpu-c1-t4-b8/r1-compute-0.5/source-under-test.zip": "929981f50db53dceb2b91aa191d979b658f6edef29a6675e4d3db7e85ad8a9b0",
+    "artifacts/performance/rerank-gpu-20261027-v1-compute/screen-cpu-c1-t4-b8/r1-compute-0.5/summary.json": "2f81ba797b47a2ecaec44bf83ec54dd745940d3ee220d6b186b855e297a1e754"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/RUN-20261027T081348870564Z.zip",
+    "sha256": "f8a55229db76eba5adeae022334bccc0ecc6eb48104633fb28cd48bd8bfcd014"
+  }
+}

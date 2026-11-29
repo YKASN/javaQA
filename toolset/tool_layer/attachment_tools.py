@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import os
 from contextvars import ContextVar
 from typing import Any
 
@@ -26,25 +25,22 @@ class _AttachmentTool(BaseTool):
         path: str,
         payload: dict[str, Any],
     ) -> dict[str, Any]:
-        secret = os.getenv("ATTACHMENT_INTERNAL_SECRET", "")
         context = self._context.get()
-        if not secret or context is None or not context[0]:
+        if context is None or not context[0]:
             return {"error": "attachments_unavailable", "items": []}
-        try:
-            from data_persistence.private_files import get_private_file_store
-            from data_persistence.file_contracts import SearchRequest
-
-            body = SearchRequest.model_validate(payload)
-            store = get_private_file_store()
-            if path == "/v1/search":
-                return search_attachment_evidence(body, store)
-            if path == "/v1/fast-context":
-                from pipeline.files.fast_context import fast_file_context
-                from data_persistence.file_settings import AttachmentSettings
-                return fast_file_context(body, store, AttachmentSettings.from_env())
-            raise ValueError("unsupported_attachment_tool")
-        except (RuntimeError, OSError, ValueError):
-            return {"error": "attachment_tool_unavailable", "items": []}
+        from agent.service.access_guard import CURRENT_ACCESS_GUARD
+        from runtime_support.file_contracts import SearchRequest
+        from .backend_files import BackendFileStore, fast_context
+        guard = CURRENT_ACCESS_GUARD.get()
+        if guard is None:
+            return {"error": "trusted_attachment_context_required", "items": []}
+        body = SearchRequest.model_validate(payload)
+        store = BackendFileStore(guard)
+        if path == "/v1/search":
+            return search_attachment_evidence(body, store)
+        if path == "/v1/fast-context":
+            return fast_context(body, store)
+        raise ValueError("unsupported_attachment_tool")
 
 
 
@@ -78,9 +74,8 @@ class SearchAttachmentsTool(_AttachmentTool):
         top_k = kwargs.get("top_k", 8)
         if type(top_k) is not int or not 1 <= top_k <= 20:
             return {"error": "invalid_attachment_query", "items": []}
-        secret = os.getenv("ATTACHMENT_INTERNAL_SECRET", "")
         context = self._context.get()
-        if not secret or context is None or not context[0]:
+        if context is None or not context[0]:
             return {"error": "attachments_unavailable", "items": []}
         if len(query) > self.MAX_QUERY_LENGTH:
             return {"error": "invalid_attachment_query", "items": []}

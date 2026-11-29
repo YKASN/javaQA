@@ -1,0 +1,47 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "CHAT-HISTORY-TEXT-20261030-V1",
+  "label": "用户新规则：纯问答历史，无旧来源/附件/摘要追溯",
+  "kind": "product-rule-simplification-and-functional-regression",
+  "outcome": "FUNCTIONAL_PASS_NO_PERFORMANCE_ACCEPTANCE",
+  "access_policy": "owned-session-qa-text-current-new-source-and-explicit-file-read-authority",
+  "change": "Java bounded text-only history; remove per-message and batch source selectors/owner switch/snapshot loading/automatic legacy compaction; Python internal plain-history contract with no evidence inheritance.",
+  "notes": "Full snapshot125 pass119 optional skips/244;final targeted25 pass;Python52;tools7+JMeter tools9. One root/no-pom invocation failed,corrected backend run passed. No Redis enabled-integration/load/real generation/deployment;V5 speedups inapplicable. Large raw outputs D:/javaqa-runtime/CHAT-HISTORY-TEXT-20261030-V1;only size-guarded small bundle archived on C. Back up both and verify SHA.",
+  "previous_id": "CHAT-CONTEXT-CACHE-20261029-V5",
+  "recorded_at_utc": "2026-10-30T01:40:03.050405+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/CHAT-HISTORY-TEXT-20261030-V1",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/CHAT-HISTORY-TEXT-20261030-V1/plan.md",
+    "docs/optimizations/CHAT-HISTORY-TEXT-20261030-V1/learning.md",
+    "docs/optimizations/CHAT-HISTORY-TEXT-20261030-V1/results.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/CHAT-HISTORY-TEXT-20261030-V1/baseline.json": "3f955fc6d57256cfde79de30649493626b3be9d69f3c4d1151e1df6e8e2585e7",
+    "artifacts/performance/CHAT-HISTORY-TEXT-20261030-V1/evidence-summary.json": "76302e1344fec2139ba4fc9f4bab8351945bd8aa279c528d4cb3b710eb205612",
+    "artifacts/performance/CHAT-HISTORY-TEXT-20261030-V1/java-final-targeted.log": "9f99870e207d80966b487445e2cda894f70905efc45b65f813ddde5fc298e49c",
+    "artifacts/performance/CHAT-HISTORY-TEXT-20261030-V1/java-full-final-corrected.log": "15fd3a2df4dde7a7c9a7095fb4dfd33142a84b1000052ef0c6316d81f597e37d",
+    "artifacts/performance/CHAT-HISTORY-TEXT-20261030-V1/java-full-final.log": "37518cd66e81b5f5047fd1d8be72a8bf9ff2d1d1ffd6a4cbf9c95e1b6b9ac01f",
+    "artifacts/performance/CHAT-HISTORY-TEXT-20261030-V1/java-root-invocation-failed.log": "37518cd66e81b5f5047fd1d8be72a8bf9ff2d1d1ffd6a4cbf9c95e1b6b9ac01f",
+    "artifacts/performance/CHAT-HISTORY-TEXT-20261030-V1/java-tests.log": "f265572358eb7a0b3ee477445642a2b0e949cd7cba2581f03ee456aef84132ac",
+    "artifacts/performance/CHAT-HISTORY-TEXT-20261030-V1/jmeter-tools-tests.log": "43c423c22316553ba7b25557d01e601ff967d2453a1428e0931309c196554920",
+    "artifacts/performance/CHAT-HISTORY-TEXT-20261030-V1/python-tests.log": "2ee71ee79764b73ebf34c827f5d50fd928f5257eeec85c526dae35330892cce2",
+    "artifacts/performance/CHAT-HISTORY-TEXT-20261030-V1/source-before.zip": "333e957af041babef4a5ba5a8b3fa8ba5e79677d97934c6923f88eb6f3927223",
+    "artifacts/performance/CHAT-HISTORY-TEXT-20261030-V1/source-current.zip": "d6b4616b987ff670bf846d225dfa78efbf077bbc368630c1583ab62150f1c191",
+    "artifacts/performance/CHAT-HISTORY-TEXT-20261030-V1/surefire.zip": "d50ea7acdf2e7683686ddf713a56b8d6f497810bff12abe8900a7698788a44a2",
+    "artifacts/performance/CHAT-HISTORY-TEXT-20261030-V1/tools-tests.log": "329ed2185adaf9c8b092dca263076f89d828287b0e5bc184384ff91deef7423a",
+    "docs/optimizations/CHAT-HISTORY-TEXT-20261030-V1/plan.md": "bdf47164b49b33318792aa52c6b4db4d14da5d5dff22f22c9526cdf76778b487",
+    "docs/optimizations/CHAT-HISTORY-TEXT-20261030-V1/learning.md": "8930e50008f8cebe46c04242fc47392369e7a984f4c04ffa9a0a2225e0a71487",
+    "docs/optimizations/CHAT-HISTORY-TEXT-20261030-V1/results.md": "6796ed146391f0e8e01667fbd161c0ccee7f19cb9b2a69ff7737a38f0808c5db"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/CHAT-HISTORY-TEXT-20261030-V1.zip",
+    "sha256": "5bd9fc573a35bd587f9c95ee0583be705c3e067f6424e7e19fecc6ec92684d70"
+  }
+}

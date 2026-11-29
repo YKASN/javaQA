@@ -1,0 +1,303 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "PIPELINE-CAPACITY-20261028-FINAL",
+  "label": "编码1：10/11QPS全部成功",
+  "kind": "real-kb-qps-screen",
+  "outcome": "10-and11rps-short-screen-passed-not-long-term-capacity",
+  "access_policy": "confluence_space_local",
+  "change": "Aligned budgets, GPU score batching/streams; explicitly versioned CPU embedding stage settings",
+  "notes": "30s first-turn text payload-ready tests, no generation. All known429 remain failed samples. Source/config/model/workload fingerprints and failed experiments retained; no controlled single-variable speedup percentage.",
+  "previous_id": "PIPELINE-CAPACITY-20261028-TRIAL5",
+  "recorded_at_utc": "2026-10-28T12:40:04.595070+00:00",
+  "first_recorded_run_at_utc": "2026-10-28T12:33:19.792905+00:00",
+  "artifact_directory": "artifacts/performance/pipeline-capacity-20261028-v6",
+  "source_revisions": [
+    {
+      "commit": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "dirty": true,
+      "source_sha256": "b618e8ebd5c643a2f30afa68074abd2da9bf0b95504088aaa3b614080e88fa83"
+    }
+  ],
+  "runs": [
+    {
+      "name": "r1-compute-10.0",
+      "selected": true,
+      "workload": {
+        "model": "arrival",
+        "users": 30,
+        "loops": 2,
+        "ramp_seconds": 0,
+        "rate": 10.0,
+        "duration_seconds": 30,
+        "drain_seconds": 15,
+        "arrival_seed": 42,
+        "warmup": 0,
+        "top_k": 5,
+        "weight_mode": "fast",
+        "access_policy": "confluence_space_local",
+        "allow_admission_rejections": true,
+        "employee_pattern": "balanced",
+        "track": "retrieval",
+        "identity_mode": "independent",
+        "identity_topology_sha256": "bda96cdc21dafa1e3c6cc3451fe50971eaeeed403ea11ea0f2faf4757112bc91",
+        "stages": [
+          {
+            "name": "steady",
+            "rate": 10.0,
+            "seconds": 30
+          }
+        ]
+      },
+      "source_sha256": "b618e8ebd5c643a2f30afa68074abd2da9bf0b95504088aaa3b614080e88fa83",
+      "questions_sha256": "ef6cd7c89ed9c9790ae38eda3711871b6267e18b8418c90eafc0142dd322f145",
+      "comparability": {
+        "engine": "Apache JMeter",
+        "jmeter_version": "5.6.3",
+        "java_runtime": "java version \"21.0.11\" 2026-04-21 LTS\nJava(TM) SE Runtime Environment (build 21.0.11+9-LTS-211)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.11+9-LTS-211, mixed mode, sharing)",
+        "jmeter_heap": "-Xms256m -Xmx1g",
+        "simulator": {
+          "status": "ok",
+          "profile": "simulated-generation",
+          "min_delay_seconds": 3.0,
+          "max_delay_seconds": 4.0,
+          "max_inflight": 1000,
+          "response_chars": 256
+        },
+        "machine": {
+          "system": "Windows",
+          "architecture": "AMD64",
+          "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+          "logical_cpus": 24
+        },
+        "workload": {
+          "model": "arrival",
+          "users": 30,
+          "loops": 2,
+          "ramp_seconds": 0,
+          "rate": 10.0,
+          "duration_seconds": 30,
+          "drain_seconds": 15,
+          "arrival_seed": 42,
+          "warmup": 0,
+          "top_k": 5,
+          "weight_mode": "fast",
+          "access_policy": "confluence_space_local",
+          "allow_admission_rejections": true,
+          "employee_pattern": "balanced",
+          "track": "retrieval",
+          "identity_mode": "independent",
+          "identity_topology_sha256": "bda96cdc21dafa1e3c6cc3451fe50971eaeeed403ea11ea0f2faf4757112bc91",
+          "stages": [
+            {
+              "name": "steady",
+              "rate": 10.0,
+              "seconds": 30
+            }
+          ]
+        },
+        "questions_sha256": "ef6cd7c89ed9c9790ae38eda3711871b6267e18b8418c90eafc0142dd322f145",
+        "environment_id": "javaqa-real-85docs-771chunks-30-employees-compute-screen-v3",
+        "auth_mode": "independent",
+        "contract": "generation-payload-ready-v1",
+        "plan_files": {
+          "arrival.jmx": "a6807ae54a9807388339961c7badefbe3d0e490a701cd29a05ff9f16563cdb56",
+          "check_chat.groovy": "2e8e888d9b9c8ab4446c0809b08dc202467a64b976b8eaa8f148039f1e903cba",
+          "check_probe.groovy": "029a4a36712d529ad8a7e31e67ada32d10057df9445c1daf8377802322d62dc2",
+          "check_setup.groovy": "9733cb7e14a5cb807529c6b4e2a279ebc6f45e0817cc3f28361cde24ee4188c8",
+          "closed.jmx": "5e96bc7aad059cdaaac692e5d9789265af7485c606ddf6c07f7326288e5589a4",
+          "enterprise-arrival-chat-read.jmx": "198c67cbd28ed3639e999da528e240bb09ade41e2b409f332073448ec15069f0",
+          "enterprise-arrival-retrieval.jmx": "0664fc73201271bf7e45bd96b8aa0f2edd58415cedd1b2a3d404d267e6ffae38",
+          "enterprise-burst-chat-read.jmx": "198c67cbd28ed3639e999da528e240bb09ade41e2b409f332073448ec15069f0",
+          "enterprise-burst-retrieval.jmx": "0664fc73201271bf7e45bd96b8aa0f2edd58415cedd1b2a3d404d267e6ffae38",
+          "enterprise-closed-chat-read.jmx": "b68dc2543e9c70083746ac4d432a84d6091a8de9bab76c9924a78a7c88a25243",
+          "enterprise-closed-retrieval.jmx": "a0674e1d9228c6321686c294e2230582587754d69237eda6632dc754c7cb99c1",
+          "load_clock.groovy": "d2a2675edb8a351fa7ab3c6ad441ffcf801a9dfa25720934c5626ed62088ae07",
+          "prepare_probe.groovy": "d1bfad4f9c29df49cebf9dfa5b87b3cdad62b459df0ebc901f06c326f6be3de4",
+          "prepare_setup.groovy": "53393879d147b183fa86dfdc3c8636d476db27442eed63390fe5a2c9633bb8c1"
+        }
+      },
+      "requests": 300,
+      "successes": 300,
+      "p95_ms": 1104.0,
+      "successful_rps": 10.444,
+      "gate_failures": []
+    },
+    {
+      "name": "r1-compute-11.0",
+      "selected": true,
+      "workload": {
+        "model": "arrival",
+        "users": 30,
+        "loops": 2,
+        "ramp_seconds": 0,
+        "rate": 11.0,
+        "duration_seconds": 30,
+        "drain_seconds": 15,
+        "arrival_seed": 42,
+        "warmup": 0,
+        "top_k": 5,
+        "weight_mode": "fast",
+        "access_policy": "confluence_space_local",
+        "allow_admission_rejections": true,
+        "employee_pattern": "balanced",
+        "track": "retrieval",
+        "identity_mode": "independent",
+        "identity_topology_sha256": "bda96cdc21dafa1e3c6cc3451fe50971eaeeed403ea11ea0f2faf4757112bc91",
+        "stages": [
+          {
+            "name": "steady",
+            "rate": 11.0,
+            "seconds": 30
+          }
+        ]
+      },
+      "source_sha256": "b618e8ebd5c643a2f30afa68074abd2da9bf0b95504088aaa3b614080e88fa83",
+      "questions_sha256": "ef6cd7c89ed9c9790ae38eda3711871b6267e18b8418c90eafc0142dd322f145",
+      "comparability": {
+        "engine": "Apache JMeter",
+        "jmeter_version": "5.6.3",
+        "java_runtime": "java version \"21.0.11\" 2026-04-21 LTS\nJava(TM) SE Runtime Environment (build 21.0.11+9-LTS-211)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.11+9-LTS-211, mixed mode, sharing)",
+        "jmeter_heap": "-Xms256m -Xmx1g",
+        "simulator": {
+          "status": "ok",
+          "profile": "simulated-generation",
+          "min_delay_seconds": 3.0,
+          "max_delay_seconds": 4.0,
+          "max_inflight": 1000,
+          "response_chars": 256
+        },
+        "machine": {
+          "system": "Windows",
+          "architecture": "AMD64",
+          "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+          "logical_cpus": 24
+        },
+        "workload": {
+          "model": "arrival",
+          "users": 30,
+          "loops": 2,
+          "ramp_seconds": 0,
+          "rate": 11.0,
+          "duration_seconds": 30,
+          "drain_seconds": 15,
+          "arrival_seed": 42,
+          "warmup": 0,
+          "top_k": 5,
+          "weight_mode": "fast",
+          "access_policy": "confluence_space_local",
+          "allow_admission_rejections": true,
+          "employee_pattern": "balanced",
+          "track": "retrieval",
+          "identity_mode": "independent",
+          "identity_topology_sha256": "bda96cdc21dafa1e3c6cc3451fe50971eaeeed403ea11ea0f2faf4757112bc91",
+          "stages": [
+            {
+              "name": "steady",
+              "rate": 11.0,
+              "seconds": 30
+            }
+          ]
+        },
+        "questions_sha256": "ef6cd7c89ed9c9790ae38eda3711871b6267e18b8418c90eafc0142dd322f145",
+        "environment_id": "javaqa-real-85docs-771chunks-30-employees-compute-screen-v3",
+        "auth_mode": "independent",
+        "contract": "generation-payload-ready-v1",
+        "plan_files": {
+          "arrival.jmx": "a6807ae54a9807388339961c7badefbe3d0e490a701cd29a05ff9f16563cdb56",
+          "check_chat.groovy": "2e8e888d9b9c8ab4446c0809b08dc202467a64b976b8eaa8f148039f1e903cba",
+          "check_probe.groovy": "029a4a36712d529ad8a7e31e67ada32d10057df9445c1daf8377802322d62dc2",
+          "check_setup.groovy": "9733cb7e14a5cb807529c6b4e2a279ebc6f45e0817cc3f28361cde24ee4188c8",
+          "closed.jmx": "5e96bc7aad059cdaaac692e5d9789265af7485c606ddf6c07f7326288e5589a4",
+          "enterprise-arrival-chat-read.jmx": "198c67cbd28ed3639e999da528e240bb09ade41e2b409f332073448ec15069f0",
+          "enterprise-arrival-retrieval.jmx": "0664fc73201271bf7e45bd96b8aa0f2edd58415cedd1b2a3d404d267e6ffae38",
+          "enterprise-burst-chat-read.jmx": "198c67cbd28ed3639e999da528e240bb09ade41e2b409f332073448ec15069f0",
+          "enterprise-burst-retrieval.jmx": "0664fc73201271bf7e45bd96b8aa0f2edd58415cedd1b2a3d404d267e6ffae38",
+          "enterprise-closed-chat-read.jmx": "b68dc2543e9c70083746ac4d432a84d6091a8de9bab76c9924a78a7c88a25243",
+          "enterprise-closed-retrieval.jmx": "a0674e1d9228c6321686c294e2230582587754d69237eda6632dc754c7cb99c1",
+          "load_clock.groovy": "d2a2675edb8a351fa7ab3c6ad441ffcf801a9dfa25720934c5626ed62088ae07",
+          "prepare_probe.groovy": "d1bfad4f9c29df49cebf9dfa5b87b3cdad62b459df0ebc901f06c326f6be3de4",
+          "prepare_setup.groovy": "53393879d147b183fa86dfdc3c8636d476db27442eed63390fe5a2c9633bb8c1"
+        }
+      },
+      "requests": 330,
+      "successes": 330,
+      "p95_ms": 424.0,
+      "successful_rps": 11.476,
+      "gate_failures": []
+    }
+  ],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 630,
+  "accepted_successes": 630,
+  "reports": [
+    "docs/optimizations/PIPELINE-CAPACITY-20261028-V1/results.md",
+    "docs/optimizations/PIPELINE-CAPACITY-20261028-V1/learning-final.md",
+    "docs/optimizations/PIPELINE-CAPACITY-20261028-V1/plan.md",
+    "docs/optimizations/PIPELINE-CAPACITY-20261028-V1/trial-3-plan.md",
+    "docs/optimizations/PIPELINE-CAPACITY-20261028-V1/confirmation-plan.md",
+    "docs/optimizations/PIPELINE-CAPACITY-20261028-V1/trial-5-plan.md",
+    "docs/optimizations/PIPELINE-CAPACITY-20261028-V1/final-check-plan.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/pipeline-capacity-20261028-v6/analysis.json": "ba1c2189a576de43a527f975613b4efb107993f1609a527c86fcfd0c154e747a",
+    "artifacts/performance/pipeline-capacity-20261028-v6/completion.json": "5ffe1d5fc9d4c3c2b8d1248c9b129f9e9e322befb4e9c845b8d11856ca7db096",
+    "artifacts/performance/pipeline-capacity-20261028-v6/environment.json": "b901afcee30a914038329627389e6f9910d28ae741756e50f67590f30618b43e",
+    "artifacts/performance/pipeline-capacity-20261028-v6/external-warmup.json": "e8ccef31b8f0603cf1c7e15a7cc76ff6b27f2ae407ced01fe58c1ec5a4f90237",
+    "artifacts/performance/pipeline-capacity-20261028-v6/gpu-resources.csv": "b1d7b684064e4b8ada57e36fccacc7e3d9735565ae0fc16102091c9eb1c41af9",
+    "artifacts/performance/pipeline-capacity-20261028-v6/java-initial.json": "bbb0a603559809c66a9b7b004f2b3d155cdcd319b546bcb092ffbed02b2d9edd",
+    "artifacts/performance/pipeline-capacity-20261028-v6/java-observations.jsonl": "558c31b58294b833ccc34b914a5331be0a2282f070d087a3dcedd465e640a036",
+    "artifacts/performance/pipeline-capacity-20261028-v6/pipeline-capacity-agent-tests-2.log": "8b1ea294e072000e9f5b48185994cf01bcb8da91cd5493354cb4ec9dc005b37b",
+    "artifacts/performance/pipeline-capacity-20261028-v6/pipeline-capacity-final-jmeter-tests.log": "958ef8dc7d2ba5c70b8296e8faa654df6dac6e9e5b086bdd0061547737bc009c",
+    "artifacts/performance/pipeline-capacity-20261028-v6/pipeline-capacity-java-package.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/performance/pipeline-capacity-20261028-v6/pipeline-capacity-java-tests.log": "daf4cf842dd95a8ef496583f2f187cc5b081944842541563faa0b961b6e94982",
+    "artifacts/performance/pipeline-capacity-20261028-v6/pipeline-capacity-stage-tests.log": "8b23750a143f6432019c66f11194685dd4e1051440f1a3c138c6dca36c3460fb",
+    "artifacts/performance/pipeline-capacity-20261028-v6/private-log-health.json": "3b031c4cfe28901bccd653711a49748ef1f8c52db080e2e38328b8f16ec70e1c",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-10.0/console.log": "dae1f341fe541323947686213ffb34a7995919c7510c273d631342645026870a",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-10.0/dashboard-jmeter.log": "7f6862314594e776c7712ce90e816cabc7ec928a0a4324e8f194e17eb104701d",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-10.0/dashboard.log": "53c9a5bec33acd10c70cff8eaa2550cbb66838c8e74cddcce0a238d2d86d450f",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-10.0/jmeter.log": "e1311e004a8bfbf7d4b82bb47deae665d9924025c010de51f8199f6bbbdf4328",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-10.0/manifest.json": "30ee400d9ab5e7024ac76bf1163b9cb44860e510f171ad7c444202ec87b33199",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-10.0/results.jtl": "ca878d357045e648cb4fb597f2adf90e0d3901bf65f59c93e4baf13abbdfebe9",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-10.0/source-under-test.zip": "62d90d277ad75fea00241e46a35d79ba43f2c0f1020b89baa3524d9f74746f7b",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-10.0/summary.json": "a918138e221dbf71f37d0ba57d5c88ec5d30f007eecea9f75a276a2bc3fa237e",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-10.0-java-before.json": "eb4bc63303ece94461cd6a31d01bdab50f5b1d4eaec7a8b55eedcde2ab674521",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-10.0-java-final.json": "7e225ee6103aeac724f5117e20f852fc4dd8fcb1c154a682bffa8eafb5d19220",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-10.0-runner.log": "cb022b3bb6c34681ff17a7ed5290009337c5ec80e5208170c60cb2e606f54f66",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-11.0/console.log": "67d3d8f1a82549a29c91d950909624a58c9c7c4ad9c73f7fad11f40abcc73aae",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-11.0/dashboard-jmeter.log": "48330cae4cc1920ee754c1fe7ef121b9039ca6a7fe08f01bfd0a3ff9bc1acf1a",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-11.0/dashboard.log": "53c9a5bec33acd10c70cff8eaa2550cbb66838c8e74cddcce0a238d2d86d450f",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-11.0/jmeter.log": "21b5fe311783e08cad1434f0e20d340c9991c6d8ae4b6025d674eb28e25b889a",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-11.0/manifest.json": "db8cabdd9f7fc51788858001be665d834e0579ea5b3e070382ae478a85063091",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-11.0/results.jtl": "fe9a9d6a220a6a35438053f6df3016a0b3625eacb0f65db4bafcd7e51611956e",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-11.0/source-under-test.zip": "62d90d277ad75fea00241e46a35d79ba43f2c0f1020b89baa3524d9f74746f7b",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-11.0/summary.json": "57d2f966ed4fa4017ea4c40855640eec80382172c58d92594f7920e7c80fe7dc",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-11.0-java-before.json": "7e225ee6103aeac724f5117e20f852fc4dd8fcb1c154a682bffa8eafb5d19220",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-11.0-java-final.json": "af6930cf4fb5650ed267c595bdb86250f62286807f6d4c00abe59fc1b34f5a00",
+    "artifacts/performance/pipeline-capacity-20261028-v6/r1-compute-11.0-runner.log": "1b84e59c652f5854359f33b8cd6adaac3cfdd0e8cc50fd59610900709e6ac1fa",
+    "artifacts/performance/pipeline-capacity-20261028-v6/resources.csv": "fc8a79617bcc80fa2c2c1aaf5bdd7566530555dc2124d1104228c1ea4b49e8e7",
+    "artifacts/performance/pipeline-capacity-20261028-v6/runner.log": "045327778aea636deb0a84c0e6db45122fa2dbc338020d30fdec4736ebcc0cea",
+    "artifacts/performance/pipeline-capacity-20261028-v6/runs.json": "f9b8222e9dae47f4db9c19cf2804ec9c266b134bb019865d95b384138dfd3309",
+    "artifacts/performance/pipeline-capacity-20261028-v6/simulator-final.prom": "26d5bc4540756f30dfb62b421c8055187dccf0dca977fa626938c8434a69f0b7",
+    "artifacts/performance/pipeline-capacity-20261028-v6/source/agent__agent__api__performance_routes.py.txt": "6f06f2e70815f883be04b7e71beb2475eda7fd74f20dc477fd0f8c28ff345b50",
+    "artifacts/performance/pipeline-capacity-20261028-v6/source/agent__agent__config__settings.py.txt": "d10b22ecf0a69a00121026c5000946bdcd87cd6df774e9e103d42be4ccdd7598",
+    "artifacts/performance/pipeline-capacity-20261028-v6/source/agent__agent__tools__execution_pool.py.txt": "b1426b5d4c1f70fb94a44cd864c2fe68728f2134b4a4693ed2047adb13bfb823",
+    "artifacts/performance/pipeline-capacity-20261028-v6/source/backend__src__main__java__com__javaqa__backend__PythonClient.java.txt": "436e7742ab1ea55d5d4f6a096e98f0a9f8a42191ae6922a8a9e1387c83d2939f",
+    "artifacts/performance/pipeline-capacity-20261028-v6/source/scripts__performance__jmeter__run.py.txt": "b38df0e02a53337fa29ab81f8f599aaa260840394ee49e7691e6a11568fdadab",
+    "artifacts/performance/pipeline-capacity-20261028-v6/source/scripts__performance__real_kb.py.txt": "d979b1684ab9a221530ef7abad3a88db2c2a3b6d6fbd3754f6618be792cfa797",
+    "artifacts/performance/pipeline-capacity-20261028-v6/source/toolset__retrieval__embedding_runtime.py.txt": "9329176cd2d873125efe5e10f1a17f9fdc322dbd1deb9c6a3996b7411b83205c",
+    "artifacts/performance/pipeline-capacity-20261028-v6/source/toolset__retrieval__reranker.py.txt": "e3f6474b98548ceda29afe8211499a4f001b37ab1244d97eab618f816990fb4f",
+    "artifacts/performance/pipeline-capacity-20261028-v6/source/toolset__tool_layer__search_tool.py.txt": "2894782ed558e2be4923569abf622bec904c56161084122733e594e834363b47",
+    "docs/optimizations/PIPELINE-CAPACITY-20261028-V1/results.md": "e49d5d635f168e45c5e10dbd08d61ed0a8bc5c6cb3075b8c52f8d601bd4bcf2c",
+    "docs/optimizations/PIPELINE-CAPACITY-20261028-V1/learning-final.md": "9bfd475928a6300088056c2fd6804f89aa07c7a964cee7de896f03e98ed87a80",
+    "docs/optimizations/PIPELINE-CAPACITY-20261028-V1/plan.md": "8be92c1da772e046446a6d01c455c7b05d9dffd887949f1c0a40a4429c275d4b",
+    "docs/optimizations/PIPELINE-CAPACITY-20261028-V1/trial-3-plan.md": "127d52ab1f020663a17b713e522f74d5fb334f59052d9fa727b154cb004fb801",
+    "docs/optimizations/PIPELINE-CAPACITY-20261028-V1/confirmation-plan.md": "5d6fae79df5406b175e7bdc2b41395a12fa7ab3a3ad6267f33af131dd6098fa7",
+    "docs/optimizations/PIPELINE-CAPACITY-20261028-V1/trial-5-plan.md": "895a4f4df19d214be7a9c87a79d38a2858c281d383c80b1f3d246a6ba38e38c3",
+    "docs/optimizations/PIPELINE-CAPACITY-20261028-V1/final-check-plan.md": "c36748d3a16cb147cec45d8104e30c9c2ae82dc341fb8442e5a94de3d9b76d09"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/PIPELINE-CAPACITY-20261028-FINAL.zip",
+    "sha256": "dbc841f7e3e7bd178daecf4098ba8116247f9d1abd479d75bd5b04effafeeb58"
+  }
+}

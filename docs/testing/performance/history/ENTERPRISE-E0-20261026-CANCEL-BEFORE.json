@@ -1,0 +1,40 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "ENTERPRISE-E0-20261026-CANCEL-BEFORE",
+  "label": "E0 cancellation audit: idle probe was not invalidated",
+  "kind": "regression",
+  "outcome": "failed",
+  "access_policy": "confluence_space_local",
+  "change": "Independent-employee security audit exposed probe cancellation gap",
+  "notes": "Expected contract failed: cancel returned 200, waiting probe also returned 200. No formal capacity samples. Java JAR fingerprint retained; full old source snapshot unavailable for this preliminary audit.",
+  "previous_id": "PLAN-ENTERPRISE-20261026-V1",
+  "recorded_at_utc": "2026-10-26T10:30:55.039630+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/enterprise-e0-20261026-v1/cancel-audit-before",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/ENTERPRISE-E0-20261026-V1/plan.md",
+    "docs/optimizations/ENTERPRISE-E0-20261026-V1/learning.md",
+    "docs/optimizations/ENTERPRISE-E0-20261026-V1/cancellation-finding.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/enterprise-e0-20261026-v1/cancel-audit-before/fixture-manifest.json": "c42d3029e29a43f22e03ac8248aff533fab5a29633fdb1f012fd46a6023e8477",
+    "artifacts/performance/enterprise-e0-20261026-v1/cancel-audit-before/interruption.json": "6966e84118f033fa7db7d8ebb439f16890fcc712c92799570dece4a1402eb1cc",
+    "artifacts/performance/enterprise-e0-20261026-v1/cancel-audit-before/java-service.log": "b57b31bcb7c6a8365b91e48a47b6409fadfe1e2a77e18b2388e7b309972803e7",
+    "artifacts/performance/enterprise-e0-20261026-v1/cancel-audit-before/python-service.log": "f54ec4c8f380fe76a3fda74fe921fd59037fa2cdaa20e4c621ac46ecb69b5264",
+    "artifacts/performance/enterprise-e0-20261026-v1/cancel-audit-before/security.json": "c7d2fd5a41f80c845c59375409b5164afbd122aff77827713154c6be2340dc03",
+    "artifacts/performance/enterprise-e0-20261026-v1/cancel-audit-before/simulator-service.log": "b086d3f1582c412ac04a8c6b04c9743af6962f0e1db2d8ee49d07a05cfd6d3e5",
+    "docs/optimizations/ENTERPRISE-E0-20261026-V1/plan.md": "0ae88ea39d839d194f31cc6eee6c68d2904975f9c54b625b2c3a92253b620125",
+    "docs/optimizations/ENTERPRISE-E0-20261026-V1/learning.md": "4be62f21c0361dca63e1b70f97cb60347d6e6d25f1736ab6a71a928ae001ad04",
+    "docs/optimizations/ENTERPRISE-E0-20261026-V1/cancellation-finding.md": "0257d9d16ba7718db92bf720b27cfecf6e2b4fdfdcadfa500c73b2a92d4db27f"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/ENTERPRISE-E0-20261026-CANCEL-BEFORE.zip",
+    "sha256": "cc658864743fe31ab4ac988be9af9961b9bb3d5eddef999e2c38dc019ae0bd06"
+  }
+}

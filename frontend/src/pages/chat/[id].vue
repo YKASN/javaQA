@@ -4,7 +4,6 @@ import { useTextareaAutosize } from '@vueuse/core'
 import { $fetch } from 'ofetch'
 import { Chat } from '@ai-sdk/vue'
 import { DefaultChatTransport } from 'ai'
-import { createResumableChatFetch,cancelActiveRuntimeChat } from '../../utils/resumableChat'
 import type { UIMessage } from 'ai'
 import { useToast } from '@nuxt/ui/composables'
 import { useModels } from '../../composables/useModels'
@@ -25,7 +24,7 @@ import QuickNavDial from '../../components/chat/QuickNavDial.vue'
 import HitRateDrawer from '../../components/chat/HitRateDrawer.vue'
 import ProgressIndicator from '../../components/chat/ProgressIndicator.vue'
 import { useAdaptiveComposer } from '../../composables/useAdaptiveComposer'
-import type { Vote } from '../../../server/utils/drizzle'
+import type { Vote } from '../../types/api'
 import { extractAttachmentSelection } from '../../../shared/utils/attachmentParts'
 import { knowledgeBaseRetrievalEnabled } from '../../../shared/utils/chatRetrieval'
 import { createSmoothAnswer, type SmoothAnswerView } from '../../utils/smoothAnswer'
@@ -129,14 +128,13 @@ const plusMenuItems = computed(() => [
 
 
 
-const runtimeConfiguration=await $fetch<{enabled:boolean}>('/api/runtime/config').catch(()=>({enabled:false}))
 const chat = new Chat({
   id: data?.id,
   messages: data?.messages,
   transport: new DefaultChatTransport({
     api: `/api/chats/${data?.id}`,
-    fetch:createResumableChatFetch(runtimeConfiguration.enabled),
-    prepareReconnectToStreamRequest:()=>({api:`/api/chats/${data?.id}/runs/active`}),
+
+
     headers: { [headerName]: csrf() },
     body: {
       get model() { return model.value },
@@ -190,12 +188,8 @@ provide('is-chat-streaming', isResponding)
 
 async function stopResponse() {
   if (smoothAnswer.flushFinal()) return
-  if(runtimeConfiguration.enabled){
-    try{await cancelActiveRuntimeChat(activeChatId.value,{[headerName]:csrf()})}catch{
-      toast.add({description:'The cancellation request could not be confirmed. The task may still be running.',color:'error'})
-      return
-    }
-  }
+  try { await $fetch(`/api/chats/${activeChatId.value}/cancel`, { method: 'POST', headers: { [headerName]: csrf() } }) }
+  catch { toast.add({ description: 'Cancellation could not be confirmed.', color: 'error' }); return }
   smoothAnswer.cancel()
   chat.stop()
 }
@@ -485,11 +479,6 @@ function handleGlobalMouseDown(e: MouseEvent) {
 
 onMounted(async () => {
   document.addEventListener('mousedown', handleGlobalMouseDown)
-
-  if(runtimeConfiguration.enabled){
-    const active=await $fetch<{run_id:string|null}>(`/api/chats/${activeChatId.value}/runs/active`).catch(()=>null)
-    if(active?.run_id){await chat.resumeStream();return}
-  }
 
   if (isOwner.value && data?.messages?.length === 1 && data.messages[0]?.role === 'user') {
     chat.regenerate()

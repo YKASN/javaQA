@@ -2,7 +2,7 @@
 import os
 from uuid import uuid4
 import pytest
-from data_persistence import content_cache as cache
+from runtime_support import content_cache as cache
 
 
 def test_actual_redis_shared_signed_hit_ttl_and_disabled_backend(monkeypatch):

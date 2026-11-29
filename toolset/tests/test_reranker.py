@@ -52,7 +52,7 @@ def test_tool_normalizes_scope_before_model_and_requests_twenty(monkeypatch, tmp
     assert [r['doc_id'] for r in result] == ['allowed']
 
 
-def test_stale_text_is_not_sent_to_the_reranker(monkeypatch, tmp_path):
+def test_returned_old_chunk_is_sent_to_the_reranker(monkeypatch, tmp_path):
     import json
     monkeypatch.setenv('RERANK_ENABLED', 'true')
     (tmp_path/'doc.json').write_text(json.dumps({'doc_id':'doc','content':'Current',
@@ -61,7 +61,11 @@ def test_stale_text_is_not_sent_to_the_reranker(monkeypatch, tmp_path):
         def search(self, *args, **kwargs):
             return [{'doc_id':'doc','chunk_index':0,'chunk_text':'Stale','score':1}]
     monkeypatch.setattr('tool_layer.search_tool.rerank', lambda q, rows, k: rows)
-    assert SearchTool(backend=Backend(), documents_dir=str(tmp_path)).search_direct('Question') == []
+    tool=SearchTool(backend=Backend(), documents_dir=str(tmp_path))
+    monkeypatch.setattr(tool, '_load_document_meta', lambda *_: pytest.fail('Search must not read documents'))
+    result=tool.search_direct('Question')
+    assert result[0]['chunk_text']=='Stale'
+    assert result[0]['read_status']=='indexed_chunk'
 
 
 def test_mixed_source_pool_preserves_original_objects_and_lineage(monkeypatch):
@@ -102,5 +106,75 @@ def test_identical_values_in_different_rows_or_sections_remain_separate(monkeypa
              'section_path':['2026'],'locator':{'row_start':2,'row_end':2}}]
     result = rerank('What is the revenue in 2026?', rows, 2, predictor=lambda pairs:[-1,4])
     assert [r['section_path'] for r in result] == [['2026'],['2025']]
+
+
+def test_revocation_during_lock_wait_is_rechecked_before_predict(monkeypatch):
+    from types import SimpleNamespace
+    import retrieval.reranker as module
+    monkeypatch.setenv('RERANK_ENABLED','true')
+    monkeypatch.setenv('RERANK_CONCURRENCY','1')
+    state={'allowed':True,'released':False}
+    class Lock:
+        def acquire(self,blocking=False):
+            assert blocking is False
+            state['allowed']=False
+            return False
+        def locked(self):return False
+        def release(self):state['released']=True
+    model=SimpleNamespace(tokenizer=lambda *a,**k:{'input_ids':[1,2]},
+                          predict=lambda *a,**k:pytest.fail('Revoked evidence must not enter model'))
+    monkeypatch.setattr(module,'_INFERENCE_LOCK',Lock())
+    monkeypatch.setattr(module,'_load_model',lambda *a:model)
+    def check(rows):
+        if not state['allowed']:raise PermissionError('revoked while queued')
+    token=module.BEFORE_RERANK.set(check)
+    try:
+        with pytest.raises(PermissionError,match='queued'):
+            module.rerank('Question',[{'doc_id':'doc','chunk_text':'Original','score':1}],1)
+    finally:
+        module.BEFORE_RERANK.reset(token)
+    # Revocation after a failed claim is found before borrowing the model.
+    assert not state['released']
+
+
+@pytest.mark.parametrize('threads,batch', [(2, 8), (4, 16), (8, 32)])
+def test_batch_config_and_actual_threads_are_observed_before_predict(monkeypatch, threads, batch):
+    import sys
+    from types import SimpleNamespace
+    import retrieval.reranker as module
+    from runtime_support.performance import CURRENT, Observation
+    monkeypatch.setenv('RERANK_ENABLED', 'true')
+    monkeypatch.setenv('RERANK_DEVICE', 'cpu')
+    monkeypatch.setenv('RERANK_CPU_THREADS', str(threads))
+    monkeypatch.setenv('RERANK_BATCH_SIZE', str(batch))
+    events = []
+    # Report the runtime value, even when it differs from configured intent.
+    monkeypatch.setitem(sys.modules, 'torch', SimpleNamespace(get_num_threads=lambda: 24))
+    def predict(pairs, **kwargs):
+        events.append(('predict', kwargs['batch_size']))
+        return [1.]
+    monkeypatch.setattr(module, '_load_model', lambda *a: SimpleNamespace(
+        tokenizer=lambda *a, **k: {'input_ids': [1]}, predict=predict))
+    token = module.BEFORE_RERANK.set(lambda rows: events.append(('sources', len(rows))))
+    observation = Observation()
+    trace_token = CURRENT.set(observation)
+    try:
+        result = module.rerank('Question', [{'doc_id':'doc', 'chunk_text':'Original', 'score':1}], 1)
+    finally:
+        CURRENT.reset(trace_token)
+        module.BEFORE_RERANK.reset(token)
+    assert events == [('sources', 1), ('sources', 1), ('predict', batch)]
+    assert result[0]['rerank_status'] == 'completed'
+    assert observation.snapshot()['counts']['reranker.effective_cpu_threads'] == 24
+    assert observation.snapshot()['counts']['reranker.configured_cpu_threads'] == threads
+
+
+@pytest.mark.parametrize('name,value', [('RERANK_BATCH_SIZE', '0'), ('RERANK_CPU_THREADS', '33'),
+                                      ('RERANK_BATCH_SIZE', 'invalid')])
+def test_invalid_inference_config_does_not_silently_degrade(monkeypatch, name, value):
+    monkeypatch.setenv('RERANK_ENABLED', 'true')
+    monkeypatch.setenv(name, value)
+    with pytest.raises(ValueError):
+        rerank('Question', [{'doc_id':'doc', 'chunk_text':'Original'}], 1, predictor=lambda pairs: [1.])
 
 

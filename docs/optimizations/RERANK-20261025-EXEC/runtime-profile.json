@@ -1,0 +1,29 @@
+{
+  "schema": "javaqa-reranker-runtime-profile-v1",
+  "status": "measured-local-profile",
+  "environment_id": "javaqa-space-local-85docs-771chunks-v1",
+  "weight_mode": "fast",
+  "source_sha256": "3db3ff0e03c9874ef8f1c9d1f4d2f83b4c3c1ca2a26dcdd1e34b15303cb32f8b",
+  "ordinary_startup": {
+    "PERFORMANCE_TEST_ENABLED": "false"
+  },
+  "candidate": {
+    "RERANK_ENABLED": "true",
+    "RERANK_DEVICE": "cpu",
+    "RERANK_CPU_THREADS": "8",
+    "RERANK_BATCH_SIZE": "8",
+    "RERANK_CANDIDATE_K": "20",
+    "RERANK_SOURCE_SNAPSHOT_DEDUP": "true"
+  },
+  "control": {
+    "RERANK_CPU_THREADS": "4",
+    "RERANK_BATCH_SIZE": "8",
+    "RERANK_SOURCE_SNAPSHOT_DEDUP": "false"
+  },
+  "fixed_contract": {
+    "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "max_length": 512,
+    "top_k": 5
+  },
+  "notes": "CPU8 is measured on this host, not a portable hardware default. Benchmarking requires explicit loopback simulator profile on both services, with normal authorization checks and real generation HTTP disabled."
+}

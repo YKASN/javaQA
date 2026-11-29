@@ -19,14 +19,14 @@ class EnglishAnalyzer:
         except ImportError as exc:
             raise RuntimeError(
                 "BM25 English analyzer requires nltk for Snowball stemming. "
-                "Install the project dependencies: python -m pip install -r requirements.txt"
+                "Install the project dependencies: python -m pip install -r agent/requirements.txt"
             ) from exc
         try:
             from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
         except ImportError as exc:
             raise RuntimeError(
                 "BM25 English analyzer requires scikit-learn for English stop words. "
-                "Install the project dependencies: python -m pip install -r requirements.txt"
+                "Install the project dependencies: python -m pip install -r agent/requirements.txt"
             ) from exc
         self._stemmer = SnowballStemmer("english")
         self._stop_words = frozenset(ENGLISH_STOP_WORDS)

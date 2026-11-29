@@ -172,7 +172,7 @@ def test_search_prefers_selected_ids_without_leaving_allowlist(monkeypatch):
 
 @pytest.mark.parametrize(
     "unavailable_reason",
-    ["missing_context", "empty_allowlist", "missing_secret"],
+    ["missing_context", "empty_allowlist"],
 )
 def test_unavailable_attachment_search_skips_embedding_and_request(
     monkeypatch, unavailable_reason

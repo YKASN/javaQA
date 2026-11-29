@@ -1,11 +1,12 @@
-"""Request-local access and transitive evidence dependency enforcement.
+"""Request-local evidence and Java role/space authorization.
 
-No positive decision is cached. Tool output is checked before entering model
-context; inherited and newly read dependencies are rechecked before each model
-call and before releasing a buffered response.
+Enterprise content versions may differ from current files. Attachments and
+explicit historical policies retain source-version checks.
 """
 from __future__ import annotations
+from runtime_support.performance import observe, span, count
 
+import os
 import time
 from contextvars import ContextVar
 from threading import RLock
@@ -36,6 +37,7 @@ class AccessGuard:
     def allowed_documents(self, doc_ids: list[str] | None = None) -> list[str]:
         return self.permissions.get_accessible_doc_ids_strict(self.user_id, doc_ids=doc_ids)
 
+    @observe('guard.sanitize')
     def sanitize_request(self):
         # Validate the enabled actor even for direct answers without retrieval.
         self.allowed_documents([])
@@ -44,14 +46,40 @@ class AccessGuard:
             context = self.request.memory_context
             if context.actor.user_id != self.user_id or context.chat_id != self.request.session_id:
                 raise PermissionResolutionError("trusted_actor_mismatch", 403)
-            tail = []
-            for item in context.tail:
-                if item.provenance_complete and self._inherit_if_allowed(item.source_dependencies):
-                    tail.append(item)
-            snapshot = context.snapshot
-            if snapshot is not None and (not snapshot.provenance_complete or not self._inherit_if_allowed(snapshot.source_dependencies)):
-                snapshot = None
-            updates["memory_context"] = context.model_copy(update={"tail": tail, "snapshot": snapshot})
+            if context.authorization == "java-history-text-v1":
+                from agent.service.backend_authority import EXECUTION_SCOPE
+                if (EXECUTION_SCOPE.get() is None or not context.actor.authenticated
+                        or not getattr(self.permissions, "role_space_policy", False)):
+                    raise PermissionResolutionError("trusted_memory_not_authorized", 403)
+                # Conversation text is background, never new source evidence.
+                updates["memory_context"] = context
+            elif context.authorization == "java-verified-v1":
+                from agent.service.backend_authority import EXECUTION_SCOPE
+                if (EXECUTION_SCOPE.get() is None or not context.actor.authenticated
+                        or not context.provenance_complete
+                        or not getattr(self.permissions,'role_space_policy',False)):
+                    raise PermissionResolutionError("trusted_memory_not_authorized",403)
+                records=[*context.tail]+([context.snapshot] if context.snapshot is not None else [])
+                if any(not item.provenance_complete for item in records):
+                    raise PermissionResolutionError("source_provenance_incomplete",403)
+                # Java already selected reusable records. Preserve them, collect
+                # lineage, and recheck the combined sources at actual model use.
+                for dependency in context.source_dependencies:self._add(dependency)
+                for item in records:
+                    for dependency in item.source_dependencies:self._add(dependency)
+                updates["memory_context"]=context
+            else:
+                if getattr(self.permissions,'role_space_policy',False) and (context.tail or context.snapshot is not None):
+                    raise PermissionResolutionError("java_memory_authorization_required",403)
+                # Explicit historical providers retain their isolated contract.
+                tail = []
+                for item in context.tail:
+                    if item.provenance_complete and self._inherit_if_allowed(item.source_dependencies):
+                        tail.append(item)
+                snapshot = context.snapshot
+                if snapshot is not None and (not snapshot.provenance_complete or not self._inherit_if_allowed(snapshot.source_dependencies)):
+                    snapshot = None
+                updates["memory_context"] = context.model_copy(update={"tail": tail, "snapshot": snapshot})
         return self.request.model_copy(update=updates)
 
     def _inherit_if_allowed(self, dependencies) -> bool:
@@ -71,6 +99,7 @@ class AccessGuard:
         with self._lock:
             self._dependencies[key] = dependency
 
+    @observe('guard.prepare')
     def prepare_tool(self, name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         self.check_dependencies()
         arguments = dict(arguments)
@@ -79,8 +108,16 @@ class AccessGuard:
             candidates = filters.get("doc_ids", filters.get("doc_id"))
             if isinstance(candidates, str):
                 candidates = [candidates]
+            if "doc_ids" in filters and "doc_id" in filters:
+                singular = filters["doc_id"]
+                singular = [singular] if isinstance(singular, str) else singular
+                candidates = [value for value in candidates if value in singular]
             filters.pop("doc_id", None)
-            filters["doc_ids"] = self.allowed_documents(candidates)
+            # Runtime PermissionService delegates space scope to Java. Explicit
+            # historical injected providers can retain their stronger, old check.
+            selector = getattr(self.permissions, 'get_searchable_doc_ids_strict',
+                               self.permissions.get_accessible_doc_ids_strict)
+            filters["doc_ids"] = selector(self.user_id, doc_ids=candidates)
             arguments["filters"] = filters
         elif name == "get_document":
             doc_ids = arguments.get("doc_ids")
@@ -94,22 +131,23 @@ class AccessGuard:
             if context is None or not context.allowed_attachment_ids:
                 raise PermissionResolutionError("private_source_not_found", 404)
             selected = context.selected_attachment_ids or context.allowed_attachment_ids
-            with self.permissions._connect() as connection:
-                for attachment_id in selected:
-                    self._authorize_attachment(connection, attachment_id)
+            for attachment_id in selected:
+                self._authorize_attachment(attachment_id)
         elif name.startswith("wiki_"):
             # Derived Wiki pages have no complete transitive lineage contract yet.
             # Never pass their titles/summaries to the model as authorized context.
             raise PermissionResolutionError("wiki_provenance_unavailable", 503)
         return arguments
 
+    @observe('guard.rerank_sources')
     def validate_rerank_candidates(self, name: str, rows: list):
-        # Validate every model input against current permissions and versions.
+        # Validate candidate space access, independently of document content.
         # Unselected ranking candidates are not answer evidence dependencies.
         validation = AccessGuard(self.permissions, self.request, self.trace_id)
         validation.capture_tool(name, {'items': rows}, [])
 
-    def capture_tool(self, name: str, data: dict | None, evidence: list):
+    @observe('guard.capture')
+    def capture_tool(self, name: str, data: dict | None, evidence: list, *, reuse_knowledge_snapshots=False):
         records = [item.model_dump() for item in evidence]
         data = data or {}
         for key in ("documents", "sections", "items"):
@@ -126,7 +164,7 @@ class AccessGuard:
             values = {key: record.get(key) for key in ("knowledge_base_id", "document_id", "version_id", "content_hash")}
             values["version"] = record.get("source_version") or record.get("version")
             values["content_kind"] = record.get("content_kind", "excerpt")
-            if source_type == "knowledge":
+            if source_type == "knowledge" and self._historical_policy():
                 actual = self._knowledge_snapshot(doc_id)
                 document = self.permissions.source_provider._load(doc_id)
                 text = record.get("content") or record.get("chunk_text") or record.get("text") or record.get("snippet") or record.get("match_summary")
@@ -147,6 +185,9 @@ class AccessGuard:
             dependency = SourceDependency(source_type=source_type, doc_id=doc_id, **values)
             self._add(dependency)
         self.check_dependencies()
+
+    def _historical_policy(self):
+        return getattr(getattr(self.permissions, "source_provider", None), "mode", None) in {"native", "approved_snapshot"}
 
     def _knowledge_snapshot(self, doc_id: str) -> dict:
         from toolset.tool_layer.evidence_metadata import source_metadata
@@ -176,86 +217,61 @@ class AccessGuard:
         if dependency.source_type == "knowledge":
             if not permission_checked and dependency.doc_id not in self.allowed_documents([dependency.doc_id]):
                 raise PermissionResolutionError("source_not_found", 404)
-            current = self._knowledge_snapshot(dependency.doc_id)
-            if not dependency.content_hash:
-                raise PermissionResolutionError("source_provenance_unavailable", 403)
-            if dependency.content_hash != current.get("content_hash") or (dependency.version is not None and str(dependency.version) != str(current.get("source_version"))):
-                raise PermissionResolutionError("document_version_changed", 409)
+            if self._historical_policy():
+                current = self._knowledge_snapshot(dependency.doc_id)
+                if not dependency.content_hash:
+                    raise PermissionResolutionError("source_provenance_unavailable", 403)
+                if dependency.content_hash != current.get("content_hash") or (dependency.version is not None and str(dependency.version) != str(current.get("source_version"))):
+                    raise PermissionResolutionError("document_version_changed", 409)
             return
-        try:
-            with self.permissions._connect() as connection:
-                # Do not allow a disabled actor to use private-source-only recall.
-                actor = connection.execute("SELECT disabled FROM users WHERE id=?", (self.user_id,)).fetchone()
-                if actor is None or bool(actor[0]):
-                    raise PermissionResolutionError("actor_forbidden", 403)
-                if dependency.source_type == "personal":
-                    raise PermissionResolutionError("personal_library_removed", 410)
-                else:
-                    attachment_id = dependency.doc_id.removeprefix("attachment:")
-                    row, remote = self._authorize_attachment(connection, attachment_id)
-                    if not dependency.content_hash or dependency.version is None:
-                        raise PermissionResolutionError("source_provenance_unavailable", 403)
-                    if dependency.version is not None and str(row[5]) != str(dependency.version):
-                        raise PermissionResolutionError("document_version_changed", 409)
-                    if str(remote.get("evidence_version")) != str(dependency.version):
-                        raise PermissionResolutionError("document_version_changed", 409)
-                    if dependency.content_kind == "file":
-                        original = connection.execute("SELECT sha256 FROM attachments WHERE id=?", (attachment_id,)).fetchone()
-                        if original is None or not dependency.content_hash or original[0] != dependency.content_hash or remote.get("sha256") != dependency.content_hash:
-                            raise PermissionResolutionError("document_version_changed", 409)
-                    else:
-                        evidence = self._private_source(attachment_id, evidence=True)
-                        if not any(item.get("content_hash") == dependency.content_hash for item in evidence.get("items", [])):
-                            raise PermissionResolutionError("document_version_changed", 409)
-        except PermissionResolutionError:
-            raise
-        except Exception as exc:
-            raise PermissionResolutionError("private_source_permission_unavailable", 503) from exc
+        self.permissions.require_active_actor(self.user_id)
+        if dependency.source_type == "personal":
+            raise PermissionResolutionError("personal_library_removed", 410)
+        attachment_id = dependency.doc_id.removeprefix("attachment:")
+        remote = self._authorize_attachment(attachment_id)
+        if not dependency.content_hash or dependency.version is None:
+            raise PermissionResolutionError("source_provenance_unavailable", 403)
+        if str(remote.get("evidence_version")) != str(dependency.version):
+            raise PermissionResolutionError("document_version_changed", 409)
+        if dependency.content_kind == "file":
+            if remote.get("sha256") != dependency.content_hash:
+                raise PermissionResolutionError("document_version_changed", 409)
+        else:
+            evidence = self._private_source(attachment_id, evidence=True)
+            if not any(item.get("content_hash") == dependency.content_hash for item in evidence.get("items", [])):
+                raise PermissionResolutionError("document_version_changed", 409)
 
-    def _authorize_attachment(self, connection, attachment_id: str):
-        row = connection.execute("SELECT owner_id,scope,chat_id,topic_id,status,evidence_version,expires_at,deleted_at FROM attachments WHERE id=?", (attachment_id,)).fetchone()
-        # Drizzle integer(timestamp) and the attachment service use epoch seconds.
-        if row is None or row[7] is not None or (row[1] != "topic" and row[6] is not None and int(row[6]) <= int(time.time())) or row[4] not in {"ready", "needs_review"}:
-            raise PermissionResolutionError("private_source_not_found", 404)
+    def _authorize_attachment(self, attachment_id):
+        remote = self._private_source(attachment_id)
         context = getattr(self.request, "attachment_context", None)
         allowed_ids = context.allowed_attachment_ids if context else []
-        allowed = row[0] == self.user_id and (row[1] == "draft" and attachment_id in allowed_ids or row[1] == "chat" and row[2] == self.request.session_id)
-        if not allowed:
+        allowed = remote.get("owner_id") == self.user_id and (
+            remote.get("scope") == "draft" and attachment_id in allowed_ids
+            or remote.get("scope") == "chat" and remote.get("chat_id") == self.request.session_id)
+        if not allowed or remote.get("status") not in {"ready", "needs_review"} or remote.get("deleted"):
             raise PermissionResolutionError("private_source_not_found", 404)
-        remote = self._private_source(attachment_id)
-        if remote.get("status") not in {"ready", "needs_review"} or remote.get("owner_id") != row[0] or remote.get("scope") != row[1] or remote.get("chat_id") != row[2] or remote.get("topic_id") != row[3] or str(remote.get("evidence_version")) != str(row[5]):
-            raise PermissionResolutionError("document_version_changed", 409)
-        return row, remote
+        expiry = remote.get("expires_at")
+        if expiry is not None and int(expiry) <= int(time.time()):
+            raise PermissionResolutionError("private_source_not_found", 404)
+        return remote
 
-    @staticmethod
-    def _private_source(storage_id: str, *, evidence: bool = False) -> dict:
-        # This check also runs on the Agent event loop immediately before a
-        # model call. Synchronous HTTP to the same process would deadlock it.
-        try:
-            from data_persistence.private_files import get_private_file_store
-            store = get_private_file_store()
-            record = store.get_attachment(storage_id)
-            if not record:
-                raise PermissionResolutionError("private_source_not_found", 404)
-            if evidence:
-                return {"items": store.list_evidence([storage_id])}
-            excluded = {"blob_path", "key_id", "dedupe_domain", "deleted_at"}
-            return {key: value for key, value in record.items() if key not in excluded}
-        except PermissionResolutionError:
-            raise
-        except Exception as exc:
-            raise PermissionResolutionError("private_source_permission_unavailable", 503) from exc
+    def _private_source(self, storage_id, *, evidence=False):
+        record = self.permissions.attachment(self.user_id, self.request.session_id, storage_id)
+        return {"items": record.get("items", [])} if evidence else record
 
+    @observe('guard.dependencies')
     def check_dependencies(self):
-        self.allowed_documents([])
         with self._lock:
             dependencies = list(self._dependencies.values())
         # Batch only within this check boundary, never reuse a positive grant
         # across tool/model/persistence boundaries. Multiple chunks from one
         # source must not issue duplicate upstream checks in the same phase.
         knowledge_ids = list(dict.fromkeys(d.doc_id for d in dependencies if d.source_type == "knowledge"))
-        if knowledge_ids and set(knowledge_ids) != set(self.allowed_documents(knowledge_ids)):
-            raise PermissionResolutionError("source_not_found", 404)
+        if knowledge_ids:
+            if set(knowledge_ids) != set(self.allowed_documents(knowledge_ids)):
+                raise PermissionResolutionError("source_not_found", 404)
+        else:
+            self.allowed_documents([])
         for dependency in dependencies:
             self._check_one(dependency, permission_checked=True)
 

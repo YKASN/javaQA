@@ -1,0 +1,37 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "RERANK-GPU-20261027-V1-PLAN",
+  "label": "CPU线程联合调优与GPU验证计划及归因纠正",
+  "kind": "planning",
+  "outcome": "planned-not-executed",
+  "access_policy": "confluence_space_local",
+  "change": "追加纠正CPU算力耗尽的过度归因；核验24核CPU/RTX5070TiLaptop/CPU版Torch，规划独立CUDA环境和CPU-GPU对照，不改运行代码或原环境",
+  "notes": "0 GPU requests, no CUDA install, no claimed gains. Hardware actual Ultra9 275HX24cores24logical, RTX5070TiLaptop12227MiB, driver616.56, Torch2.12.1+cpu/cudaNone/is_availableFalse. Historical fixed4thread/.75RPS outcomes retain scores; they do not prove whole-machine CPU exhaustion. Plan jointCPUconcurrency1/2 threads4/8/12/24 then oneGPU FP32/FP16 batches8/16/20 with Redisoff/embeddingCPU/device-agnosticCPU budget. Planning only, no runtime code/default changes. Archive must be copied and SHA verified on migration.",
+  "previous_id": "RERANK-REDIS-20261027-V1-HARDEN",
+  "recorded_at_utc": "2026-10-27T06:30:50.680216+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/rerank-gpu-20261027-v1-plan",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/RERANK-GPU-20261027-V1/plan.md",
+    "docs/optimizations/RERANK-GPU-20261027-V1/learning.md",
+    "docs/optimizations/RERANK-GPU-20261027-V1/interpretation-correction.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/rerank-gpu-20261027-v1-plan/gpu-query.csv": "df6f88fb101dae9446fa3b39772525d2fb80bf5dd3ab123808cdb5410440ab23",
+    "artifacts/performance/rerank-gpu-20261027-v1-plan/nvidia-smi.txt": "5827cb614d62951dfb62e3c02bc21c26c03c3dd6b0ba7ad166c7d261ad49282a",
+    "artifacts/performance/rerank-gpu-20261027-v1-plan/planning-manifest.json": "0e85ae202a2f8ad8166d913d7f76c33db9311c199aedfb2d5b96892a13d08f4e",
+    "docs/optimizations/RERANK-GPU-20261027-V1/plan.md": "4b78e4b0293f99359d3399fc3a3ed26091b94d08febfdbefe601b01e6d1b1ec3",
+    "docs/optimizations/RERANK-GPU-20261027-V1/learning.md": "54f937a6a3f1594e812f2e37f1c2b84955ad59feab99b6d1e93c9feb7037703c",
+    "docs/optimizations/RERANK-GPU-20261027-V1/interpretation-correction.md": "65dda91b84cbd41e456b44b855ab9af8c98bb0d7542e7fd9356f2bfe90bcf49f"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/RERANK-GPU-20261027-V1-PLAN.zip",
+    "sha256": "aacc92926d246f8b3c30ff51c7bb2397b96c34c423a1bc825093d0fce5e18245"
+  }
+}

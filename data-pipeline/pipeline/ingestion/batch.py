@@ -8,8 +8,8 @@ from pathlib import Path
 
 from models.document import Document
 from parsers.registry import parse_file
-from data_persistence.vector import MilvusStore
-from data_persistence.documents import resolve_documents_dir, save_document
+from backend_data.vectors import MilvusStore
+from backend_data.documents import resolve_documents_dir, save_document
 from retrieval.bm25_index import BM25Index
 from pipeline.ingestion.publication import index_document
 from pipeline.confluence.lifecycle import mark_retraction_pending, finish_retraction
@@ -40,10 +40,8 @@ def open_targets(host: str, port: str, *, required: bool = False) -> IndexTarget
 
 
 def refresh_keyword_index(documents: list[Document], documents_dir: Path, *, vectors: bool) -> None:
-    index = BM25Index()
-    index.build_from_documents(str(documents_dir))
-    index_path = os.getenv("BM25_INDEX_PATH") or str(documents_dir.parent / "bm25_index.pkl")
-    index.save(index_path)
+    # Java's document transaction persists lexical chunks. Python compiles request-scoped
+    # immutable BM25 models from those records; there is no pickle publication.
     indexed_at = datetime.now(timezone.utc).isoformat()
     for document in documents:
         document.metadata.update({
@@ -66,6 +64,9 @@ def run_batch(
     documents_dir = Path(documents_dir) if documents_dir is not None else resolve_documents_dir()
     if documents_dir.resolve() != resolve_documents_dir().resolve():
         raise ValueError("documents_dir must match the configured persistence directory")
+    if os.getenv('KB_ASYNC_INDEX_ENABLED', 'false').lower() == 'true':
+        from pipeline.ingestion.async_submit import submit_batch
+        return submit_batch(file_paths, chunk_size=chunk_size, overlap=overlap, retractions=retractions)
     targets = open_targets(milvus_host, milvus_port, required=strict or require_vectors)
     for retraction in retractions:
         mark_retraction_pending(retraction)
@@ -82,17 +83,29 @@ def run_batch(
                 raise
             print(f"[Warning] Retraction pending for {retraction.document_id}: {exc}")
     documents = []
+    source_catalog = None
     for file_path in file_paths:
         try:
+            from backend_data.documents import save_source_input
+            save_source_input(file_path)
             parsed = parse_file(str(Path(file_path).resolve()))
             if strict and not parsed:
                 raise RuntimeError("Parser returned no documents during strict reindex")
             for document in parsed:
-                indexed = index_document(
-                    document, chunk_size=chunk_size, overlap=overlap,
-                    evidence_milvus=targets.evidence, section_milvus=targets.sections,
-                    has_milvus=targets.available,
-                )
+                from pipeline.confluence.catalog import SourceCatalogClient, is_confluence
+                if is_confluence(document.model_dump(mode='json')) and source_catalog is None:
+                    source_catalog = SourceCatalogClient()
+                try:
+                    indexed = index_document(
+                        document, chunk_size=chunk_size, overlap=overlap,
+                        evidence_milvus=targets.evidence, section_milvus=targets.sections,
+                        has_milvus=targets.available,
+                        source_catalog=source_catalog,
+                    )
+                except Exception:
+                    if source_catalog is not None:
+                        source_catalog.pending.pop(document.doc_id, None)
+                    raise
                 if strict and not indexed:
                     raise RuntimeError("Document produced no chunks during strict reindex")
                 if indexed:
@@ -103,6 +116,12 @@ def run_batch(
             print(f"[Error] Failed to ingest {file_path}: {exc}")
     if documents or retractions:
         refresh_keyword_index(documents, documents_dir, vectors=targets.available)
+        if source_catalog is not None:
+            # Only activate snapshots for documents that actually completed
+            # vector/JSON publication AND the final lexical index refresh.
+            successful = {document.doc_id for document in documents}
+            source_catalog.pending = {id: token for id, token in source_catalog.pending.items() if id in successful}
+            source_catalog.commit()
         for retraction in cleaned:
             finish_retraction(retraction)
     return documents

@@ -1,0 +1,40 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "JAVA-ADMISSION-READINESS-20261026-V2",
+  "label": "Java admission final readiness: SSE and queued execution regressions",
+  "kind": "tooling",
+  "outcome": "passed",
+  "access_policy": "confluence_space_local",
+  "change": "Complete normal SSE readable overload handling and full queue/security regressions before formal source freeze",
+  "notes": "Java30 and tooling36 pass; includes normal Chat stream saturation, busy cleanup, cancellation/logout while queued, FIFO, bounds and release safety. Performance decision remains pending.",
+  "previous_id": "PLAN-JAVA-ADMISSION-20261026-V1",
+  "recorded_at_utc": "2026-10-26T11:41:29.536687+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/java-admission-20261026-v1/readiness-v2",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/JAVA-ADMISSION-20261026-V1/plan.md",
+    "docs/optimizations/JAVA-ADMISSION-20261026-V1/learning.md",
+    "docs/optimizations/JAVA-ADMISSION-20261026-V1/protocol-notes.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/java-admission-20261026-v1/readiness-v2/com.javaqa.backend.BackendIntegrationTest.txt": "f03455e9ae87e58c520a2f198bbb55e0bcf60b92dd459cbbfeaecc4193e559af",
+    "artifacts/performance/java-admission-20261026-v1/readiness-v2/com.javaqa.backend.ModelAdmissionTest.txt": "cd4c49ff8e7590d8cdc33ad204269b001f704e8f6bb680846a6e52c1483639ef",
+    "artifacts/performance/java-admission-20261026-v1/readiness-v2/com.javaqa.backend.RpcTelemetryTest.txt": "8bab227e570c1ca5783d60f01a203b5e12570045a5dbc620243f07bcebac5c04",
+    "artifacts/performance/java-admission-20261026-v1/readiness-v2/maven-package-sse-final.log": "41d93979a49b85589b30e015efafabf3cfd86dcf5dca45cb190ff86eb33b29f1",
+    "artifacts/performance/java-admission-20261026-v1/readiness-v2/readiness.json": "282e2ebb966e42e2c5443e64b6a99a6fa7b32ae67178338845070a1c95daf338",
+    "artifacts/performance/java-admission-20261026-v1/readiness-v2/tooling-final.log": "d86a33d06887001cf1e8ae27fa55be71bf5b762fc63b8ec1c9bd780536595b7f",
+    "docs/optimizations/JAVA-ADMISSION-20261026-V1/plan.md": "d1aa31a05b776150da70baa2a55e3b74a2a5a823a5bc7b21629d875ee925ebc7",
+    "docs/optimizations/JAVA-ADMISSION-20261026-V1/learning.md": "65315fc88570cac1aab24c867d6b6f383e7949e07a467f64a2d96ab28bbc05b7",
+    "docs/optimizations/JAVA-ADMISSION-20261026-V1/protocol-notes.md": "52dd49080e1cf987361512880e8ea01c154024c0fb906884213184d16fd51dfa"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/JAVA-ADMISSION-READINESS-20261026-V2.zip",
+    "sha256": "f1bcf4d65ebbb1d5415abd200554dc025ec1d283e8e813ee790940620f9caec1"
+  }
+}

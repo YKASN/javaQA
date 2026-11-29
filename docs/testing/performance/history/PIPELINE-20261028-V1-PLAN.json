@@ -1,0 +1,60 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "PIPELINE-20261028-V1-PLAN",
+  "label": "流水线重复工作与超时治理方案",
+  "kind": "plan",
+  "outcome": "planned-unverified",
+  "access_policy": "confluence_space_local",
+  "change": "Plan phase-local source deduplication, event-driven model waits, configurable tokenizer diagnostics, deadline propagation and question-cache connection reuse; no runtime changes",
+  "notes": "0 requests; no tests or services started. Recent space/lease implementations remain unverified. Short future tests screen candidates only; formal matching baseline required for capacity claims.",
+  "previous_id": "SOURCE-DIFF-20261027-V1-CORRECTION",
+  "recorded_at_utc": "2026-10-28T02:58:31.407287+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/pipeline-20261028-v1-plan",
+  "source_revisions": [
+    {
+      "commit": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "dirty": true,
+      "source_sha256": "98108999aed12ec5cadaf24266b9442b6fd54aef8a5b61e94442ef3937a56036"
+    }
+  ],
+  "runs": [
+    {
+      "name": "pipeline-20261028-v1-plan",
+      "selected": true,
+      "workload": {
+        "type": "static-review-plan",
+        "requests": 0
+      },
+      "source_sha256": "98108999aed12ec5cadaf24266b9442b6fd54aef8a5b61e94442ef3937a56036",
+      "questions_sha256": null,
+      "comparability": null,
+      "requests": 0,
+      "successes": 0,
+      "p95_ms": null,
+      "successful_rps": null,
+      "gate_failures": [
+        "plan_only_not_tested"
+      ]
+    }
+  ],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/PIPELINE-20261028-V1/plan.md",
+    "docs/optimizations/PIPELINE-20261028-V1/learning.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/pipeline-20261028-v1-plan/manifest.json": "5de73e68968c1e7fb4d9fb8065011bd9ceead23747629c92b33cea957093c897",
+    "artifacts/performance/pipeline-20261028-v1-plan/reviewed-source.zip": "df6f3db211a794023c54ac64fcebca3d321a86ca7e0086cd43684f72f8f5c533",
+    "artifacts/performance/pipeline-20261028-v1-plan/summary.json": "227467468a1016ae8b0f75d13b757f5e535c8c819336edeb34cedf697761eb50",
+    "docs/optimizations/PIPELINE-20261028-V1/plan.md": "5b13c01b5fcf8c9763c9ec2dd3b6b37ebe58928a3f9bd7cfd939293dc904a2d0",
+    "docs/optimizations/PIPELINE-20261028-V1/learning.md": "b2fa93717b61503a42b5be572fad557ef222ce554d4fc9a90a6fbaf22088d1cd"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/PIPELINE-20261028-V1-PLAN.zip",
+    "sha256": "a1f48b140bec6460842bd9880f9969ac5bb3003e309b04e703d1c898098dd21e"
+  }
+}

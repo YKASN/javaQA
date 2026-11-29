@@ -25,7 +25,7 @@ def attach_context(rows, lookup):
                 continue
             if identity(neighbor)[:2] != identity(row)[:2]:
                 continue
-            if neighbor.get('read_status') != 'original_excerpt_loaded':
+            if neighbor.get('read_status') not in {'original_excerpt_loaded', 'indexed_chunk'}:
                 continue
             if (neighbor.get('locator') or {}).get('section_path') != locator.get('section_path'):
                 continue

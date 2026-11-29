@@ -1,0 +1,77 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "JAVA-EVIDENCE-AUTH-20261028-V1",
+  "label": "Java evidence authorization migration phase 1 (UNVERIFIED)",
+  "kind": "optimization",
+  "outcome": "incomplete",
+  "access_policy": "confluence_space_local",
+  "change": "Java-local Chat release/history, Memory reuse and saved-excerpt Reader authorization; remove PythonClient.verify; retain attachment and Python compute-boundary checks",
+  "notes": "UNVERIFIED: no compile, tests, model calls, deployment or benchmark. Regression source added only. Before snapshot covers five call-site files; after source snapshot covers 22 allowlisted files with SHA-256. No measured latency/QPS improvement. Preserve ignored archive on migration and verify its SHA-256.",
+  "previous_id": "PIPELINE-20261028-V2",
+  "recorded_at_utc": "2026-10-28T13:30:35.414594+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/JAVA-EVIDENCE-AUTH-20261028-V1",
+  "source_revisions": [
+    {
+      "source_sha256": "b367d8580f18fa525a5c7155f12cb8d9cc0098afcbf4c18e9b5d02c5d19f1cb4",
+      "git_head": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "git_dirty": true,
+      "files_sha256": {
+        "backend/src/main/java/com/javaqa/backend/EvidenceAuthorization.java": "0bed0358e4007581b6c3145fc38223cb0b66141c186bdd76416fe3a5c982845b",
+        "backend/src/main/java/com/javaqa/backend/ChatService.java": "5ddf3fda582c3fe2abcee2d59a08f3f6afafaaede37ea940cb90f71b71839146",
+        "backend/src/main/java/com/javaqa/backend/MemoryService.java": "dbdc1e00b072695cad7213080a998bc25266886bef7af3b604681e2161183380",
+        "backend/src/main/java/com/javaqa/backend/PythonClient.java": "fa2eb518300cef337b06e0aed513a50b28c0c19e1d43287d8dbdb57083047114",
+        "backend/src/main/java/com/javaqa/backend/SourceController.java": "07311dbf93c2951e79efe136f3053ad904d769cd5fb5cd8dec2becdc0a33b2af",
+        "backend/src/main/java/com/javaqa/backend/SpaceAccess.java": "aa171729ee1eafddb0f688a1539a034c9d4333daf18fadba6f670f958cbf06ea",
+        "backend/src/main/java/com/javaqa/backend/AttachmentService.java": "68c5b0c165e62fe834c0468f6c1a318b0c2d0e9ed41635be560d52a884b437ca",
+        "backend/src/test/java/com/javaqa/backend/EvidenceAuthorizationTest.java": "ad6836bf6e23077687c239790529a5751379f72a6d4bbabce9113d27e38dabfa",
+        "backend/src/test/java/com/javaqa/backend/BackendIntegrationTest.java": "d92e803547b894bff27c9f877235957f81e1dbaa67e10ba6a557a611458949b9",
+        "agent/agent/api/access_routes.py": "c4147f3578fca98ae7b58cdf1cef8d5f34e48dbd760be28997190cb12c6f51d7",
+        "agent/agent/api/compute_routes.py": "e98e003ad0b8d66dfe5506deddc9f52249782761f4e726fe84d70d3148f98ee3",
+        "agent/agent/service/access_guard.py": "872bd5fefdad1c5319c1cf55a5f596d295c6636d8c57d57bc141901fbe68e8dd",
+        "agent/agent/service/permission_service.py": "ca129b1228ff3e077dd1a607152296a09452cb89ac9a8116d3a580a5fe3d7fe9",
+        "agent/tests/unit/test_local_space_access.py": "f8f7d755cebdb12440e75de05e199876f077367389cab765eb895003e85154a9",
+        "README.md": "776a2b53a399fe6c2df271c5301841323a83993969b90aff59a0694b03cbfc3a",
+        "backend/README.md": "597b47677fb9b1523bb73e136599751b2f8a5bc4d2b8e6db89d25546ec85c51e",
+        "agent/README.md": "23e266b196ce1506d7cddf8d3b48f8153995f33acc1052afe797b40724c8c14b",
+        "AGENTS.md": "61eccc02e1d549cd6ea8fc6d95d691f40dfec1be6b54ebcb43108244f9f3a47c",
+        "agent/docs/API_CONTRACT.md": "6eccdde23120d2a28691363013939c13239aea1e1187af35d2862b72368e4fcb",
+        "agent/docs/interface_contract.md": "a6ebd5962255cff750dfdff35936b9bb7f267c4e4d311408b0b86aebb5a7b7b2",
+        "docs/access-evidence/access-evidence-architecture.md": "8bdaf1a8ae0ab0ed95cec1b7beede1ef203c3fe34e001edbc78682f0477aa0c1",
+        "docs/access-evidence/access-evidence-integration.md": "2a1e77ba326df486f76a164eee04b5d6e3b5b32173dcfefa346d516a40f81af4"
+      },
+      "snapshot": "source-after.zip"
+    }
+  ],
+  "runs": [],
+  "incomplete_runs": [
+    "JAVA-EVIDENCE-AUTH-20261028-V1"
+  ],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/JAVA-EVIDENCE-AUTH-20261028-V1/plan.md",
+    "docs/optimizations/JAVA-EVIDENCE-AUTH-20261028-V1/learning.md",
+    "docs/optimizations/JAVA-EVIDENCE-AUTH-20261028-V1/results.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/JAVA-EVIDENCE-AUTH-20261028-V1/access_routes.py.before.txt": "8a349716992c6772eaecf92aaf0d2fd64ef0c5d30eff8d1264ca5dd88eff7d85",
+    "artifacts/performance/JAVA-EVIDENCE-AUTH-20261028-V1/before.json": "3a4a5f7ad67c31cee625de1a1d95e45c69e70a58b80a2780a19de05802570cdc",
+    "artifacts/performance/JAVA-EVIDENCE-AUTH-20261028-V1/ChatService.java.before.txt": "c035afc43b2bd4613d05ac6ea05d77d1b3ef2d855480c0ab8162cdf07594b05f",
+    "artifacts/performance/JAVA-EVIDENCE-AUTH-20261028-V1/manifest.json": "09cec223747b9d1ae3b1837c7db5fc9130212c9af78491937b508274dd1141a0",
+    "artifacts/performance/JAVA-EVIDENCE-AUTH-20261028-V1/MemoryService.java.before.txt": "5447a05ed8d9bf0b02a5524c86a185ff0433f5d18c3736fcdaf0e6b49af5a179",
+    "artifacts/performance/JAVA-EVIDENCE-AUTH-20261028-V1/migration.diff.txt": "c758345ec2782c218dd7823affed3dc7b9fb5665a6e2dd53b1efd7e8738c5003",
+    "artifacts/performance/JAVA-EVIDENCE-AUTH-20261028-V1/PythonClient.java.before.txt": "94bf30ff995e3e109402f21d59f3b80b7a386fcc820950be978b1d3e8f9af3e6",
+    "artifacts/performance/JAVA-EVIDENCE-AUTH-20261028-V1/source-after.zip": "b73ace95b72d1109188b69f932958ef228236bc495da2f94cff7eff097eca82a",
+    "artifacts/performance/JAVA-EVIDENCE-AUTH-20261028-V1/SourceController.java.before.txt": "4eddd54e0516e97353888dabd53f65327259c882edc1ce4ad50b583173522038",
+    "artifacts/performance/JAVA-EVIDENCE-AUTH-20261028-V1/static-review.txt": "8d024bab6438c6618feb215bc52ee3aba2c2c0041a4876a9c65a368a86ce23f2",
+    "docs/optimizations/JAVA-EVIDENCE-AUTH-20261028-V1/plan.md": "9ff0c96ea147eb27459fbec15f7aa2815d6ee78ef07fde38e5a7dbd63a06af13",
+    "docs/optimizations/JAVA-EVIDENCE-AUTH-20261028-V1/learning.md": "c6e1653224d0716bc5b648096f732191a610a7887b1a205bd885c2cab9cc5987",
+    "docs/optimizations/JAVA-EVIDENCE-AUTH-20261028-V1/results.md": "a17ba79b4449055d55113bff3bd7d0bb6bc7c059e75f43b552fea06a5b23cfe5"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/JAVA-EVIDENCE-AUTH-20261028-V1.zip",
+    "sha256": "1860edefb3187a8690b1cb2fd193e0611f5165ae018cea1b83cd6d4f78574d01"
+  }
+}

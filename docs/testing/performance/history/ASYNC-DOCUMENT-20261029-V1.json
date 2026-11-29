@@ -1,0 +1,33 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "ASYNC-DOCUMENT-20261029-V1",
+  "label": "文档异步解析与索引更新：规划与学习说明",
+  "kind": "planning-only",
+  "outcome": "PLANNED_NOT_IMPLEMENTED_NOT_TESTED",
+  "access_policy": "confluence_space_local",
+  "change": "Plan separate RocketMQ workflows for incremental knowledge-base indexing and attachment extraction, durable outbox, Redis deduplication, MySQL CAS/fencing and deterministic index publication.",
+  "notes": "Planning only. Static inspection fingerprints recorded; no runtime code changed, tests, baseline, migration or deployment. Current attachments already use an asynchronous in-process pool; backend MySQL/RocketMQ integration remains planned. Document links and whitespace checked. Archive is local protected history and requires separate migration/backup.",
+  "previous_id": "EMBED-PARALLEL-20261028-V1",
+  "recorded_at_utc": "2026-10-29T02:52:15.892814+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/ASYNC-DOCUMENT-20261029-V1",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/ASYNC-DOCUMENT-20261029-V1/plan.md",
+    "docs/optimizations/ASYNC-DOCUMENT-20261029-V1/learning.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/ASYNC-DOCUMENT-20261029-V1/planning-inspection.json": "0c41c02dd2d33153a508c83fb53e5f1bfe8f6860aa2510ae204abee987fdd097",
+    "docs/optimizations/ASYNC-DOCUMENT-20261029-V1/plan.md": "81c89788effe281a5f547dfa21f72e1520b0d4ed78ab92ed89bc3a965d4f39d9",
+    "docs/optimizations/ASYNC-DOCUMENT-20261029-V1/learning.md": "d05d10c169173a815a299bf3c8e116d7f3f25ddddaad38eaa2a6fc19c836076d"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/ASYNC-DOCUMENT-20261029-V1.zip",
+    "sha256": "fd2413cdec10f84981aa54d77d241cbc4ba2a1937574f3fb1f555b9339678f53"
+  }
+}

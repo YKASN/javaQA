@@ -10,7 +10,7 @@ from agent.config.settings import settings
 from agent.errors.exceptions import LLMError, LLMToolCallValidationError
 from agent.llm.base import BaseLLM
 from agent.llm.provider_options import apply_provider_options, is_groq, is_openrouter
-from data_persistence.admission import admitted_post
+from agent.llm.transport import admitted_post, require_real_model_enabled, gateway_enabled, gateway_json_request
 
 
 class LLMClient(BaseLLM):
@@ -58,17 +58,8 @@ class LLMClient(BaseLLM):
         msg = self.chat(messages)
         return (msg.get("content") or "").strip()
 
-    def chat(
-        self,
-        messages: list[dict],
-        tools: list[dict] | None = None,
-        *,
-        temperature: float | None = None,
-        max_tokens: int | None = None,
-        **kwargs,
-    ) -> dict:
-        """Calls the OpenAI-compatible chat/completions endpoint with messages and tools, with retry on 503/429."""
-        endpoint = f"{settings.LLM_API_BASE.rstrip('/')}/chat/completions"
+    def prepare_chat_payload(self, messages, tools=None, temperature=None, max_tokens=None, **kwargs):
+        """Build the non-streaming wire body without performing network I/O."""
         payload = {
             "model": self.model,
             "messages": messages,
@@ -84,6 +75,21 @@ class LLMClient(BaseLLM):
         if self.enable_thinking is not None:
             payload["enable_thinking"] = self.enable_thinking
         payload = apply_provider_options(payload, settings.LLM_API_BASE)
+
+        return payload
+
+    def chat(
+        self,
+        messages: list[dict],
+        tools: list[dict] | None = None,
+        *,
+        temperature: float | None = None,
+        max_tokens: int | None = None,
+        **kwargs,
+    ) -> dict:
+        """Calls the OpenAI-compatible chat/completions endpoint with messages and tools, with retry on 503/429."""
+        endpoint = f"{settings.LLM_API_BASE.rstrip('/')}/chat/completions"
+        payload = self.prepare_chat_payload(messages, tools, temperature, max_tokens, **kwargs)
 
         headers = {
             "Content-Type": "application/json",
@@ -273,15 +279,15 @@ class LLMClient(BaseLLM):
     @staticmethod
     def _request_json(request: Request) -> dict:
         """Retry one transient transport failure, never deterministic HTTP errors."""
-        from data_persistence.runtime import enabled
-        if enabled():
-            response = admitted_post(requests.post, request.full_url,
-                json=json.loads(request.data.decode('utf-8')),
-                headers=dict(request.header_items()), timeout=settings.LLM_TIMEOUT)
-            response.raise_for_status()
-            return response.json()
+        require_real_model_enabled()
+        if gateway_enabled():
+            from agent.service.access_guard import check_model_access
+            check_model_access()
+            return gateway_json_request(request)
         for attempt in range(2):
             try:
+                from agent.service.access_guard import check_model_access
+                check_model_access()
                 with urlopen(request, timeout=settings.LLM_TIMEOUT) as response:
                     return json.loads(response.read().decode("utf-8"))
             except HTTPError as exc:

@@ -105,7 +105,7 @@ def _get_local_model():
     local_model_path = os.environ.get("LOCAL_EMBEDDING_MODEL_PATH", "").strip()
     if not local_model_path:
         workspace_model_dir = os.path.abspath(
-            str(Path(__file__).resolve().parents[3] / "data-persistence" / "models" / "bge-small-en-v1.5")
+            str(Path(__file__).resolve().parents[3] / "local-assets" / "models" / "bge-small-en-v1.5")
         )
         local_model_path = workspace_model_dir
 

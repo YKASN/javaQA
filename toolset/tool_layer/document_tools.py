@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 from typing import Any, Dict
 
-from data_persistence.vector import matches_filters, normalize_filters
+from backend_data.vectors import matches_filters, normalize_filters
 
 from .base_tool import BaseTool
 from .evidence_metadata import chunk_metadata, source_metadata
@@ -48,12 +48,15 @@ def _document_type(document: dict) -> str:
 class DocumentRepository:
     """Read production document JSON files with path-boundary validation."""
 
-    def __init__(self, documents_dir: Path) -> None:
-        self.documents_dir = documents_dir.resolve()
+    def __init__(self, documents_dir: Path | None = None) -> None:
+        self.documents_dir = documents_dir.resolve() if documents_dir is not None else None
 
     def load(self, doc_id: str) -> dict | None:
         if not isinstance(doc_id, str) or not _DOC_ID_PATTERN.fullmatch(doc_id):
             raise ValueError("invalid_doc_id")
+        if self.documents_dir is None:
+            from backend_data.documents import load_document
+            return load_document(doc_id)
         path = (self.documents_dir / f"{doc_id}.json").resolve()
         if path.parent != self.documents_dir:
             raise ValueError("invalid_doc_id")
@@ -64,6 +67,9 @@ class DocumentRepository:
         return value if isinstance(value, dict) and value.get("active_version", True) is True else None
 
     def list(self) -> list[dict]:
+        if self.documents_dir is None:
+            from backend_data.client import request, actor
+            return request('GET','/internal/python/data/catalog',params={'user_id':actor()})['documents']
         if not self.documents_dir.is_dir():
             return []
         documents = []
@@ -83,7 +89,7 @@ class FindDocumentsTool(BaseTool):
 
     def __init__(self, search_tool) -> None:
         self.search_tool = search_tool
-        self.repository = DocumentRepository(search_tool.documents_dir)
+        self.repository = DocumentRepository(None if getattr(search_tool,'_java_persistence',False) else search_tool.documents_dir)
 
     @property
     def name(self) -> str:
@@ -201,7 +207,7 @@ class FindDocumentsTool(BaseTool):
 class GetDocumentTool(BaseTool):
     """Read the full parsed text and citation chunks of selected documents."""
 
-    def __init__(self, documents_dir: Path) -> None:
+    def __init__(self, documents_dir: Path | None = None) -> None:
         self.repository = DocumentRepository(documents_dir)
 
     @property

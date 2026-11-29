@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: ${BACKEND_DATABASE_URL:jdbc:mysql://127.0.0.1:13306/javaqa?useUnicode=true&characterEncoding=UTF-8&serverTimezone=UTC}
+    username: ${BACKEND_DATABASE_USER:javaqa}
+    password: ${BACKEND_DATABASE_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  sql:
+    init:
+      mode: never
+  flyway:
+    enabled: true
+    locations: classpath:db/migration/mysql
+    clean-disabled: true

@@ -2,6 +2,7 @@
 import sqlite3
 import json
 from agent.schemas.tool_execution import Evidence
+from toolset.tool_layer.evidence_metadata import source_metadata
 from agent.service.permission_service import PermissionResolutionError
 from agent.service.access_guard import CURRENT_ACCESS_GUARD
 from tool_layer.search_tool import SearchTool
@@ -18,7 +19,7 @@ def test_cached_recall_rechecks_native_permission_and_source_hash(fixture,cached
     class SourceBackend(Backend):
         def search(self,query,**kwargs):
             self.calls+=1
-            return [{'doc_id':'doc1','chunk_index':0,'text':payload['content'],'score':1}]
+            return [{'doc_id':'doc1','chunk_index':0,'text':payload['content'],'score':1, **source_metadata(payload)}]
     backend=SourceBackend();tool=SearchTool(backend=backend,documents_dir=str(tmp_path))
     token=CURRENT_ACCESS_GUARD.set(guard)
     try:
@@ -26,7 +27,7 @@ def test_cached_recall_rechecks_native_permission_and_source_hash(fixture,cached
         first=tool.search_direct(**args)
         second=tool.search_direct(**args)
         assert backend.calls==1
-        guard.capture_tool('search_documents',{},[Evidence(doc_id='doc1',chunk_id=second[0]['chunk_id'],content=second[0]['chunk_text'],title=second[0]['title'],score=1,retrieval_query='What is documented?',retrieval_mode='hybrid',**{key:second[0][key] for key in ('source_version','content_hash','read_status','evidence_ref','locator')})])
+        guard.capture_tool('search_documents',{},[Evidence(doc_id='doc1',chunk_id=second[0]['chunk_id'],content=second[0]['chunk_text'],title=second[0]['title'],score=1,retrieval_query='What is documented?',retrieval_mode='hybrid',**{key:second[0][key] for key in ('source_version','content_hash','read_status','evidence_ref','locator') if key in second[0]})])
         documents['doc1']['version']='2'
         with pytest.raises(PermissionResolutionError,match='document_version_changed'):guard.check_dependencies()
         documents['doc1']['version']='1'

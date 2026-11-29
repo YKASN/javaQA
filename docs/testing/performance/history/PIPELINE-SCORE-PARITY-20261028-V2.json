@@ -1,0 +1,33 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "PIPELINE-SCORE-PARITY-20261028-V2",
+  "label": "8独立CUDA流评分与原路径一致",
+  "kind": "real-gpu-correctness",
+  "outcome": "8streams-scores-identical-top5-identical-parallel-passed",
+  "access_policy": "authorized-development-corpus",
+  "change": "Per-model CUDA stream, wait for weight load stream; native tensor result batch transfer",
+  "notes": "20 real text pairs,8 replicas8distinctstreams,max score delta0; not API QPS evidence.",
+  "previous_id": "PIPELINE-CAPACITY-20261028-TRIAL2",
+  "recorded_at_utc": "2026-10-28T12:17:21.581826+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/pipeline-score-parity-20261028-v2",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/PIPELINE-CAPACITY-20261028-V1/trial-3-plan.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/pipeline-score-parity-20261028-v2/probe.log": "4792838e005237e8d0015a8baeb1950261b8498c352b46112060ad0f70088538",
+    "artifacts/performance/pipeline-score-parity-20261028-v2/probe.py.txt": "8e197d767c28fc10befa5447fff5275cb5ae6afac43f314c163fbeb7f52d394f",
+    "artifacts/performance/pipeline-score-parity-20261028-v2/results.json": "feda12e684862216ab2ab1cb8a173a500f625bf5c7621d79f6f10f67cecceae3",
+    "docs/optimizations/PIPELINE-CAPACITY-20261028-V1/trial-3-plan.md": "127d52ab1f020663a17b713e522f74d5fb334f59052d9fa727b154cb004fb801"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/PIPELINE-SCORE-PARITY-20261028-V2.zip",
+    "sha256": "024c4d2df981d63c256c480bf1f84884696705b10a5113325b1bda4a54432ee5"
+  }
+}

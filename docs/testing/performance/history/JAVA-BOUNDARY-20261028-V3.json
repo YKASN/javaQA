@@ -1,0 +1,51 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "JAVA-BOUNDARY-20261028-V3",
+  "label": "Java业务权威与单次Python计算：回归通过",
+  "kind": "implementation-and-regression",
+  "outcome": "REGRESSION_PASS_NO_CAPACITY_CLAIM",
+  "access_policy": "confluence_space_local",
+  "change": "One complete compute RPC for all modes, Java-selected Memory envelope, aggregate source recheck, enterprise Reader old content and isolated historical policy regressions",
+  "notes": "59 Java;467 Python pass/1 skip;29 GPU controlled tests. Initial 19 Python failures retained and corrected; no real generation, no QPS claim. GPU4 source drift separately retained.",
+  "previous_id": null,
+  "recorded_at_utc": "2026-10-28T14:50:17.153208+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/java-boundary-20261028-v3",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/JAVA-BOUNDARY-20261028-V3/plan.md",
+    "docs/optimizations/JAVA-BOUNDARY-20261028-V3/learning.md",
+    "docs/optimizations/JAVA-BOUNDARY-20261028-V3/results.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/java-boundary-20261028-v3/java-boundary-v3-contract-failures.log": "dea8b09b631055ca37cac2149932685ad86a0fb677cbe6ede8f4b68fd275235a",
+    "artifacts/performance/java-boundary-20261028-v3/java-boundary-v3-gpu-regression.log": "51fe82021fb00a8ec165bccd9a9260defd61f1d5fd76acdae28732e271b40254",
+    "artifacts/performance/java-boundary-20261028-v3/java-boundary-v3-mvn-final.log": "f4e54bb73cf73ba467d047279ad6582e5d84f1082285e39d31e525277350412e",
+    "artifacts/performance/java-boundary-20261028-v3/java-boundary-v3-mvn.log": "c62151b51aacdccb75406c9ee9f740f0cb714862794f7a141ac1f930aab3cca9",
+    "artifacts/performance/java-boundary-20261028-v3/java-boundary-v3-python-final.log": "63467c3ff6a835d5d6b1dd3d5c081b4a1daa5a8078f3a9b03e85521a328b5d44",
+    "artifacts/performance/java-boundary-20261028-v3/java-boundary-v3-python-full.log": "6ced2f4044e649a09a268092f972d3edd36325c5fd919492cf434da444f1b12a",
+    "artifacts/performance/java-boundary-20261028-v3/java-boundary-v3-python.log": "4e64b67a307dc06581cdaff5342533420149f403a9edbb52c34dd4a7e807802c",
+    "artifacts/performance/java-boundary-20261028-v3/source/agent/agent/chat/fast.py.txt": "5005ae6c5efa9f4abcf47629da87729f52a34ebd4a16762c4b4ea0471379a77e",
+    "artifacts/performance/java-boundary-20261028-v3/source/agent/agent/schemas/chat.py.txt": "8a0dc66284e9da387fd84cda547649cdf9b2ed6545123c8eede5fdd144b6e711",
+    "artifacts/performance/java-boundary-20261028-v3/source/agent/agent/service/access_guard.py.txt": "0bd9ecacaac1663a3915c52b0e460d4557fa124f33baf1e6d1db0d173cd8734d",
+    "artifacts/performance/java-boundary-20261028-v3/source/agent/tests/unit/test_java_memory_authority.py.txt": "c14d0bdd6bb5577477f8501c8d7789ee070ad927a4b27a1874e18e2fdec5b424",
+    "artifacts/performance/java-boundary-20261028-v3/source/backend/src/main/java/com/javaqa/backend/AnswerOrchestrator.java.txt": "b84d7d1ef06b4e9ff345e616b01f40ec37a0548e25c76633bdcd304cc0c461c3",
+    "artifacts/performance/java-boundary-20261028-v3/source/backend/src/main/java/com/javaqa/backend/ChatService.java.txt": "917a01f5eac1bcfa5a382f3b3de1b6284c89775094d125e99e8c609b53132825",
+    "artifacts/performance/java-boundary-20261028-v3/source/backend/src/main/java/com/javaqa/backend/EvidenceAuthorization.java.txt": "0bed0358e4007581b6c3145fc38223cb0b66141c186bdd76416fe3a5c982845b",
+    "artifacts/performance/java-boundary-20261028-v3/source/backend/src/main/java/com/javaqa/backend/PythonClient.java.txt": "9028b8be4432f372d8ab41e693fe15525abe21cbf10e9a5b181447063e1624cb",
+    "artifacts/performance/java-boundary-20261028-v3/source/backend/src/test/java/com/javaqa/backend/AnswerOrchestratorTest.java.txt": "4ae6e5e8a4bb3c56308047334249f63f1af3f48388f088c7ba0fb0394a9cd5f8",
+    "artifacts/performance/java-boundary-20261028-v3/verification.json": "d8bf5811a90d54c9cc8f97e17d2ba40656d58db0c7625d645056a57407388191",
+    "docs/optimizations/JAVA-BOUNDARY-20261028-V3/plan.md": "fd92c4c27f7d47ddffb51a817497dd51daf43348c8feb70212c68514f1a0d124",
+    "docs/optimizations/JAVA-BOUNDARY-20261028-V3/learning.md": "9376266f8c50eee88176dc08efa4b75e40a782ddda2730089c7b194cd330a31a",
+    "docs/optimizations/JAVA-BOUNDARY-20261028-V3/results.md": "5c99323a6d3a00cf89409873d1280c4f234bf39d7baa25472c1066da33239ffd"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/JAVA-BOUNDARY-20261028-V3.zip",
+    "sha256": "93b9f7c1a696b57f26905cedec9a27f1d93cb5c5c7f1d92de37c1cf1a7565f62"
+  }
+}

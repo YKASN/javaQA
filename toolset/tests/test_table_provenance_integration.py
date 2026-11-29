@@ -22,25 +22,25 @@ def document():
     }
 
 
-def test_search_public_results_use_current_projection_geometry(tmp_path):
+def test_search_keeps_indexed_geometry_without_loading_current_body(tmp_path,monkeypatch):
     current = document()
     (tmp_path / "doc.json").write_text(json.dumps(current), encoding="utf-8")
     tool = SearchTool(documents_dir=str(tmp_path))
+    monkeypatch.setattr(tool,'_load_document_meta',lambda *args:pytest.fail('retrieval must not load the current body'))
     result = tool._normalize_results([{
         "doc_id": "doc", "chunk_index": 0, "text": "Current table",
         "score": 1, "table_id": "stale", "page_regions": [{"page_number": 99}],
     }], {"doc_ids": ["doc"]}, 0)[0]
-    assert result["table_id"] == "t1"
-    assert result["source_pages"] == [2, 3]
-    assert result["page_regions"][0]["bbox"] == [1, 2, 30, 40]
-    assert result["read_status"] == "original_excerpt_loaded"
+    assert result["table_id"] == "stale"
+    assert result["read_status"] != "original_excerpt_loaded"
 
 
-def test_stale_text_cannot_acquire_current_table_provenance():
-    result = SearchTool._read_provenance(document(), 0, "Previous table")
-    assert result["read_status"] == "retrieval_hit"
-    assert result["evidence_ref"] is None
-    assert "page_regions" not in result
+def test_missing_index_geometry_is_never_filled_from_current_document(tmp_path,monkeypatch):
+    tool=SearchTool(documents_dir=str(tmp_path))
+    monkeypatch.setattr(tool,'_load_document_meta',lambda *args:pytest.fail('no body fallback'))
+    result=tool._normalize_results([{'doc_id':'doc','chunk_index':0,'text':'Previous table','score':1}],{'doc_ids':['doc']},0)[0]
+    assert not result.get('page_regions')
+    assert not result.get('table_id')
 
 
 @pytest.mark.parametrize("bad_value", [math.nan, math.inf, -math.inf])

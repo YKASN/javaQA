@@ -16,7 +16,7 @@ from agent.service.access_guard import check_model_access
 from agent.service.permission_service import PermissionResolutionError
 from agent.tools.argument_validation import parse_arguments
 from agent.tools.executor import ToolExecutor
-from data_persistence.static_resources import resource
+from runtime_support.static_resources import resource
 
 
 class AgentRunner:

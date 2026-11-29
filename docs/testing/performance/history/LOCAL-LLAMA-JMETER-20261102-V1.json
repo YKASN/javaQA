@@ -1,0 +1,112 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "LOCAL-LLAMA-JMETER-20261102-V1",
+  "label": "Local Llama strict preflight",
+  "kind": "diagnostic",
+  "outcome": "failed",
+  "access_policy": "confluence_space_local",
+  "change": "Real local Llama Fast testing; separate strict, relaxed and user-authorized mixed-load protocols",
+  "notes": "Strict six-question preflight:1/6; errors and interrupted repeat retained.",
+  "previous_id": null,
+  "recorded_at_utc": "2026-11-02T14:51:01.712095+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "D:\\javaqa-runtime\\LOCAL-LLAMA-JMETER-20261102-V1\\artifacts\\performance\\v1-strict",
+  "source_revisions": [
+    {
+      "commit": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "dirty": true,
+      "source_sha256": "95a77b9b8631898648d3f99068357a81115e5c7657d7f140ace21ac97127d76a",
+      "scope": "complete-retrieval-workspace"
+    }
+  ],
+  "runs": [
+    {
+      "name": "preflight-1",
+      "selected": false,
+      "workload": null,
+      "source_sha256": "95a77b9b8631898648d3f99068357a81115e5c7657d7f140ace21ac97127d76a",
+      "questions_sha256": null,
+      "comparability": null,
+      "requests": 1,
+      "successes": 1,
+      "p95_ms": null,
+      "successful_rps": 0.0486357667428627,
+      "gate_failures": []
+    },
+    {
+      "name": "questions-preflight",
+      "selected": true,
+      "workload": null,
+      "source_sha256": "95a77b9b8631898648d3f99068357a81115e5c7657d7f140ace21ac97127d76a",
+      "questions_sha256": null,
+      "comparability": null,
+      "requests": 6,
+      "successes": 1,
+      "p95_ms": null,
+      "successful_rps": 0.016870234158850125,
+      "gate_failures": []
+    },
+    {
+      "name": "questions-repeat",
+      "selected": false,
+      "workload": null,
+      "source_sha256": "95a77b9b8631898648d3f99068357a81115e5c7657d7f140ace21ac97127d76a",
+      "questions_sha256": null,
+      "comparability": null,
+      "requests": 0,
+      "successes": 0,
+      "p95_ms": null,
+      "successful_rps": 0,
+      "gate_failures": []
+    }
+  ],
+  "incomplete_runs": [],
+  "exclusions": [
+    {
+      "reason": "Cold/setup/probe/failure/interrupted groups remain evidence; only the named cohorts are selected."
+    }
+  ],
+  "accepted_requests": 6,
+  "accepted_successes": 1,
+  "reports": [
+    "docs/optimizations/LOCAL-LLAMA-JMETER-20261102-V1/learning.md",
+    "docs/optimizations/LOCAL-LLAMA-JMETER-20261102-V1/plan.md",
+    "docs/optimizations/LOCAL-LLAMA-JMETER-20261102-V1/results.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/v1-strict/baseline.json": "25bc4dba7bb7aed2c75d6cbb41a21bb3bf6c8d4e6455b85683909fd65323c4de",
+    "artifacts/performance/v1-strict/corpus.json": "15547c186906cd4f6ec38382fa9c87c173d12158d7cb2abd4a95e1f8f457928d",
+    "artifacts/performance/v1-strict/java-regressions/maven-2.log": "fcd07851e072f22134b943445779d9b6053af439089616b44044b2411cff4c81",
+    "artifacts/performance/v1-strict/java-regressions/maven.log": "8ebc363f37fc05516e93c095d3f8c0d55eeb66834113f66f30d63dc6b045eb2f",
+    "artifacts/performance/v1-strict/plans.zip": "0d63e9d875e607c48d91b0f4e0fa260a83b4a60fc05cda8d52aeed2c68eaec5c",
+    "artifacts/performance/v1-strict/preflight-1/console.log": "0d15f9ed779ea84d5c16ada17ec880c8427d6aea0400877fa17744c3a6ac12f9",
+    "artifacts/performance/v1-strict/preflight-1/jmeter.log": "41174b67b11e04f020e6c63e6cf8e4b43dad405623fdf849f082c093b6254928",
+    "artifacts/performance/v1-strict/preflight-1/manifest.json": "42cc04f42bfa3ec421dc31381d784bfc354f7ea578c820932930f49733228ff5",
+    "artifacts/performance/v1-strict/preflight-1/samples.jtl": "b075dd22a1cc7040a83c2fb485d01a8e067fb1a5d3dbf90c214f740f0925ec4a",
+    "artifacts/performance/v1-strict/preflight-1/source.zip": "44728919322fdf318f3420adc77b1b456062038fa5ae7196b28aa9f47aebc20b",
+    "artifacts/performance/v1-strict/preflight-1/summary.json": "e604c1501d4aa68f47d10c95a95fd1314b82274f81933de3e9846976aaf2bcd9",
+    "artifacts/performance/v1-strict/questions-preflight/console.log": "8b7e38a8d4b2acc888283ca0269b73d808d85c45c8b74febc7ff6b3ca0f48f5f",
+    "artifacts/performance/v1-strict/questions-preflight/jmeter.log": "b2f935b59460d15236c9034fe0210d843c7c512715020c1f30c40340090646b9",
+    "artifacts/performance/v1-strict/questions-preflight/manifest.json": "8ca7a658b7a67a84f7adb776db91dbc6ce4d790f50d707aa50399d986d32a549",
+    "artifacts/performance/v1-strict/questions-preflight/samples.jtl": "48c0f34cd5acf5b93d271a42ef3b70271563458d55b049148301d3d916b517d7",
+    "artifacts/performance/v1-strict/questions-preflight/source.zip": "44728919322fdf318f3420adc77b1b456062038fa5ae7196b28aa9f47aebc20b",
+    "artifacts/performance/v1-strict/questions-preflight/summary.json": "443d331f485070358503fb842d8a863a4b6aa6ca76bcfa08e98a85e4d0e561f3",
+    "artifacts/performance/v1-strict/questions-repeat/console.log": "fac493fee79cb80b382711a55a777e695b0d7ab2d913fb8044e2cfeaa44899ca",
+    "artifacts/performance/v1-strict/questions-repeat/jmeter.log": "68afc64374d520961d1bf28ec7185391219ab21652839ce486b63aff957304b6",
+    "artifacts/performance/v1-strict/questions-repeat/manifest.json": "8ca7a658b7a67a84f7adb776db91dbc6ce4d790f50d707aa50399d986d32a549",
+    "artifacts/performance/v1-strict/questions-repeat/samples.jtl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/performance/v1-strict/questions-repeat/source.zip": "44728919322fdf318f3420adc77b1b456062038fa5ae7196b28aa9f47aebc20b",
+    "artifacts/performance/v1-strict/questions-repeat/summary.json": "bc96e8078fc87443d5d80fb2d91872b2abcb80cf533bda6c7e8f9aa3c5d0e295",
+    "artifacts/performance/v1-strict/resources-strict.csv": "bd9b49a66cbe60b42e17de76126b61ba98b6e6856424d047b93ab090009d4b91",
+    "artifacts/performance/v1-strict/security.json": "4cb952ea79e3fdec5c6e345c7860ab067507b8976d26391676a324c347278821",
+    "docs/optimizations/LOCAL-LLAMA-JMETER-20261102-V1/learning.md": "b7c45bde550484c57dfb29574604026405cbb1789e34e3d8705518aa81d79f01",
+    "docs/optimizations/LOCAL-LLAMA-JMETER-20261102-V1/plan.md": "4968fdaf399087135b134e8e29154c2e3723a4321ecc3cdd3cf4ba6bda6972ab",
+    "docs/optimizations/LOCAL-LLAMA-JMETER-20261102-V1/results.md": "3831e7c3ba1026661eeb734bd35e348c25d8ba609527c1cbfb7abdd1e2a106ab"
+  },
+  "archive": {
+    "path": "D:\\javaqa-runtime\\LOCAL-LLAMA-JMETER-20261102-V1\\artifacts\\performance\\archives\\LOCAL-LLAMA-JMETER-20261102-V1.zip",
+    "sha256": "5017feee2edeb102bdd0d068a1495b8dd30ce818f665a9add2b1533e3cb9f3e8"
+  },
+  "evidence_root": "D:\\javaqa-runtime\\LOCAL-LLAMA-JMETER-20261102-V1",
+  "file_hashes_relative_to": "D:\\javaqa-runtime\\LOCAL-LLAMA-JMETER-20261102-V1"
+}

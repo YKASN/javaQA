@@ -1,0 +1,63 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "RERANK-LEASE-20261027-V1",
+  "label": "来源准备移出模型独占租用，未验证",
+  "kind": "implementation-unverified",
+  "outcome": "not-tested-per-user-instruction",
+  "access_policy": "confluence_space_local",
+  "change": "单模型Lock和多模型Queue改为租用外来源复查后非阻塞领取；失败等待后重新检查，finally归还并Condition通知；新增准备等待持有分段观测",
+  "notes": "沿用用户先实施不测试要求，0个运行请求，未编译测试或压测。等待后的当前权限和来源检查保留，无跨服务原子或FIFO保证；竞争可能增加I/O重试。历史GPU成绩不作为本版收益，新lock_wait口径排除来源检查。",
+  "previous_id": "REMOVE-RANK-CACHE-20261027-V1",
+  "recorded_at_utc": "2026-10-27T14:29:03.266383+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/rerank-lease-20261027-v1",
+  "source_revisions": [
+    {
+      "commit": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "dirty": true,
+      "source_sha256": "98108999aed12ec5cadaf24266b9442b6fd54aef8a5b61e94442ef3937a56036"
+    }
+  ],
+  "runs": [
+    {
+      "name": "rerank-lease-20261027-v1",
+      "selected": true,
+      "workload": {
+        "type": "model-lease-scope-implementation-only",
+        "requests": 0
+      },
+      "source_sha256": "98108999aed12ec5cadaf24266b9442b6fd54aef8a5b61e94442ef3937a56036",
+      "questions_sha256": null,
+      "comparability": null,
+      "requests": 0,
+      "successes": 0,
+      "p95_ms": null,
+      "successful_rps": null,
+      "gate_failures": [
+        "not_tested_per_user_instruction"
+      ]
+    }
+  ],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/RERANK-LEASE-20261027-V1/plan.md",
+    "docs/optimizations/RERANK-LEASE-20261027-V1/learning.md",
+    "docs/optimizations/RERANK-LEASE-20261027-V1/results.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/rerank-lease-20261027-v1/changes.patch.txt": "4024b3755d14db7e0004594b14f048a00cf8429016009757eaf5ae860ad5da1a",
+    "artifacts/performance/rerank-lease-20261027-v1/manifest.json": "5f04c39ebf333882ae52625a715c370644ca06c54235b564b88cfefc8c314d1a",
+    "artifacts/performance/rerank-lease-20261027-v1/source-under-change.zip": "46ef7c49263c8158acbe5b12d60aebdc4500181725ed1ef9b8be38c658a4a930",
+    "artifacts/performance/rerank-lease-20261027-v1/summary.json": "8f3f383ef8971b38c2e77f9e6e9025ff743f5a7ff33d4395d1291c9b61a809ba",
+    "docs/optimizations/RERANK-LEASE-20261027-V1/plan.md": "c8f5f51b1e70fa34ba480808540628d7256173b17ad2f6871c4182f23df1d8b1",
+    "docs/optimizations/RERANK-LEASE-20261027-V1/learning.md": "da846b45b2df66dceac47e05e0441a6696aabac03c86a0c0495fdbc740c2d7d9",
+    "docs/optimizations/RERANK-LEASE-20261027-V1/results.md": "929b2084d7a68eb8afc3f5efab469481644774f424136e3730fda61e6e7a2a2d"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/RERANK-LEASE-20261027-V1.zip",
+    "sha256": "0ef5fc2575aa954b8eae49814762135504deb039bf8abeeb709380c11a479a9a"
+  }
+}

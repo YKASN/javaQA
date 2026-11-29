@@ -7,8 +7,6 @@ from pydantic import BaseModel, Field, model_validator, field_validator
 
 # Load environment variables from .env file
 load_dotenv(Path(__file__).resolve().parents[2] / ".env")
-from data_persistence.shared_layout import configure_shared_layout
-configure_shared_layout()
 
 
 def _env_bool(name: str, default: bool) -> bool:
@@ -35,7 +33,7 @@ def _env_float(name: str, default: float) -> float:
 def _find_project_root() -> Path:
     cur = Path(__file__).resolve()
     for parent in [cur] + list(cur.parents):
-        if (parent / "requirements.txt").exists() or (parent / "start_project.py").exists():
+        if (parent / "agent").is_dir() and (parent / "toolset").is_dir() and (parent / "backend").is_dir():
             return parent
     return cur.parents[3] if len(cur.parents) > 3 else cur.parent
 
@@ -45,7 +43,7 @@ class Settings(BaseModel):
 
     APP_NAME: str = os.getenv("APP_NAME", "Agent Layer")
     DEBUG: bool = _env_bool("DEBUG", True)
-    HOST: str = os.getenv("HOST", "0.0.0.0")
+    HOST: str = os.getenv("HOST", "127.0.0.1")
     PORT: int = _env_int("PORT", 8000)
 
     DEFAULT_RETRIEVAL_MODE: str = os.getenv("DEFAULT_RETRIEVAL_MODE", "hybrid")
@@ -60,7 +58,7 @@ class Settings(BaseModel):
         gt=0,
     )
     TOOL_EXECUTOR_MAX_WORKERS: int = Field(
-        default_factory=lambda: _env_int("TOOL_EXECUTOR_MAX_WORKERS", 8),
+        default_factory=lambda: _env_int("TOOL_EXECUTOR_MAX_WORKERS", 32),
         ge=1,
     )
     TOOL_EXECUTOR_MAX_PENDING: int = Field(
@@ -71,7 +69,7 @@ class Settings(BaseModel):
         "RESEARCH_DOCUMENTS_DIR",
         str(
             Path(__file__).resolve().parents[3]
-            / "data-persistence"
+            / "local-assets"
             / "data"
             / "documents"
         ),
@@ -122,7 +120,7 @@ class Settings(BaseModel):
     THINKING_MAX_RESERVED_TOKENS: int = Field(default_factory=lambda: _env_int("THINKING_MAX_RESERVED_TOKENS", 150000), ge=1000)
     THINKING_MAX_VERIFICATIONS: int = Field(default_factory=lambda: _env_int("THINKING_MAX_VERIFICATIONS", 48), ge=1, le=300)
     THINKING_TIMEOUT_SECONDS: float = Field(default_factory=lambda: _env_float("THINKING_TIMEOUT_SECONDS", 180), gt=0, le=600)
-    MINICHECK_MODEL_PATH: str = Field(default_factory=lambda: os.getenv("MINICHECK_MODEL_PATH", "data-persistence/models/minicheck"), validate_default=True)
+    MINICHECK_MODEL_PATH: str = Field(default_factory=lambda: os.getenv("MINICHECK_MODEL_PATH", "local-assets/models/minicheck"), validate_default=True)
     MINICHECK_CPU_THREADS: int = Field(default_factory=lambda: _env_int("MINICHECK_CPU_THREADS", 4), ge=1, le=32)
 
     LLM_API_KEY: str = Field(default_factory=lambda: os.getenv("LLM_API_KEY") or os.getenv("OPENAI_API_KEY", ""), repr=False)
@@ -150,12 +148,12 @@ class Settings(BaseModel):
     @field_validator("MINICHECK_MODEL_PATH", mode="before")
     @classmethod
     def resolve_minicheck_path(cls, value):
-        path = Path(value or "data-persistence/models/minicheck").expanduser()
+        path = Path(value or "local-assets/models/minicheck").expanduser()
         return str(path if path.is_absolute() else _find_project_root() / path)
 
     @model_validator(mode="after")
     def validate_content_cache(self) -> "Settings":
-        from data_persistence.content_cache import configuration,validate_configuration
+        from runtime_support.content_cache import configuration,validate_configuration
         validate_configuration()
         if self.MEMORY_CACHE_ENABLED:configuration()
         return self
@@ -167,14 +165,6 @@ class Settings(BaseModel):
     # 权限服务查询异常时的策略：
     # - False（默认，fail-closed）：返回空文档列表，拒绝全部文档访问，遵循最小权限。
     # - True（fail-open）：返回 None（不过滤），供排查/降级使用，需谨慎开启。
-    PERMISSION_FAIL_OPEN: bool = _env_bool("PERMISSION_FAIL_OPEN", False)
-
-    # Web 层 SQLite 数据库路径，Agent 层权限服务据此查询文件权限。
-    # 默认定位到 AI-QA-Assistant/frontend/.data/sqlite.db。
-    WEB_SQLITE_PATH: str = os.getenv(
-        "WEB_SQLITE_PATH",
-        str(_find_project_root() / "frontend" / ".data" / "sqlite.db"),
-    )
 
 
 settings = Settings()

@@ -1,0 +1,28 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "PIPELINE-20261028-SCREEN-START-FAIL",
+  "label": "筛选启动失败：缺少后端 JAR",
+  "kind": "diagnostic",
+  "outcome": "incomplete",
+  "access_policy": "confluence_space_local",
+  "change": "Startup failed before workload; built jar and used a fresh run directory",
+  "notes": "Zero requests, failure preserved. Original console traceback not separately saved.",
+  "previous_id": "PIPELINE-20261028-V2",
+  "recorded_at_utc": "2026-10-28T03:44:55.817457+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/pipeline-test-20261028-start-failure",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [],
+  "file_hashes": {
+    "artifacts/performance/pipeline-test-20261028-start-failure/failure.txt": "035aa3b7788ad4b36568c539e592804975ac733bb3e05811db67412851d710e7"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/PIPELINE-20261028-SCREEN-START-FAIL.zip",
+    "sha256": "d95f2df923d839beb067ed48da6a8d943b4c7ced3a65b214c5ceedf535d08611"
+  }
+}

@@ -1,0 +1,151 @@
+server:
+  address: ${BACKEND_HOST:127.0.0.1}
+  port: ${BACKEND_PORT:8080}
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        name: JAVAQA_SESSION
+        http-only: true
+        secure: ${SESSION_COOKIE_SECURE:true}
+        same-site: lax
+spring:
+  flyway:
+    enabled: false
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:16379}
+      timeout: 100ms
+      connect-timeout: 200ms
+      lettuce:
+        shutdown-timeout: 100ms
+  application:
+    name: javaqa-backend
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${BACKEND_DATABASE_URL:jdbc:h2:file:${user.home}/.javaqa/backend/database;AUTO_SERVER=TRUE}
+    username: ${BACKEND_DATABASE_USER:sa}
+    password: ${BACKEND_DATABASE_PASSWORD:}
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql,classpath:schema-persistence.sql,classpath:schema-chat.sql,classpath:schema-async.sql
+  mvc:
+    async:
+      request-timeout: 240000
+  jackson:
+    deserialization:
+      fail-on-trailing-tokens: true
+mybatis:
+  configuration:
+    local-cache-scope: STATEMENT
+    cache-enabled: false
+    call-setters-on-nulls: true
+    return-instance-for-empty-row: true
+    jdbc-type-for-null: NULL
+javaqa:
+  identity-redis:
+    enabled: ${IDENTITY_REDIS_ENABLED:false}
+    profiles-enabled: ${IDENTITY_PROFILE_CACHE_ENABLED:${javaqa.identity-redis.enabled:false}}
+    sessions-enabled: ${IDENTITY_SESSION_REDIS_ENABLED:${javaqa.identity-redis.enabled:false}}
+    namespace: ${IDENTITY_REDIS_NAMESPACE:javaqa:identity}
+    profile-ttl-seconds: ${IDENTITY_PROFILE_TTL_SECONDS:1800}
+  async:
+    kb-enabled: ${KB_ASYNC_INDEX_ENABLED:false}
+    rocket-enabled: ${DOCUMENT_MQ_ENABLED:false}
+    redis-enabled: ${DOCUMENT_IDEMPOTENCY_REDIS_ENABLED:false}
+    endpoints: ${DOCUMENT_MQ_ENDPOINTS:127.0.0.1:28081}
+    compute-url: ${ASYNC_COMPUTE_URL:http://127.0.0.1:18085}
+    compute-token: ${ASYNC_COMPUTE_TOKEN:}
+  vector:
+    host: ${MILVUS_HOST:127.0.0.1}
+    port: ${MILVUS_PORT:19530}
+    evidence: ${JAVA_VECTOR_EVIDENCE_COLLECTION:javaqa_evidence_java_v1}
+    sections: ${JAVA_VECTOR_SECTION_COLLECTION:javaqa_sections_java_v1}
+  model-guard:
+    enabled: ${MODEL_GUARD_ENABLED:false}
+    redis-host: ${MODEL_QUOTA_REDIS_HOST:127.0.0.1}
+    redis-port: ${MODEL_QUOTA_REDIS_PORT:16380}
+    redis-password: ${MODEL_QUOTA_REDIS_PASSWORD:}
+    namespace: ${MODEL_QUOTA_NAMESPACE:javaqa:modelquota:v1:}
+    gateway-token: ${MODEL_GATEWAY_TOKEN:}
+    maintenance-token: ${MODEL_QUOTA_MAINTENANCE_TOKEN:}
+    provider-url: ${MODEL_PROVIDER_URL:}
+    provider-key: ${MODEL_PROVIDER_KEY:}
+    models: ${MODEL_GUARD_MODELS:}
+    account: ${MODEL_QUOTA_ACCOUNT:default}
+    token-accounting: ${MODEL_TOKEN_ACCOUNTING:}
+    output-includes-reasoning: ${MODEL_OUTPUT_INCLUDES_REASONING:false}
+    simulator: ${MODEL_GUARD_SIMULATOR:false}
+    workers: ${MODEL_PROVIDER_WORKERS:32}
+    attempt-ms: ${MODEL_ATTEMPT_MS:15000}
+    thinking-attempt-ms: ${MODEL_THINKING_ATTEMPT_MS:180000}
+    thinking-idle-ms: ${MODEL_THINKING_IDLE_MS:30000}
+    thinking-slow-ms: ${MODEL_THINKING_SLOW_MS:60000}
+    thinking-max-attempts: ${MODEL_THINKING_MAX_ATTEMPTS:16}
+    max-output: ${MODEL_MAX_OUTPUT:4096}
+    idle-ms: ${MODEL_IDLE_MS:5000}
+    slow-ms: ${MODEL_SLOW_MS:6000}
+    recovery-ms: ${MODEL_QUOTA_RECOVERY_MS:240000}
+    upstream-max-ms: ${MODEL_UPSTREAM_MAX_MS:0}
+    max-attempts: ${MODEL_EXECUTION_MAX_ATTEMPTS:2}
+    rpm: ${MODEL_QUOTA_RPM:0}
+    model-rpm: ${MODEL_QUOTA_MODEL_RPM:0}
+    user-rpm: ${MODEL_QUOTA_USER_RPM:0}
+    tpm: ${MODEL_QUOTA_TPM:0}
+    model-tpm: ${MODEL_QUOTA_MODEL_TPM:0}
+    user-tpm: ${MODEL_QUOTA_USER_TPM:0}
+    global-second: ${MODEL_GLOBAL_RPS:40}
+    global-minute: ${MODEL_GLOBAL_RPM:1200}
+    user-second: ${MODEL_USER_RPS:3}
+    user-minute: ${MODEL_USER_RPM:60}
+  chat-cache:
+    legacy-maintenance: ${CHAT_CACHE_LEGACY_MAINTENANCE:false}
+    context-enabled: ${CHAT_CONTEXT_CACHE_ENABLED:false}
+    detail-enabled: ${CHAT_DETAIL_CACHE_ENABLED:false}
+    metadata-enabled: ${KNOWLEDGE_METADATA_CACHE_ENABLED:false}
+    negative-enabled: ${CHAT_NEGATIVE_CACHE_ENABLED:false}
+    redisson-enabled: ${CHAT_REDISSON_ENABLED:false}
+    bloom-mode: ${CHAT_BLOOM_MODE:off}
+    window-mode: ${CHAT_CONTEXT_WINDOW_MODE:messages}
+    rounds: ${CHAT_CONTEXT_ROUNDS:12}
+    namespace: ${CHAT_CACHE_NAMESPACE:javaqa:chat:v2}
+  chat-history:
+    redis-turns-enabled: ${CHAT_HISTORY_REDIS_TURNS_ENABLED:false}
+    mode: ${CHAT_HISTORY_MODE:sync}
+    rocket-enabled: ${CHAT_HISTORY_ROCKET_ENABLED:false}
+    endpoints: ${CHAT_HISTORY_ROCKET_ENDPOINTS:127.0.0.1:28081}
+    topic: ${CHAT_HISTORY_ROCKET_TOPIC:javaqa_chat_history_v2}
+    consumer-group: ${CHAT_HISTORY_ROCKET_GROUP:javaqa_chat_history_v2}
+  department-access-file: ${DEPARTMENT_ACCESS_FILE:}
+  question-cache:
+    enabled: ${QUESTION_TOPK_CACHE_ENABLED:false}
+    namespace: ${QUESTION_CACHE_NAMESPACE:javaqa:questions:v1}
+    epoch: ${QUESTION_CACHE_EPOCH:}
+  simulator:
+    url: ${PERFORMANCE_SIMULATOR_URL:http://127.0.0.1:8011}
+    token: ${SIMULATOR_TOKEN:}
+  performance-preparation-only: ${PERFORMANCE_PREPARATION_ONLY:false}
+  sql-observation:
+    enabled: ${SQL_OBSERVATION_ENABLED:false}
+  model-admission:
+    enabled: ${MODEL_ADMISSION_ENABLED:false}
+    max-active: ${MODEL_ADMISSION_MAX_ACTIVE:32}
+    max-queued: ${MODEL_ADMISSION_MAX_QUEUED:16}
+    max-per-user: ${MODEL_ADMISSION_MAX_PER_USER:3}
+    wait-ms: ${MODEL_ADMISSION_WAIT_MS:15000}
+  catalog-token: ${BACKEND_CATALOG_TOKEN:}
+  python-url: ${PYTHON_SERVICE_URL:http://127.0.0.1:8000}
+  agent-api-key: ${AGENT_API_KEY:}
+  agent-internal-token: ${AGENT_INTERNAL_TOKEN:}
+  internal-token: ${BACKEND_INTERNAL_TOKEN:}
+  sso-secret: ${SSO_GATEWAY_SECRET:}
+  allow-dev-login: ${ALLOW_DEV_LOGIN:false}
+  secure-cookies: ${SESSION_COOKIE_SECURE:true}
+  bind-host: ${BACKEND_HOST:127.0.0.1}
+  attachment-key: ${ATTACHMENT_ENCRYPTION_KEY:}
+  attachment-dir: ${BACKEND_ATTACHMENT_DIR:${user.home}/.javaqa/backend/attachments}
+  performance-test-enabled: ${PERFORMANCE_TEST_ENABLED:false}

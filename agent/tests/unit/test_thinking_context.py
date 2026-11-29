@@ -37,6 +37,6 @@ def test_large_body_falls_back_to_whole_excerpt_and_catalog_is_bounded():
 def test_relative_minicheck_path_resolves_against_project_root():
     from pathlib import Path
     # Explicit configured paths behave the same from agent/ and project root.
-    settings=Settings(MINICHECK_MODEL_PATH='data-persistence/models/minicheck')
+    settings=Settings(MINICHECK_MODEL_PATH='local-assets/models/minicheck')
     path=Path(settings.MINICHECK_MODEL_PATH)
-    assert path.is_absolute() and path.parts[-3:]==('data-persistence','models','minicheck')
+    assert path.is_absolute() and path.parts[-3:]==('local-assets','models','minicheck')

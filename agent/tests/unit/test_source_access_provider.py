@@ -1,6 +1,31 @@
 from types import SimpleNamespace
 
 import pytest
+
+
+def test_native_worker_preserves_request_context_and_observes_each_live_read():
+    from contextvars import ContextVar
+    from runtime_support.performance import CURRENT, Observation
+    marker = ContextVar('source_worker_test_actor', default=None)
+    access, _, _ = provider()
+    seen = []
+    def post(*args, **kwargs):
+        seen.append(marker.get())
+        return SimpleNamespace(status_code=200, json=lambda: {'hasPermission': True})
+    access.transport = SimpleNamespace(post=post)
+    observation = Observation()
+    actor_token, timing_token = marker.set('request-actor'), CURRENT.set(observation)
+    try:
+        assert access.filter_allowed('alice', ['doc-a']) == ['doc-a']
+        assert access.filter_allowed('alice', ['doc-a']) == ['doc-a']
+    finally:
+        CURRENT.reset(timing_token)
+        marker.reset(actor_token)
+    assert seen == ['request-actor', 'request-actor']
+    result = observation.snapshot()
+    assert result['counts']['native.http_attempts'] == 2
+    assert len([s for s in result['spans'] if s['name'] == 'native.http']) == 2
+    assert 'request-actor' not in str(result)
 import requests
 
 from agent.service.source_access import SourceAccessError, SourceAccessProvider
@@ -131,7 +156,7 @@ def test_transport_timeout_is_not_snapshot_fallback():
 def test_missing_secret_file_fails_closed(monkeypatch, tmp_path):
     monkeypatch.setenv("CONFLUENCE_AUTH_ENV_FILE", str(tmp_path / "missing.env"))
     with pytest.raises(SourceAccessError, match="source_credentials_unavailable"):
-        SourceAccessProvider()
+        SourceAccessProvider(mode="native")
 
 
 def test_native_is_default_and_invalid_mode_is_not_snapshot(monkeypatch):
@@ -147,4 +172,4 @@ def test_invalid_identity_configuration_never_guesses_user(monkeypatch, value):
     monkeypatch.delenv("CONFLUENCE_AUTH_ENV_FILE", raising=False)
     monkeypatch.setenv("CONFLUENCE_ACCOUNT_BINDINGS", value)
     with pytest.raises(SourceAccessError, match="source_identity_configuration_invalid"):
-        SourceAccessProvider()
+        SourceAccessProvider(mode="native")

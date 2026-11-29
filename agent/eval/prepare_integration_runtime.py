@@ -13,7 +13,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-for folder in ('agent', 'data-pipeline', 'data-persistence', 'toolset', ''):
+for folder in ('agent', 'data-pipeline', 'toolset', ''):
     sys.path.insert(0, str(ROOT / folder))
 from eval.research_product_acceptance import load_cases, load, save, sha256
 from toolset.tool_layer.evidence_metadata import source_metadata
@@ -91,7 +91,7 @@ def main():
     bm25.build_from_documents(str(docs))
     bm25.save(str(runtime / 'bm25.pkl'))
     from pipeline.indexing.embedder import embed_texts
-    from storage.milvus_store import MilvusStore
+    from backend_data.vectors import MilvusStore
     from pymilvus import utility
     store = MilvusStore(collection_name=args.collection)
     store.connect()

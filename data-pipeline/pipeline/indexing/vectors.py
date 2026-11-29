@@ -5,9 +5,10 @@ import subprocess
 import sys
 from pathlib import Path
 from models.document import Chunk, Document
+from toolset.tool_layer.evidence_metadata import chunk_metadata
 
 
-def provenance_columns(chunks: list[Chunk]) -> dict[str, list]:
+def provenance_columns(chunks: list[Chunk], document=None) -> dict[str, list]:
     def bbox_list(box):
         return [box.x0, box.y0, box.x1, box.y1]
 
@@ -19,6 +20,8 @@ def provenance_columns(chunks: list[Chunk]) -> dict[str, list]:
         "bbox_jsons": [json.dumps(bbox_list(chunk.bbox)) if chunk.bbox else "" for chunk in chunks],
         "metadata_jsons": [json.dumps({
             **chunk.metadata, "source": chunk.source,
+            "retrieval_provenance": chunk_metadata(document, chunk.model_dump(mode="json")) if document else {},
+            "space_id":str((document.get("metadata") or {}).get("space_id") or "") if document else "",
             "source_pages": chunk.source_pages,
             "page_regions": [
                 {**region.model_dump(mode="json"), "bbox": bbox_list(region.bbox)}
@@ -51,7 +54,7 @@ def replace_document_vectors(document: Document, store, embed, *, embeddings=Non
         titles=[document.title] * len(chunks),
         spaces=[document.space] * len(chunks),
         doc_types=[document.doc_type] * len(chunks),
-        **provenance_columns(chunks),
+        **provenance_columns(chunks, document.model_dump(mode="json")),
     )
 
 

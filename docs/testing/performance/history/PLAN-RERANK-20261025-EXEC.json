@@ -1,0 +1,53 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "PLAN-RERANK-20261025-EXEC",
+  "label": "Reranker R1/R2 execution protocol",
+  "kind": "optimization-plan",
+  "outcome": "planned",
+  "access_policy": "confluence_space_local",
+  "change": "Freeze R0/R1 and CPU threads/batch experiment criteria before measurements",
+  "notes": "Pre-experiment plan; no performance gain claimed. Source, model, corpus hashes retained in environment.json.",
+  "previous_id": "PLAN-RERANK-20261025-V1",
+  "recorded_at_utc": "2026-10-25T11:12:35.194741+00:00",
+  "first_recorded_run_at_utc": "2026-10-25T11:12:31.100138+00:00",
+  "artifact_directory": "artifacts/performance/reranker-20261025",
+  "source_revisions": [
+    {
+      "commit": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "dirty": true,
+      "source_sha256": "63cb9655fc30739e72a4dfaf753d40f881fdb03c5b197a99de3026409ab3beb8"
+    }
+  ],
+  "runs": [],
+  "incomplete_runs": [
+    "r0-r0-c1"
+  ],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/RERANK-20261025-EXEC/plan.md",
+    "docs/optimizations/RERANK-20261025-EXEC/learning.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/reranker-20261025/agent-regression.log": "98d61e0dccc91a278792945027e1a6e33d9701a79b7aa104cee23fdab8ddd0b0",
+    "artifacts/performance/reranker-20261025/catalog-bootstrap.log": "69129328dfb9868c41a22e56421fe6a6c9b95b3936d09380e675df3ca5eca457",
+    "artifacts/performance/reranker-20261025/environment.json": "0b686f85e39070b6e7078ab2d7b5c72896b70c895934648244f6508cbe6a7a72",
+    "artifacts/performance/reranker-20261025/grants-bootstrap.log": "fa4eb87e2b875c3beea103dd28e21831f91bd79b59251951adbedc34bf15cd4a",
+    "artifacts/performance/reranker-20261025/r0-r0-c1/console.log": "3035d32fa588543694c37238fc672aaa6fb8dd99821ad37b9bd05a18e8c24cb1",
+    "artifacts/performance/reranker-20261025/r0-r0-c1/jmeter.log": "535290f62080c1a420873c2095c18cacc5e614b66972b3202eef02c577f4c811",
+    "artifacts/performance/reranker-20261025/r0-r0-c1/manifest.json": "ddd38cb4b71171b758e4a351d428b0795015a6ad0378377d39c91569b1463172",
+    "artifacts/performance/reranker-20261025/r0-r0-c1/results.jtl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/performance/reranker-20261025/r0-r0-c1/source-under-test.zip": "7d367fab197cee19efd5cc2e22796c837177601133f5f09fc826364c64751a10",
+    "artifacts/performance/reranker-20261025/r0-r0-c1-runner.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/performance/reranker-20261025/r0-r0-monitor.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/performance/reranker-20261025/r0-r0-resources.csv": "416240dce2bc731ce7c6bc4936e32ca55a2a94d7667b3e0eed837291ed548d77",
+    "artifacts/performance/reranker-20261025/r0-r0-startup.log": "26426c1667a4faf9e6c5732dc35d05a143b545813574664ddd352aa497b2da75",
+    "docs/optimizations/RERANK-20261025-EXEC/plan.md": "b4cfbf30c6ec3bbddc05e529ed084d359350fce16d00a2aae185dca88ceca301",
+    "docs/optimizations/RERANK-20261025-EXEC/learning.md": "a8d786f141d704426bd73bf39cce5813a0b13518f994efda1d834005ae74e69c"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/PLAN-RERANK-20261025-EXEC.zip",
+    "sha256": "1bac4ad2c239913ef33aa19ed02eacc95dab60ed91f47cef0d7dc61354f4155f"
+  }
+}

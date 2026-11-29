@@ -1,0 +1,38 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "PLAN-ENTERPRISE-20261026-V1",
+  "label": "Enterprise multi-user bursts: Java Redis RocketMQ roadmap",
+  "kind": "optimization-plan",
+  "outcome": "planned",
+  "access_policy": "confluence_space_local",
+  "change": "Reframe evaluation around independent employees, burst admission, bounded backlog, recovery and Java Redis RocketMQ",
+  "notes": "Planning only; no new capacity tests; shared-user baseline preserved; multi-user workload not yet implemented; real RAG remains dev-user only; recovered registration validation rejection retained.",
+  "previous_id": "RERANK-20261025-FINAL",
+  "recorded_at_utc": "2026-10-26T08:12:03.116730+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/enterprise-direction-20261026-v1",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/ENTERPRISE-20261026-V1/plan.md",
+    "docs/optimizations/ENTERPRISE-20261026-V1/learning.md",
+    "docs/java-backend-roadmap.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/enterprise-direction-20261026-v1/jmeter-README-snapshot.md": "fed3a0554fa7975e3cc1634b6f7b76ff4700aa1d15da425467eea0b058b1f0f4",
+    "artifacts/performance/enterprise-direction-20261026-v1/plan-record.json": "c34c2b34d3fbc1bc00531331d3805f4d2dc79703642e3581644eca3f03ea2583",
+    "artifacts/performance/enterprise-direction-20261026-v1/registration-attempt-1.json": "1d5370cbb1ab6b38cbbb39b91ba962839762286d146f6e3299b41fe4d7070b6a",
+    "artifacts/performance/enterprise-direction-20261026-v1/validation.json": "31bbd1191bbb087efc9d5fc60b9b53c438007ffac5fb02f3d2c64b77a3ab4897",
+    "docs/optimizations/ENTERPRISE-20261026-V1/plan.md": "968e8e2868471ac1134806eb6a73cc222dbba36b7eddb14d052d1207d58878d1",
+    "docs/optimizations/ENTERPRISE-20261026-V1/learning.md": "dfdec2d6df5b16adcc4dc53c9d39e45f874282f329bf012ee4632ece7c588821",
+    "docs/java-backend-roadmap.md": "e625b55d832fc17c789a11ce27e496b82becce4d03845193e6989ef526f7750d"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/PLAN-ENTERPRISE-20261026-V1.zip",
+    "sha256": "a62151c62d254d717e28af37c78c9369497f33bf6af7b5f7be31c16302c55fea"
+  }
+}

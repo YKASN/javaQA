@@ -17,7 +17,7 @@
 ```powershell
 python data-pipeline/confluence_pull.py `
   --space-key TEST `
-  --output-dir data-persistence/data/raws/confluence
+  --output-dir local-assets/data/raws/confluence
 ```
 
 ## 导出单页
@@ -25,7 +25,7 @@ python data-pipeline/confluence_pull.py `
 ```powershell
 python data-pipeline/confluence_pull.py `
   --page-id 123456 `
-  --output-dir data-persistence/data/raws/confluence
+  --output-dir local-assets/data/raws/confluence
 ```
 
 空间全量导出会在所有页面成功后清理 manifest 中明确登记的失效页面产物。

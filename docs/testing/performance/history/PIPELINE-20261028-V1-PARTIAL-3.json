@@ -1,0 +1,61 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "PIPELINE-20261028-V1-PARTIAL-3",
+  "label": "问题缓存连接复用和定向测试",
+  "kind": "implementation-unverified",
+  "outcome": "incomplete",
+  "access_policy": "confluence_space_local",
+  "change": "Reuse request-owned HTTP session and close after performance request; fix duplicate conditional",
+  "notes": "First test run failed during setup due to indentation; retry 8 passed. Permission and deadline changes incomplete. No load test.",
+  "previous_id": "PIPELINE-20261028-V1-PARTIAL-2",
+  "recorded_at_utc": "2026-10-28T03:18:06.727166+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/pipeline-20261028-v1-partial-3",
+  "source_revisions": [
+    {
+      "commit": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "dirty": true,
+      "source_sha256": "af0dff750cf57cd8e0a6ae6cac6d7798a7efb980db20db932f80e1b17651c59c"
+    }
+  ],
+  "runs": [
+    {
+      "name": "pipeline-20261028-v1-partial-3",
+      "selected": true,
+      "workload": {
+        "type": "focused-unit-tests",
+        "requests": 0
+      },
+      "source_sha256": "af0dff750cf57cd8e0a6ae6cac6d7798a7efb980db20db932f80e1b17651c59c",
+      "questions_sha256": null,
+      "comparability": null,
+      "requests": 0,
+      "successes": 0,
+      "p95_ms": null,
+      "successful_rps": null,
+      "gate_failures": [
+        "incomplete"
+      ]
+    }
+  ],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/PIPELINE-20261028-V1/plan.md",
+    "docs/optimizations/PIPELINE-20261028-V1/learning.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/pipeline-20261028-v1-partial-3/manifest.json": "84f50e0377355cf98e0cee3caa95b508aedec66708e3cf6b54f5ed8c3fa52198",
+    "artifacts/performance/pipeline-20261028-v1-partial-3/results.txt": "496e37a6f934db49ce7e1844bd9c3131d46a71d2d31895e0e8d07e04dec047de",
+    "artifacts/performance/pipeline-20261028-v1-partial-3/source.zip": "ba5fdba4294c509a95f05cbf7553dd1ee274f032a2d5d71deea5414a9712627f",
+    "artifacts/performance/pipeline-20261028-v1-partial-3/summary.json": "5f920629261a7436d272c4cb26ffdecd51cb9931b29b1f692bb0be836b01ee80",
+    "docs/optimizations/PIPELINE-20261028-V1/plan.md": "5b13c01b5fcf8c9763c9ec2dd3b6b37ebe58928a3f9bd7cfd939293dc904a2d0",
+    "docs/optimizations/PIPELINE-20261028-V1/learning.md": "b2fa93717b61503a42b5be572fad557ef222ce554d4fc9a90a6fbaf22088d1cd"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/PIPELINE-20261028-V1-PARTIAL-3.zip",
+    "sha256": "a03b1bdc9cb8a7af8322a569e296f5c3e47879b2c086a2e848ecad726f4b7a24"
+  }
+}

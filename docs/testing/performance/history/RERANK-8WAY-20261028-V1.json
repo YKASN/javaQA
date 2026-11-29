@@ -1,0 +1,59 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "RERANK-8WAY-20261028-V1",
+  "label": "重排8路、Java32执行：配置与真实GPU兼容性",
+  "kind": "configuration-and-correctness",
+  "outcome": "25-python-39-java-passed-8gpu-compatible-qps-unmeasured",
+  "access_policy": "confluence_space_local",
+  "change": "Raise model pool to8 and Java active budget32; remove one-GPU runner guard; preserve bounded queue and overrides",
+  "notes": "Offline GPU short-text checks only; no new real-KB QPS or linear speedup claim. No business services restarted; ordinary local device remains CPU, GPU uses isolated CUDA runtime.",
+  "previous_id": "PAYLOAD-QPS-20261028-SCREEN-V2",
+  "recorded_at_utc": "2026-10-28T11:08:57.541968+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/rerank-8way-20261028-v1",
+  "source_revisions": [
+    {
+      "commit": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "dirty": true,
+      "source_sha256": "42717d983ff300726f69853c90609345e05554943c4e58e9848fb688c766d706"
+    }
+  ],
+  "runs": [],
+  "incomplete_runs": [
+    "rerank-8way-20261028-v1"
+  ],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/RERANK-8WAY-20261028-V1/plan.md",
+    "docs/optimizations/RERANK-8WAY-20261028-V1/learning.md",
+    "docs/optimizations/RERANK-8WAY-20261028-V1/results.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/rerank-8way-20261028-v1/commands.json": "270d61ea3921a0496390c862224e9bb87869d9a6d5a3bd735033284453d6a5b5",
+    "artifacts/performance/rerank-8way-20261028-v1/configuration.json": "293ea0815909326b785945cf8306ba4a1ed04706338560c1e562fc29958108d7",
+    "artifacts/performance/rerank-8way-20261028-v1/gpu-smoke.json": "f79c994e56b4cfc0da4db2c4e414c94913cc057bdb70fac3df294d9f742b1afa",
+    "artifacts/performance/rerank-8way-20261028-v1/gpu-smoke.py.txt": "105ceaf91e0f4d162143843700e17ab4a54086f65f45ad1d7932e7f9ab4d3cfb",
+    "artifacts/performance/rerank-8way-20261028-v1/manifest.json": "e815ff40957a6f7338379ea02cbf558f3279c8b4fb52277b2b8deedea416997b",
+    "artifacts/performance/rerank-8way-20261028-v1/rerank-8way-gpu-smoke.log": "9a29031dc9a4072187b0f15f59a1abce0a767b8f44bdbd953954d6595fc5182c",
+    "artifacts/performance/rerank-8way-20261028-v1/rerank-8way-java-package.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/performance/rerank-8way-20261028-v1/rerank-8way-java-tests.log": "7a86b218f51059ac269b825b5aa85d57ba4791ec3945ba7b4b9f15f9635c8fa5",
+    "artifacts/performance/rerank-8way-20261028-v1/rerank-8way-python-tests.log": "fc0f41aa871a4ef3d68496b3604307dc6f50f06027833920c6255ea3aa24503c",
+    "artifacts/performance/rerank-8way-20261028-v1/source/agent__.env.example.txt": "e7d75ef58facccd91d2df30f1bc8d526b533f7b40450197a7bf2239117a56a53",
+    "artifacts/performance/rerank-8way-20261028-v1/source/backend__.env.example.txt": "31b23fba76829c70aec11949f8d7309348788af00f072f81724388aa9189f6af",
+    "artifacts/performance/rerank-8way-20261028-v1/source/backend__src__main__java__com__javaqa__backend__ModelAdmission.java.txt": "09ef6c8083cb66fb9251225f858eea74531f0ede8a4177e5c696574539be0a41",
+    "artifacts/performance/rerank-8way-20261028-v1/source/backend__src__main__resources__application.yml.txt": "e99b56c7947ebc9196910355396b2934420fd1a435f8640ce07345e9eac4f522",
+    "artifacts/performance/rerank-8way-20261028-v1/source/scripts__performance__real_kb.py.txt": "c3ebaef830c6159944054b3342c254ed8f24707385dd372ba7fe6e95f242833a",
+    "artifacts/performance/rerank-8way-20261028-v1/source/toolset__retrieval__reranker.py.txt": "9edbfa4761494c55a6991241d6858ef5fcce506485a8833aabdbb6d53efa0900",
+    "artifacts/performance/rerank-8way-20261028-v1/source/toolset__tests__conftest.py.txt": "c1396bcf973fcccd89459a726b06e735996b17ec84265cb1e30b18aa142a5680",
+    "artifacts/performance/rerank-8way-20261028-v1/source/toolset__tests__test_reranker_parallel.py.txt": "470d7e02eb647837c1293b9e9137011d192e6f3ecb67219ef7a733caa55def3e",
+    "docs/optimizations/RERANK-8WAY-20261028-V1/plan.md": "f16cb8c8335e44171e75c946352f2a2a793ce05dedbb87ce90df052aff9593d0",
+    "docs/optimizations/RERANK-8WAY-20261028-V1/learning.md": "e915f7dbcd62b3d6ed28a01b4df07df3434235447dafbfba1cb595a86b30321e",
+    "docs/optimizations/RERANK-8WAY-20261028-V1/results.md": "98420accb1c05935e4bcc27eed9c49e7c7418d8600eaad64c54a23d77940cb2b"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/RERANK-8WAY-20261028-V1.zip",
+    "sha256": "35aa99b2e56fbae0d9440730a18b7597163243391e890d3c34fefc5181091f8a"
+  }
+}

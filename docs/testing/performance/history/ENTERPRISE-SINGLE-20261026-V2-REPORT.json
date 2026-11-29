@@ -1,0 +1,34 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "ENTERPRISE-SINGLE-20261026-V2-REPORT",
+  "label": "单机企业V2最终中文版解释报告补充归档",
+  "kind": "report-supplement",
+  "outcome": "passed",
+  "access_policy": "confluence_space_local",
+  "change": "保持主档案不变，以白名单文件名追加最终解释版HTML的字节一致副本和原始路径哈希",
+  "notes": "工具只归档report-zh.html，主档案已有原始表格版；本补充保护新增report-zh-final.html，不修改任何原始数据和分数。恢复和迁移须同时备份主档案与本补充并校验SHA。",
+  "previous_id": "ENTERPRISE-SINGLE-20261026-V2-FINAL",
+  "recorded_at_utc": "2026-10-26T14:15:21.631868+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/enterprise-single-20261026-v2-report-final",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/ENTERPRISE-SINGLE-20261026-V2/report-archive-supplement.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/enterprise-single-20261026-v2-report-final/analysis.json": "3c0bb0d603221e407949a47bf79e9efd63d5857de0eef19231320cf669cf9f8a",
+    "artifacts/performance/enterprise-single-20261026-v2-report-final/environment.json": "040bf91ccc7a97e5ab00993fab99ab356315278615df3f6b10168a21a2a27bbe",
+    "artifacts/performance/enterprise-single-20261026-v2-report-final/report-zh.html": "a7a4a67127281072e92502d1b13c07733768b7b065312cd78f9989d5b05a7852",
+    "artifacts/performance/enterprise-single-20261026-v2-report-final/runs.json": "631d324d64092edc4e4105c70096c41faa506c34183d442ba44b6c87bc4a7b12",
+    "docs/optimizations/ENTERPRISE-SINGLE-20261026-V2/report-archive-supplement.md": "7b489207368573cbd984338536706f10f9e6cd1ab97dd3c04379f3c924c3bac3"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/ENTERPRISE-SINGLE-20261026-V2-REPORT.zip",
+    "sha256": "24d67cccb0d4c26ebb16e7cbcfba533043cb28ab631ff124b0c6799a7bd0d8eb"
+  }
+}

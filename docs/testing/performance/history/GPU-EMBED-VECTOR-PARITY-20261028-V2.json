@@ -1,0 +1,33 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "GPU-EMBED-VECTOR-PARITY-20261028-V2",
+  "label": "GPU batch4、Torch1同模型向量一致",
+  "kind": "real-gpu-correctness",
+  "outcome": "8queries-2batches-vector-thresholds-passed",
+  "access_policy": "authorized-development-queries",
+  "change": "SameFP32 GPU embedding, maxbatch4/wait1ms and host intraop1",
+  "notes": "",
+  "previous_id": "GPU-EMBED-MIXED-PROBE-20261028-V1",
+  "recorded_at_utc": "2026-10-28T13:01:25.266720+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/gpu-embed-vector-parity-20261028-v2",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/GPU-EMBED-QUEUE-20261028-V1/trial-2-plan.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/gpu-embed-vector-parity-20261028-v2/probe.log": "439023a733d0c3f728dbfc631acb2cdb8f27c9b8bfda03cde320ac8009fec56d",
+    "artifacts/performance/gpu-embed-vector-parity-20261028-v2/probe.py.txt": "688cf8fde1b05d219b07edd5fdb7c5cea89ef87696fbe7cfda8d70f32571bb07",
+    "artifacts/performance/gpu-embed-vector-parity-20261028-v2/results.json": "9259e2933cb2a435cc92e05021086e287035816321da9d1f668be28c33b81ca3",
+    "docs/optimizations/GPU-EMBED-QUEUE-20261028-V1/trial-2-plan.md": "3423c2222c8f24c350e857d78fa5e4f87bcfc067c5a0909a0f22fff8d918e849"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/GPU-EMBED-VECTOR-PARITY-20261028-V2.zip",
+    "sha256": "6f58ef3cc3433aa9ffcabb30569b09c3ced6bd19bdfb5d41f904b5e0546c176f"
+  }
+}

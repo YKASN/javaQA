@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-for directory in (ROOT / "data-pipeline", ROOT / "data-persistence", ROOT / "toolset"):
+for directory in (ROOT / "data-pipeline", ROOT / "toolset"):
     if str(directory) not in sys.path:
         sys.path.insert(0, str(directory))
 

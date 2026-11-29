@@ -1,0 +1,33 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "GPU-EMBED-VECTOR-PARITY-20261028-V1",
+  "label": "CPU/GPU同模型向量FP32数值一致性",
+  "kind": "real-gpu-correctness",
+  "outcome": "cosine-and-absolute-delta-passed-8queries-onebatch",
+  "access_policy": "authorized-development-queries",
+  "change": "SameBGE FP32 normalized vectors on cuda0; no index rebuild",
+  "notes": "Offline8-query vector comparison, not answer quality or API capacity; max absolute delta1.49e-7.",
+  "previous_id": "PIPELINE-CAPACITY-20261028-FINAL",
+  "recorded_at_utc": "2026-10-28T12:56:07.024254+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/gpu-embed-vector-parity-20261028-v1",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/GPU-EMBED-QUEUE-20261028-V1/plan.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/gpu-embed-vector-parity-20261028-v1/probe.log": "c88df0ec019a5f0fad263d966c56bb29db9c6a30c26c22b25b468abfee57a54c",
+    "artifacts/performance/gpu-embed-vector-parity-20261028-v1/probe.py.txt": "170bd2ce525c44b597c32e9a2534d7673f60386bc4e12316b46923d43b1f8497",
+    "artifacts/performance/gpu-embed-vector-parity-20261028-v1/results.json": "813e153c6b6bf9dc68a28118b7908924201aeecaabf0990b3a41a20373daef6a",
+    "docs/optimizations/GPU-EMBED-QUEUE-20261028-V1/plan.md": "f46ada426bfddabe71721c6392afe82471836163f7fde9e76e9450e435d59d7a"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/GPU-EMBED-VECTOR-PARITY-20261028-V1.zip",
+    "sha256": "ccf3c5888f8d91258951c2b9e3e521561a55d37474637583e489c589f33f8e8c"
+  }
+}

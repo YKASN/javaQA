@@ -1,0 +1,55 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "PIPELINE-20261028-V1-PARTIAL-4",
+  "label": "权限快照尝试与重排回归",
+  "kind": "regression",
+  "outcome": "incomplete",
+  "access_policy": "confluence_space_local",
+  "change": "Tested experimental Java permission snapshot and reverted it after regression; reranker tests",
+  "notes": "Reranker 19 passed. Java experimental revision 38 tests, 2 failed; reverted. Permission-signal design incomplete.",
+  "previous_id": "PIPELINE-20261028-V1-PARTIAL-3",
+  "recorded_at_utc": "2026-10-28T03:19:48.896768+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/pipeline-20261028-v1-partial-4",
+  "source_revisions": [
+    {
+      "commit": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "dirty": true,
+      "source_sha256": "af0dff750cf57cd8e0a6ae6cac6d7798a7efb980db20db932f80e1b17651c59c"
+    }
+  ],
+  "runs": [
+    {
+      "name": "pipeline-20261028-v1-partial-4",
+      "selected": true,
+      "workload": {
+        "type": "regression-only",
+        "requests": 0
+      },
+      "source_sha256": "af0dff750cf57cd8e0a6ae6cac6d7798a7efb980db20db932f80e1b17651c59c",
+      "questions_sha256": null,
+      "comparability": null,
+      "requests": 0,
+      "successes": 0,
+      "p95_ms": null,
+      "successful_rps": null,
+      "gate_failures": [
+        "incomplete"
+      ]
+    }
+  ],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [],
+  "file_hashes": {
+    "artifacts/performance/pipeline-20261028-v1-partial-4/manifest.json": "b162c7f7d096c1603aa91846f7215007bc5f31f4e0028bc808a1ae7dd01d5f46",
+    "artifacts/performance/pipeline-20261028-v1-partial-4/results.txt": "64c4e9ec9fe4a107c60b296ef5e274a8f462c2279083a574dece3e680704ca45",
+    "artifacts/performance/pipeline-20261028-v1-partial-4/summary.json": "5f920629261a7436d272c4cb26ffdecd51cb9931b29b1f692bb0be836b01ee80"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/PIPELINE-20261028-V1-PARTIAL-4.zip",
+    "sha256": "174a7f7ea67c1108be53e43db946b07d4e5a6e46e7059c3aa1f3cd782f8b1f77"
+  }
+}

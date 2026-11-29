@@ -61,42 +61,20 @@ def test_non_english_or_undeclared_cases_require_explicit_opt_in(tmp_path, langu
     assert load_cases(path, digest, allow_non_english=True)["cases"] == [case]
 
 
-@pytest.mark.parametrize("denial_raises", [False, True])
-def test_mutating_negative_uses_copy_and_restores_on_failure(tmp_path, monkeypatch, denial_raises):
-    from agent.service.permission_service import PermissionService
-    source = tmp_path/"source.sqlite"
-    with sqlite3.connect(source) as db:
-        db.executescript("""CREATE TABLE users (id TEXT PRIMARY KEY,email TEXT,name TEXT,avatar TEXT,
-            username TEXT,provider TEXT,provider_id TEXT,created_at INTEGER,role TEXT,disabled INTEGER);
-            INSERT INTO users VALUES ('actor','','','','','','',0,'admin',0);
-            CREATE TABLE files (id TEXT PRIMARY KEY,user_id TEXT,visibility TEXT,doc_id TEXT);
-            INSERT INTO files VALUES ('file','actor','shared','doc');
-            CREATE TABLE file_permissions(file_id TEXT,grant_type TEXT,grant_id TEXT);
-            CREATE TABLE user_departments(user_id TEXT,department_id TEXT);""")
-        baseline = "\n".join(db.iterdump())
-    provider = SimpleNamespace(_load=lambda doc_id: {"doc_id":doc_id}, filter_allowed=lambda actor, ids: ids)
-    permissions = SimpleNamespace(db_path=str(source), source_provider=provider,
-        get_accessible_doc_ids_strict=lambda *args, **kwargs: ["doc"])
-    output = tmp_path/"output"
-    output.mkdir()
-    if denial_raises:
-        def fail(*args, **kwargs):
-            raise RuntimeError("native boundary failed")
-        monkeypatch.setattr(PermissionService, "get_accessible_doc_ids_strict", fail)
-        with pytest.raises(RuntimeError, match="native boundary failed"):
-            check_acl_denial(permissions, "actor", "doc", output)
+@pytest.mark.parametrize("allowed", [[], ["doc"]])
+def test_acl_negative_is_read_only_and_requires_a_denied_fixture(tmp_path, allowed):
+    calls=[]
+    authority=SimpleNamespace(access=lambda actor, ids:(calls.append((actor,ids)) or {"allowed_doc_ids":allowed}))
+    permissions=SimpleNamespace(authority=authority,source_provider=SimpleNamespace(_load=lambda id:{'doc_id':id}))
+    if allowed:
+        with pytest.raises(ValueError,match='acl_negative_not_denied'):
+            check_acl_denial(permissions,'actor','doc',tmp_path)
     else:
-        assert check_acl_denial(permissions, "actor", "doc", output)["local_acl_denied"]
-    with sqlite3.connect(source) as db:
-        assert "\n".join(db.iterdump()) == baseline
-    with sqlite3.connect(output/"acl-denied.sqlite") as db:
-        assert db.execute("SELECT role FROM users WHERE id='actor'").fetchone() == ("admin",)
-        assert db.execute("SELECT user_id,visibility FROM files WHERE id='file'").fetchone() == ("actor", "shared")
-        assert db.execute("SELECT COUNT(*) FROM users").fetchone() == (1,)
+        assert check_acl_denial(permissions,'actor','doc',tmp_path)['live_database_modified'] is False
+    assert calls==[('actor',['doc'])]
 
 
-@pytest.mark.parametrize("change,error", [("denied","current_source_access_denied"),
-    ("body","frozen_source_changed"), ("quote","original_excerpt_changed")])
+@pytest.mark.parametrize("change,error", [("body", "frozen_source_changed"), ("quote", "original_excerpt_changed"), ("denied", "source_access_denied")])
 def test_current_authority_hash_and_original_fragment_must_match(tmp_path, change, error):
     path = tmp_path/"doc.json"
     raw = json.dumps({"doc_id":"doc", "content":"Source passage"}).encode()

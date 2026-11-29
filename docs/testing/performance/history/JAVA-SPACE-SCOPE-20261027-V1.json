@@ -1,0 +1,64 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "JAVA-SPACE-SCOPE-20261027-V1",
+  "label": "Java空间ID授权与元数据检索范围，按用户要求未验证",
+  "kind": "implementation-unverified",
+  "outcome": "not-tested-per-user-instruction",
+  "access_policy": "confluence_space_local",
+  "change": "Java统一员工主管space ID集合并始终过滤；Python检索前改元数据范围，标题匹配不全量读正文；缓存与模拟选择器改space-id-v2，移除原提问者等级比较",
+  "notes": "用户明确要求无需测试先实施。0个运行请求，未测试、编译、启动或压测，不给出性能收益或通过成绩。保留候选/模型/返回来源版本hash校验。现有索引按Java空间元数据解析为doc_id过滤，未重建索引；显式目录浏览未优化。部署需Java/Python/模拟器同步更新。",
+  "previous_id": "PREP-CHECK-20261027-V1",
+  "recorded_at_utc": "2026-10-27T13:59:01.021908+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/java-space-scope-20261027-v1",
+  "source_revisions": [
+    {
+      "commit": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "dirty": true,
+      "source_sha256": "2b2750d1b0ad2d4af8ee51145ddd2854e7b7173ad5be5c9bb0e8949073d33e66"
+    }
+  ],
+  "runs": [
+    {
+      "name": "java-space-scope-20261027-v1",
+      "selected": true,
+      "workload": {
+        "type": "implementation-only",
+        "requests": 0,
+        "weight_mode": "fast-for-future-evaluation"
+      },
+      "source_sha256": "2b2750d1b0ad2d4af8ee51145ddd2854e7b7173ad5be5c9bb0e8949073d33e66",
+      "questions_sha256": null,
+      "comparability": null,
+      "requests": 0,
+      "successes": 0,
+      "p95_ms": null,
+      "successful_rps": null,
+      "gate_failures": [
+        "not_tested_per_user_instruction"
+      ]
+    }
+  ],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/JAVA-SPACE-SCOPE-20261027-V1/plan.md",
+    "docs/optimizations/JAVA-SPACE-SCOPE-20261027-V1/learning.md",
+    "docs/optimizations/JAVA-SPACE-SCOPE-20261027-V1/results.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/java-space-scope-20261027-v1/changes.patch.txt": "fa44b168533a1025e9865d0da86e410f9d507d696d4b83b079b37aeef2b45859",
+    "artifacts/performance/java-space-scope-20261027-v1/manifest.json": "a2e045db3bbf90289292db8ae394f78ba259f454d3aa1e6e0b94680f57302a07",
+    "artifacts/performance/java-space-scope-20261027-v1/source-under-change.zip": "a5d94f32259ea128fd50f7f63355863e208560f98e5e434f3bd00dad690f456f",
+    "artifacts/performance/java-space-scope-20261027-v1/summary.json": "1ded44289ac19aec8e414d6e9512692f4e43a22ff8b7dcba6aad8a53d4b4bc36",
+    "docs/optimizations/JAVA-SPACE-SCOPE-20261027-V1/plan.md": "7ef72f62615355630dd7c41ead771bcf44916bcfc36cce35a7d23de03b33c2f9",
+    "docs/optimizations/JAVA-SPACE-SCOPE-20261027-V1/learning.md": "8cd791f4c8d6273e711f093cd169b70ecf974871d684f844b00557356f3c57a9",
+    "docs/optimizations/JAVA-SPACE-SCOPE-20261027-V1/results.md": "5a7a53be1fb50cfbfd3ce5f8d7e1cbeb2ddaa5321b2d73bb386500905bb19320"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/JAVA-SPACE-SCOPE-20261027-V1.zip",
+    "sha256": "0cc6e04ef06dcdb4416b1b1d262b17ac7b4d86ddca668b9752bd22f0135045d6"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "PIPELINE-EMBED-PROBE-20261028-V1",
+  "label": "CPU embedding并发和线程短诊断",
+  "kind": "offline-compute-diagnostic",
+  "outcome": "completed-not-api-capacity",
+  "access_policy": "authorized-development-corpus",
+  "change": "Same32 English queries; TOKENIZERS_PARALLELISM=false; Torch1/2/4/8/24 and concurrency1/4/8/32",
+  "notes": "Offline32-query samples with changing worker pools; not QPS baseline, no Java/ACL/reranker and no generation. No model weights/source texts/credentials archived.",
+  "previous_id": "PIPELINE-CAPACITY-20261028-TRIAL1",
+  "recorded_at_utc": "2026-10-28T12:07:26.142739+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/pipeline-embedding-probe-20261028-v1",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/PIPELINE-CAPACITY-20261028-V1/trial-1.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/pipeline-embedding-probe-20261028-v1/probe.log": "c9038d63e86ad43900639f07b124ec489df520d051633bea32bb985b58bc1e77",
+    "artifacts/performance/pipeline-embedding-probe-20261028-v1/probe.py.txt": "fbec188ae7408e1c19c411b6e421ef0a8fe4c35937314831744a6dccd9e398eb",
+    "artifacts/performance/pipeline-embedding-probe-20261028-v1/results.json": "09c910b10bc7ea07c713120bf05dc581f85353b077a1ee91ff0203cb412c6516",
+    "docs/optimizations/PIPELINE-CAPACITY-20261028-V1/trial-1.md": "5f08c8da4ebc9b423b82d7072acc7c70c4166b3516422571315f1e9c7a5f45b4"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/PIPELINE-EMBED-PROBE-20261028-V1.zip",
+    "sha256": "4137d88132b6eb096afb8c85480fb7289d3986ba49774193925ba9a2fa0ca206"
+  }
+}

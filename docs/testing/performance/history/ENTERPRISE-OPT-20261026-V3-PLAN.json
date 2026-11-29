@@ -1,0 +1,39 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "ENTERPRISE-OPT-20261026-V3-PLAN",
+  "label": "单机优化V3方案与技术栈，仅规划未执行",
+  "kind": "planning",
+  "outcome": "planned-not-executed",
+  "access_policy": "confluence_space_local",
+  "change": "制定持续容量与公平校准、Java阶段预算、Redis重排分数缓存、RocketMQ附件可靠任务的分阶段方案与学习文档",
+  "notes": "用户要求先规划；无运行代码或参数变更，无新增压测或运行回归。源码仍d8eab82c489f1b1810f0da51f1fc9ef84181bf00db19990c5f4cf620b1450187。参数、20%P95与95%完成量均为待测候选标准；Redis/MQ未实现。基于真实85/771、30员工V2，后续坚持单机和仅模拟生成，无流式性能。计划归档需备份迁移校验。",
+  "previous_id": "ENTERPRISE-SINGLE-20261026-V2-FINAL",
+  "recorded_at_utc": "2026-10-26T15:14:12.388231+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/enterprise-opt-20261026-v3-plan",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/ENTERPRISE-OPT-20261026-V3/plan.md",
+    "docs/optimizations/ENTERPRISE-OPT-20261026-V3/stack.md",
+    "docs/optimizations/ENTERPRISE-OPT-20261026-V3/experiments.md",
+    "docs/optimizations/ENTERPRISE-OPT-20261026-V3/learning.md",
+    "docs/java-backend-roadmap.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/enterprise-opt-20261026-v3-plan/planning-manifest.json": "7ce2b63689753053b7ef42c7f9359cfc9be9558d150f32b593805d01a92d527a",
+    "docs/optimizations/ENTERPRISE-OPT-20261026-V3/plan.md": "2e16ac67b8a0369adce32d6f9727e107ff9a8fa4ab71ce516c1376e8f4530ae7",
+    "docs/optimizations/ENTERPRISE-OPT-20261026-V3/stack.md": "f5eca93b58f8c5ecff2c3a94ee1934622d369789efe11c931ad3639f7966acb0",
+    "docs/optimizations/ENTERPRISE-OPT-20261026-V3/experiments.md": "4d3b737dd837799d564fc2048cfde174a305788b2a25ecdffdac32968f2ee603",
+    "docs/optimizations/ENTERPRISE-OPT-20261026-V3/learning.md": "24198dbba0741ebf4a83abfa16f54f609b1cef2befd091c659c1fba2f2d8ea1b",
+    "docs/java-backend-roadmap.md": "a8eac8a725d4d66ca17fb60ddd2140ab5b505f147d74bf71978490ac85355676"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/ENTERPRISE-OPT-20261026-V3-PLAN.zip",
+    "sha256": "f3b7bf09a6446f2fa178ddd3c4805c6095c1655d1ebdf10a7cc457ec77d63d3e"
+  }
+}

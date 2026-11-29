@@ -147,6 +147,7 @@ class MemorySnapshotInput(_InternalMemoryContractModel):
 
 
 class MemoryContextInput(_InternalMemoryContractModel):
+    authorization: Literal["java-verified-v1", "java-history-text-v1"] | None = None
     actor: InternalActor
     chat_id: str = Field(min_length=1)
     revision: int = Field(gt=0)
@@ -160,6 +161,11 @@ class MemoryContextInput(_InternalMemoryContractModel):
 
     @model_validator(mode="after")
     def validate_sequence_alignment(self) -> "MemoryContextInput":
+        if self.authorization == "java-history-text-v1":
+            if (self.snapshot is not None or self.source_dependencies or self.provenance_complete
+                    or any(m.source_dependencies or m.provenance_complete or m.role not in {"user", "assistant"}
+                           for m in self.tail)):
+                raise ValueError("plain history must contain only question/answer text without evidence or snapshots")
         if self.snapshot:
             if self.snapshot.revision != self.revision:
                 raise ValueError("snapshot.revision must equal memory_context.revision")

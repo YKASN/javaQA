@@ -1,0 +1,65 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "REMOVE-RANK-CACHE-20261027-V1",
+  "label": "移除Redis重排分数缓存，保留问题Top5缓存",
+  "kind": "implementation-removal-unverified",
+  "outcome": "removed-not-tested",
+  "access_policy": "confluence_space_local",
+  "change": "删除Java/Python分数缓存接口服务上下文key配置及专用对比工具，保留GPU并发和问题Top5缓存；检查旧项目Redis库为空并恢复停止状态",
+  "notes": "沿用用户先实施不测试要求，无测试编译压测和模型请求；Redis只做限定命名空间与旧分数结构的数据维护，原库0键、实际删除0键、无FLUSH，恢复停止状态。新源码需Java/Python更新后生效，历史分数与归档保留。",
+  "previous_id": "JAVA-SPACE-SCOPE-20261027-V1",
+  "recorded_at_utc": "2026-10-27T14:16:18.885299+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/remove-rank-cache-20261027-v1",
+  "source_revisions": [
+    {
+      "commit": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "dirty": true,
+      "source_sha256": "dd437a98fd00380957d8452c48af6836132a8dca8c8374e39f79ed0a617b2d8e"
+    }
+  ],
+  "runs": [
+    {
+      "name": "remove-rank-cache-20261027-v1",
+      "selected": true,
+      "workload": {
+        "type": "feature-removal-and-data-maintenance",
+        "requests": 0
+      },
+      "source_sha256": "dd437a98fd00380957d8452c48af6836132a8dca8c8374e39f79ed0a617b2d8e",
+      "questions_sha256": null,
+      "comparability": null,
+      "requests": 0,
+      "successes": 0,
+      "p95_ms": null,
+      "successful_rps": null,
+      "gate_failures": [
+        "not_tested_per_user_instruction"
+      ]
+    }
+  ],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/REMOVE-RANK-CACHE-20261027-V1/plan.md",
+    "docs/optimizations/REMOVE-RANK-CACHE-20261027-V1/learning.md",
+    "docs/optimizations/REMOVE-RANK-CACHE-20261027-V1/results.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/remove-rank-cache-20261027-v1/changes.patch.txt": "b15ab783d7112952523febec5dd6a5164d318041a21791d3bd47ca0a41894e97",
+    "artifacts/performance/remove-rank-cache-20261027-v1/manifest.json": "7aee6d8b677ddc0cd11a86e4013dd8847ebd01748d9eb6f10baa879497850046",
+    "artifacts/performance/remove-rank-cache-20261027-v1/redis-cleanup.json": "ad7f9a5a3aa802b6f447de797cb4f1e08070ba58154276d4593e80674c4966bb",
+    "artifacts/performance/remove-rank-cache-20261027-v1/redis-maintenance.py.txt": "effdcd56de57da9b6d33401bbe2e94fbb1f5d5fc904b30ee206a4a8b42c7c47b",
+    "artifacts/performance/remove-rank-cache-20261027-v1/source-under-change.zip": "38467ffd601d1fcb6b62fe4019517030c8f024075320369e55cae38fb5364f31",
+    "artifacts/performance/remove-rank-cache-20261027-v1/summary.json": "a6b0595d3327cf34bfa6d548b0093c481afcdd3b187305c9a8a155ffe0739cbf",
+    "docs/optimizations/REMOVE-RANK-CACHE-20261027-V1/plan.md": "da4ba96b8da11ede706c52a0175b3d509e279b4ecd02b371e1f21a266bf90411",
+    "docs/optimizations/REMOVE-RANK-CACHE-20261027-V1/learning.md": "fb03933e21967e005cc9e35795f4a2e65f296fd81c0b8689cc9b0f7918dbed46",
+    "docs/optimizations/REMOVE-RANK-CACHE-20261027-V1/results.md": "018cce7ee77c00e2b9032d4aa70f41a3b365cde980d4248d075dc4a1c6ded6a2"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/REMOVE-RANK-CACHE-20261027-V1.zip",
+    "sha256": "b22f6319e865e267fa2776cb9eba6d2ef031bdc4bdffd42a9beb45ffa6ad40a9"
+  }
+}

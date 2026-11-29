@@ -1,0 +1,41 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "BM25-SHARED-20261030-V1",
+  "label": "Shared corpus BM25 with per-request scope filtering",
+  "kind": "optimization",
+  "outcome": "passed",
+  "access_policy": "confluence_space_local",
+  "change": "Replaced per-user eight-entry lexical cache with one corpus model; Java MyBatis revision-bound paging; single-flight build and scoped metadata/TopK reads",
+  "notes": "Passed related functional regressions only: Python36 plus17 subtests, Java26. Initial fixture failure retained. No deployment, real MySQL/model rerun, JMeter, capacity or P95 improvement claim.",
+  "previous_id": "LATENCY-AUDIT-20261030-V1",
+  "recorded_at_utc": "2026-10-30T02:33:15.062232+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/BM25-SHARED-20261030-V1",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/BM25-SHARED-20261030-V1/plan.md",
+    "docs/optimizations/BM25-SHARED-20261030-V1/learning.md",
+    "docs/optimizations/BM25-SHARED-20261030-V1/results.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/BM25-SHARED-20261030-V1/java-tests-1.log": "c2d9234b45e45f1d18b9de4df0523a7100bd13c1647a295fb9894946e241ce00",
+    "artifacts/performance/BM25-SHARED-20261030-V1/java-tests-2.log": "25dfdd018cfc12763bbc37f7260af5bade0da8407d350e8d212b3ce72e25736f",
+    "artifacts/performance/BM25-SHARED-20261030-V1/python-tests-1.log": "370521c201333033acc81c39ebf1b4ed4736563b0d78d3f458628f8b8042fc57",
+    "artifacts/performance/BM25-SHARED-20261030-V1/python-tests-2.log": "8bda0c4f53a6a36aecbf3b303db8d82ac2690d64dd15975078176e6e8f412213",
+    "artifacts/performance/BM25-SHARED-20261030-V1/python-tests-final.log": "26cd74a7c7e0b6ee00b3af934d4b3d5c28d66ea023b9f9d150b3323f9d0e8d8c",
+    "artifacts/performance/BM25-SHARED-20261030-V1/receipt.json": "d9b780e368cc0cd2ae153ccc0e5150687832f6e0105df78f20d6e7d7d382cd6e",
+    "artifacts/performance/BM25-SHARED-20261030-V1/source-under-test.zip": "b027073a6257eb2d4171896c99a26600858b08b529029aae1fd8cebe06fe404b",
+    "docs/optimizations/BM25-SHARED-20261030-V1/plan.md": "f6282af9bc1d010e7fa904ad1deea856a3f6037c622353880abbbf822190bdc2",
+    "docs/optimizations/BM25-SHARED-20261030-V1/learning.md": "8ce3d1b1a335231a0a7ea3bd0e4cce39eb8ae9261e2307a92f07f75ffe0e0ccb",
+    "docs/optimizations/BM25-SHARED-20261030-V1/results.md": "3474e63fa99285c7328aa00c3c149476f8210d3684ea203f892dfb065bc1bfbf"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/BM25-SHARED-20261030-V1.zip",
+    "sha256": "d858232fe25c08045a085c36be45f210e6e8cbaa4e58fa6c9d70ba7cd21297a1"
+  }
+}

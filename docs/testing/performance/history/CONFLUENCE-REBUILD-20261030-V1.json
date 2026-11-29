@@ -1,0 +1,35 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "CONFLUENCE-REBUILD-20261030-V1",
+  "label": "User-directed fresh Confluence corpus rebuild",
+  "kind": "tooling",
+  "outcome": "incomplete",
+  "access_policy": "confluence_space_local",
+  "change": "Dropped20 project schemas; fresh Flyway schema and74 current RAG pages indexed through Java-owned persistence into new collections",
+  "notes": "Current ingestion and scoped read probes passed:74docs548chunks548Evidence572Sections, chats/messages0, generation0. Old physical index directory and SQL dump deletion blocked despite explicit approval; retained. Initial sidecar-selection run interrupted and reset; verification pagination/scope fixture errors retained in D logs. No capacity baseline; old85/771 corpus scores not comparable. Source exports and private identity/config excluded from archive.",
+  "previous_id": "TEST-PREP-20261030-V1",
+  "recorded_at_utc": "2026-10-30T08:03:15.882429+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/CONFLUENCE-REBUILD-20261030-V1",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/deployments/CONFLUENCE-REBUILD-20261030-V1.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/CONFLUENCE-REBUILD-20261030-V1/database-after.txt": "b81871df093ea0324a487d811c311dd75ee983d1a3d7fe97ffc8bbfa7d69d736",
+    "artifacts/performance/CONFLUENCE-REBUILD-20261030-V1/deployment-state.json": "c572a5d5cb7b82f2cdd2d6fb8f3d13d9f5ac0e1754f4e03ec66f361b5df37375",
+    "artifacts/performance/CONFLUENCE-REBUILD-20261030-V1/ingest-result.json": "3dfb579c16cd77b1b45645fd1d9c0bb1a3d3a0b3eddb0a0bca4a45c762974af4",
+    "artifacts/performance/CONFLUENCE-REBUILD-20261030-V1/reset-databases.json": "c29e615566164b34624b3a7157fce362f4fa8f026fa3335b7614dcc08b02b1af",
+    "artifacts/performance/CONFLUENCE-REBUILD-20261030-V1/verification.json": "5ec5b7b233f158e77a51afd57621d450cb101982c07a5dbad98fe164b41502f2",
+    "docs/deployments/CONFLUENCE-REBUILD-20261030-V1.md": "c586b0c70c0da312c28834c2bbf4f8a96ace5881a6ee14e0afebac36defea146"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/CONFLUENCE-REBUILD-20261030-V1.zip",
+    "sha256": "9896038692707a987ac0ca42c6ef40a51f420e51842964e65860f316fd401c32"
+  }
+}

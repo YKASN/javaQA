@@ -1,0 +1,39 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "RERANK-PRE-FORMAL-20261025",
+  "label": "Reranker ranking and security regressions before formal comparison",
+  "kind": "regression",
+  "outcome": "passed",
+  "access_policy": "confluence_space_local",
+  "change": "Capture-local snapshot dedup; measured thread/batch configuration; remove unused worker override",
+  "notes": "463 Agent / 549 shared / 17 Java / 19 tooling passed. 3 skips excluded. Real ranking parity: 12 questions x 6 configurations, ordered20 and Top5 unchanged; max absolute score delta 2.861e-6. No performance gain asserted here.",
+  "previous_id": "PLAN-RERANK-20261025-EXEC",
+  "recorded_at_utc": "2026-10-25T11:37:20.201954+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/reranker-20261025/regression-review",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/RERANK-20261025-EXEC/pre-formal-review.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/reranker-20261025/regression-review/agent-final-regression.log": "993252cc5eb0f9bc98e49dc5bccaacea4fa2fe317bbeeeb0b7784c4591771548",
+    "artifacts/performance/reranker-20261025/regression-review/agent-regression.log": "98d61e0dccc91a278792945027e1a6e33d9701a79b7aa104cee23fdab8ddd0b0",
+    "artifacts/performance/reranker-20261025/regression-review/environment.json": "0b686f85e39070b6e7078ab2d7b5c72896b70c895934648244f6508cbe6a7a72",
+    "artifacts/performance/reranker-20261025/regression-review/experiment-tools.zip": "3f3fcff718fbefea76bb564138e611316d54ca996857b049cc0845a406dc29a7",
+    "artifacts/performance/reranker-20261025/regression-review/java-regression.log": "c0702e5c5d028d8b4a3e66f2501cb56f3ce6aa994792a99fa63baee79c4b4b06",
+    "artifacts/performance/reranker-20261025/regression-review/ranking-parity.json": "e378daef215d0d623a40720100984564a7e60b27723d1f271800ebbfc22d98c4",
+    "artifacts/performance/reranker-20261025/regression-review/ranking-parity.log": "7136d75b5cc4bcf6db0099b974d06d1adbbdd8430354fd69dc45b63e60cbc11b",
+    "artifacts/performance/reranker-20261025/regression-review/shared-final-regression.log": "b9a7d53b8491ed14e8d80a0a5464ba3002a8eb9003c620296a36c220b5cedcd5",
+    "artifacts/performance/reranker-20261025/regression-review/tooling-regression.log": "1951d8f72b8302f2d76159f8dcff8ee0e2f9a19f1d525332e6e0e044bbe4881e",
+    "docs/optimizations/RERANK-20261025-EXEC/pre-formal-review.md": "9ecb24cfc835c39f3f49b8eb955bbe99eed617fb243a163736fd94c90855ecf3"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/RERANK-PRE-FORMAL-20261025.zip",
+    "sha256": "ab3c8c3b78c2abe7dd95b02d353cf88064550272dc97959b4292bfda23ca18d3"
+  }
+}

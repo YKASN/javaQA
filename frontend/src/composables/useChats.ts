@@ -1,7 +1,7 @@
 import { computed, ref } from 'vue'
 import { createSharedComposable } from '@vueuse/core'
 import { $fetch } from 'ofetch'
-import type { Chat as ChatData } from '~/server/utils/drizzle'
+import type { ChatData } from '../types/api'
 
 interface Chat {
   id: string

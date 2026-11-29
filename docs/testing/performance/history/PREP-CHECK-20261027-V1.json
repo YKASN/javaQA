@@ -1,0 +1,69 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "PREP-CHECK-20261027-V1",
+  "label": "检索准备检查单请求cProfile定位",
+  "kind": "single-request-diagnostic",
+  "outcome": "located-all-readable-document-json-loading",
+  "access_policy": "confluence_space_local",
+  "change": "不改业务代码，仅对一次真实Fast模拟生成问答的prepare做cProfile，复用历史慢样本旁证",
+  "notes": "只发1次性能问答，未启动JMeter或压测循环。prepare331.670ms，其中85次source.load250.891ms；JSON加载144.707ms含读入51.383ms，Path.resolve69.339ms，Java回调约53ms。profile有开销；不是并发P95、容量或优化收益。",
+  "previous_id": "RERANK-GPU-20261027-V1-FORMAL",
+  "recorded_at_utc": "2026-10-27T12:30:20.751125+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/prep-check-20261027-v1",
+  "source_revisions": [
+    {
+      "commit": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "dirty": true,
+      "source_sha256": "17c9ce7b192ef7513f968d71dbb78d0f4ff6eece2bc988c68de5160c3f26e919"
+    }
+  ],
+  "runs": [
+    {
+      "name": "prep-check-20261027-v1",
+      "selected": true,
+      "workload": {
+        "type": "single-authenticated-prepare-profile",
+        "weight_mode": "fast",
+        "requests": 1,
+        "not_jmeter_capacity_baseline": true
+      },
+      "source_sha256": "17c9ce7b192ef7513f968d71dbb78d0f4ff6eece2bc988c68de5160c3f26e919",
+      "questions_sha256": null,
+      "comparability": null,
+      "requests": 1,
+      "successes": 1,
+      "p95_ms": null,
+      "successful_rps": null,
+      "gate_failures": []
+    }
+  ],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 1,
+  "accepted_successes": 1,
+  "reports": [
+    "docs/optimizations/PREP-CHECK-20261027-V1/plan.md",
+    "docs/optimizations/PREP-CHECK-20261027-V1/learning.md",
+    "docs/optimizations/PREP-CHECK-20261027-V1/results.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/prep-check-20261027-v1/completion.json": "f18d1ffa291fe427ae28f29cacb402edce6f373188aa1954a30f48a78af0a035",
+    "artifacts/performance/prep-check-20261027-v1/historical-slow-example.json": "b3f60e2b765984733fbd02dff9fd79e515c37cef1a7a5557054e8c9acf11a16f",
+    "artifacts/performance/prep-check-20261027-v1/manifest.json": "a7191ec9172663342414587550294cb1276a747724ac929bb7de1ae96ec46d00",
+    "artifacts/performance/prep-check-20261027-v1/observation.json": "9e8691b452cf3648a59d938d4894c02a73c04cb8d62d56abaac2ac1972663766",
+    "artifacts/performance/prep-check-20261027-v1/prepare-profile.json": "0701c459c32d224121b47565927884e08090fdaccdd48145d5fa88dd3e077679",
+    "artifacts/performance/prep-check-20261027-v1/private-log-health.json": "2550f2ffaa8804724578b6bd8b6f4775416143f82cd9f03f9cd5feead6d89ad9",
+    "artifacts/performance/prep-check-20261027-v1/profile_agent.py.txt": "21ce850203c14d45aa8e3cd7a7503a191fe6dccd6ef616ff342ce1fcf0f05d60",
+    "artifacts/performance/prep-check-20261027-v1/run.log": "08564a81199bc1b5d500d628e758b2ff41bc2ab2b0cfa6eab2c6fe3434542efc",
+    "artifacts/performance/prep-check-20261027-v1/run.py.txt": "3acd36fe787757b04450b7f70e48afbe2b0d4c10378a888bc153a6172c778774",
+    "artifacts/performance/prep-check-20261027-v1/summary.json": "7db7baac111318e646e6a10248ec7613fb9556532ac6a9b750207a278814c451",
+    "docs/optimizations/PREP-CHECK-20261027-V1/plan.md": "672c1e92b31c478c78b9ac6ad794d99a9969c15d7fbb70110eb78ccc5914d8c5",
+    "docs/optimizations/PREP-CHECK-20261027-V1/learning.md": "483554a1bbbb9dbd2b87cef6b5a3439e9719ba5ea09c969102c3add19d545d30",
+    "docs/optimizations/PREP-CHECK-20261027-V1/results.md": "0ffdc0d7c84d9dc4bc99fab8e4b3ca4c49db6b283ccf96f85e17f0b091f3b5ca"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/PREP-CHECK-20261027-V1.zip",
+    "sha256": "bbd88f328b74654bbc51d5f333bebc79973ede82ee9a9e1578c470887cc24620"
+  }
+}

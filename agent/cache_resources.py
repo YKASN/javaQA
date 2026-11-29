@@ -4,9 +4,9 @@ import json
 from pathlib import Path
 import sys
 
-for directory in ('data-persistence','data-pipeline','toolset'):
+for directory in ('data-pipeline','toolset'):
     sys.path.insert(0,str(Path(__file__).resolve().parents[1]/directory))
-from data_persistence.static_resources import publish,RETRIEVAL_RULES,RETRIEVAL_CONSTANTS
+from runtime_support.static_resources import publish,RETRIEVAL_RULES,RETRIEVAL_CONSTANTS
 
 
 def builtins():

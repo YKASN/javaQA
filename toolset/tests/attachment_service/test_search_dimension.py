@@ -12,13 +12,13 @@ import pytest
 def test_search_schemas_follow_configured_dimension(tmp_path, dimension):
     repo_root = Path(__file__).resolve().parents[3]
     environment = {**os.environ, "LOCAL_EMBEDDING_MODEL_DIM": str(dimension),
-        "PYTHONPATH": os.pathsep.join(str(path) for path in (repo_root / 'agent', repo_root / 'toolset', repo_root / 'data-pipeline', repo_root / 'data-persistence', repo_root)),
+        "PYTHONPATH": os.pathsep.join(str(path) for path in (repo_root / 'agent', repo_root / 'toolset', repo_root / 'data-pipeline', repo_root)),
         "ATTACHMENT_INTERNAL_SECRET": "test-only-secret",
         "ATTACHMENT_ENCRYPTION_KEY": base64.urlsafe_b64encode(b"d" * 32).decode(),
         "ATTACHMENT_DATA_DIR": str(tmp_path), "ATTACHMENT_VECTOR_INDEX_ENABLED": "false"}
     code = """
 from pydantic import ValidationError
-from agent.api.private_files import SearchRequest
+from runtime_support.file_contracts import SearchRequest
 import os
 dim = int(os.environ['LOCAL_EMBEDDING_MODEL_DIM'])
 for cls, data in [(SearchRequest, {'attachment_ids': []})]:

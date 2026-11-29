@@ -70,6 +70,19 @@ def run(request=None, *, model=None, executor=None, plan=None):
     return result, model, executor
 
 
+def test_fast_computes_retrieval_and_answer_in_one_call():
+    turn,model,executor=run(ChatRequest(query='Question'))
+    assert turn.response.status=='success'
+    assert len(model.calls)==1 and len(executor.calls)==1
+
+
+def test_empty_retrieval_is_terminal_and_never_generates():
+    model,executor=Model(),Executor(empty={'search_documents'})
+    pipeline=FastPipeline(llm=model,executor=executor,memory=MemoryCoordinator(),citations=CitationChecker())
+    turn=pipeline.run(ChatRequest(query='Question'),trace_id='fast')
+    assert turn.response.status=='no_relevant_context' and model.calls==[]
+
+
 @pytest.mark.parametrize("query", ["Compare A and B", "Explain the complete end-to-end flow", "  Preserve the original question  "])
 def test_uses_original_query_once_and_never_exposes_tools(query):
     turn, model, executor = run(ChatRequest(query=query))

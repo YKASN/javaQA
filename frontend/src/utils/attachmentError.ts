@@ -15,6 +15,7 @@ const messages: Record<string, string> = {
   image_too_large: 'The image exceeds the pixel limit.',
   too_many_pages: 'The PDF exceeds the page limit.',
   parse_timeout: 'File parsing timed out. Retry or upload a smaller file.',
+  parser_capacity_exhausted: 'File parsing is busy. Please retry shortly.',
   parse_failed: 'The file could not be parsed. Retry or upload a text version.',
   status_unavailable: 'Processing status is temporarily unavailable. Please retry.',
   batch_limit_exceeded: 'Upload up to 10 files and 100 MB per message.',

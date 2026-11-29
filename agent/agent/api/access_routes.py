@@ -30,7 +30,7 @@ def resolve_access(agent: Agent, user_id: str, doc_ids: list[str] | None = None)
 def content_cache_metrics(response:Response,user_id:str=Depends(require_user_id),agent:Agent=Depends(get_agent)):
     resolve_access(agent,user_id,[])
     if not agent.permission_service.is_admin(user_id):raise HTTPException(403,'administrator_required')
-    from data_persistence.content_cache import metrics
+    from runtime_support.content_cache import metrics
     response.headers['Cache-Control']='no-store'
     return {'content_cache':metrics()}
 
@@ -50,19 +50,8 @@ def check_access(request: AccessCheckRequest, response: Response,
 
 
 @router.get("/documents")
-def list_documents(response: Response, user_id: str = Depends(require_user_id), agent: Agent = Depends(get_agent)):
-    response.headers["Cache-Control"] = "no-store"
-    allowed = resolve_access(agent, user_id)
-    documents = []
-    for doc_id in allowed:
-        document = agent.permission_service.source_provider._load(doc_id)
-        if document is not None:
-            documents.append({**source_metadata(document), **{
-                key: document.get(key) for key in ("doc_id", "title", "space", "doc_type", "last_updated", "source_url")
-            }})
-    # Recheck after reading, before exposing even titles or catalogue counts.
-    final_allowed = set(resolve_access(agent, user_id, [item["doc_id"] for item in documents]))
-    return {"documents": [item for item in documents if item["doc_id"] in final_allowed]}
+def list_documents(response: Response, user_id: str = Depends(require_user_id)):
+    raise HTTPException(410,"document_catalog_moved_to_java",headers={"Cache-Control":"no-store"})
 
 
 @router.get("/documents/{doc_id}/source")
@@ -73,10 +62,15 @@ def document_source(doc_id: str, response: Response, expected_version: str | Non
     if doc_id not in resolve_access(agent, user_id, [doc_id]):
         raise HTTPException(404, "source_not_found", headers={"Cache-Control": "no-store"})
     try:
-        document = agent.permission_service.source_provider._load(doc_id)
+        from runtime_support.content_cache import actor_scope
+        with actor_scope(user_id):
+            document = agent.permission_service.source_provider._load(doc_id)
         if document is None:
             raise HTTPException(404, "source_not_found", headers={"Cache-Control": "no-store"})
-        check_expected_source(document, expected_version=expected_version, expected_hash=expected_hash)
+        # Enterprise content freshness is separate from Java space authority.
+        # Explicit historical providers retain their original version contract.
+        if not getattr(agent.permission_service, 'role_space_policy', False):
+            check_expected_source(document, expected_version=expected_version, expected_hash=expected_hash)
     except DocumentVersionConflict as exc:
         raise HTTPException(409, exc.code, headers={"Cache-Control": "no-store"}) from exc
     except (ValueError, OSError):

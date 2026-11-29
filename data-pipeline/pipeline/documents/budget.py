@@ -17,7 +17,7 @@ def _tokenizer(path):
 
 
 def tokenizer():
-    default = Path(__file__).resolve().parents[3] / 'data-persistence/models/bge-small-en-v1.5/tokenizer.json'
+    default = Path(__file__).resolve().parents[3] / 'local-assets/models/bge-small-en-v1.5/tokenizer.json'
     model_dir = Path(os.getenv('LOCAL_EMBEDDING_MODEL_PATH', str(default.parent)))
     return _tokenizer(os.getenv('CHUNK_TOKENIZER_PATH', str(model_dir / 'tokenizer.json')))
 

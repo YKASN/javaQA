@@ -1,0 +1,40 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "EMBED-PARALLEL-PARITY-20261028-V1",
+  "label": "四路Embedding与八路重排混合GPU数值验证",
+  "kind": "controlled-regression-and-real-gpu-parity",
+  "outcome": "PASS_WITH_INITIAL_TIMING_TEST_FAILURE_RETAINED",
+  "access_policy": "confluence_space_local",
+  "change": "4 independent embedding models/streams, no cross-stage mutual exclusion, one bounded queue",
+  "notes": "32 queries cosine>=.999999938,maxdelta2.38e-7;8rerank20pair scores identical;36 controlled and467Agent pass/1skip;initial 1timing failure retained. No capacity claim.",
+  "previous_id": "LATEST-BASELINE-20261028-V1",
+  "recorded_at_utc": "2026-10-28T15:06:33.136965+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/embed-parallel-parity-20261028-v1",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/EMBED-PARALLEL-20261028-V1/plan.md",
+    "docs/optimizations/EMBED-PARALLEL-20261028-V1/learning.md",
+    "docs/optimizations/EMBED-PARALLEL-20261028-V1/verification.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/embed-parallel-parity-20261028-v1/embed-parallel-parity-v1.log": "3e3667ea6f0b8f77a5b2248ddfbcb1cd88338b3e086b79ed69196e4f3d6c95d0",
+    "artifacts/performance/embed-parallel-parity-20261028-v1/embed-parallel-v1-agent-tests.log": "564379c19489175f8525b3cc08b2a4e16149cefdbb85683283b298918aa94535",
+    "artifacts/performance/embed-parallel-parity-20261028-v1/embed-parallel-v1-tests-2.log": "91cdfad2e8b733b07336e53335f8e229fa76fc59653964962acd407ba0d1815a",
+    "artifacts/performance/embed-parallel-parity-20261028-v1/embed-parallel-v1-tests.log": "d01a198ced498cadec642192f0f3655349812d107ac2003da20ed06200878a58",
+    "artifacts/performance/embed-parallel-parity-20261028-v1/probe.py.txt": "e058eb2ac9725702273cf681373870787e865d641ecb5e139c36da97faadac6d",
+    "artifacts/performance/embed-parallel-parity-20261028-v1/results.json": "89a80fdb10ae4a2e204b1dea8e6d826e509b79af550593565e57d745da1a4900",
+    "docs/optimizations/EMBED-PARALLEL-20261028-V1/plan.md": "ce664da6d5596c30b8a8ea22a5e21b51b75733f876c7449fcaf1b4f822834599",
+    "docs/optimizations/EMBED-PARALLEL-20261028-V1/learning.md": "42ecd13f373f46744ba5bc783cbe5c1dd24d3798fe8fcaef2bfa213d97d3ca36",
+    "docs/optimizations/EMBED-PARALLEL-20261028-V1/verification.md": "053be57f46d5c56a699fc48187dcb63ac597b44fdc3b058a83495dfc7a529986"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/EMBED-PARALLEL-PARITY-20261028-V1.zip",
+    "sha256": "098b8133f1810d4a4833b8323ded02f55de44191cc6d76b236f9fa859b4fefb0"
+  }
+}

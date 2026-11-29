@@ -25,17 +25,12 @@ def get_new_or_modified_files(raw_files: list[str], documents_dir: Path) -> list
         abs_path = os.path.abspath(file_path)
         metadata = raw_source_metadata(abs_path)
         doc_id = Document.generate_source_doc_id(abs_path, metadata)
-        json_path = documents_dir / f"{doc_id}.json"
-
-        # 1. 如果对应的 JSON 文件不存在，说明是全新增文件
-        if not json_path.exists():
+        from backend_data.documents import load_document
+        doc_data = load_document(doc_id, publisher=True)
+        if doc_data is None:
             to_process.append(file_path)
             continue
-
-        # 2. 如果 JSON 文件存在，比对修改时间 last_updated
         try:
-            with open(json_path, "r", encoding="utf-8") as f:
-                doc_data = json.load(f)
             stored_last_updated = doc_data.get("last_updated")
             current_last_updated = metadata.get("last_updated") or Document.generate_last_updated(abs_path)
             stored_metadata = doc_data.get("metadata") or {}

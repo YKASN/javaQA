@@ -42,7 +42,33 @@ def fixture(tmp_path):
     provider = SourceAccessProvider(mode='native', account_bindings={'alice': {'site':'example.atlassian.net','account_id':'atlassian-alice'}},
         base_url='https://example.atlassian.net', email='fixture@example.test', token='fixture', transport=Transport(),
         document_loader=documents.get, document_ids_loader=lambda: list(documents))
-    permissions = PermissionService(str(path), source_provider=provider)
+    class JavaAuthority:
+        # Contract double for Java-owned ACL/attachment metadata. SQL exists only in this fixture.
+        def access(self, user_id, doc_ids=None):
+            with sqlite3.connect(path) as db:
+                actor = db.execute('SELECT role,disabled FROM users WHERE id=?',(user_id,)).fetchone()
+                if actor is None or actor[1]:
+                    raise PermissionResolutionError('actor_forbidden',403)
+                allowed = [r[0] for r in db.execute("SELECT doc_id FROM files WHERE user_id=? OR visibility='shared'",(user_id,))]
+                if actor[0] == 'admin':
+                    allowed = [r[0] for r in db.execute('SELECT doc_id FROM files')]
+                if doc_ids is not None:
+                    allowed = [value for value in allowed if value in doc_ids]
+                return {'policy':'confluence_native','allowed_doc_ids':allowed, 'role':actor[0]}
+        def attachment(self, user_id, chat_id, identifier, **kwargs):
+            with sqlite3.connect(path) as db:
+                db.row_factory = sqlite3.Row
+                row = db.execute('SELECT * FROM attachments WHERE id=?',(identifier,)).fetchone()
+                if row is None or row['deleted_at'] or row['owner_id']!=user_id or row['chat_id']!=chat_id:
+                    raise PermissionResolutionError('private_source_not_found',404)
+                if row['evidence_version'] != remote['evidence_version']:
+                    raise PermissionResolutionError('document_version_changed',409)
+                if 'sha256' in row.keys() and row['sha256'] != remote.get('sha256'):
+                    raise PermissionResolutionError('document_version_changed',409)
+                return {**remote,'id':identifier,'owner_id':row['owner_id'],'scope':row['scope'],
+                        'chat_id':row['chat_id'],'status':row['status'],'expires_at':row['expires_at'],
+                        'items':[{'content_hash':'block-hash'}]}
+    permissions = PermissionService(authority=JavaAuthority(), source_provider=provider)
     remote = {'owner_id':'alice','scope':'chat','chat_id':'chat-one','topic_id':None,'status':'ready','evidence_version':2}
     library = {'owner_id':'alice','scope':'library','knowledge_base_id':'kb-one','source_scope':'personal',
                'document_id':'library-one','version_id':'version-one','active':True,'sha256':'file-hash','status':'ready'}
@@ -50,7 +76,6 @@ def fixture(tmp_path):
         attachment_context={'allowed_attachment_ids':['att_one','att_bob'],'selected_attachment_ids':['att_one']},
         memory_context={'actor':{'user_id':'alice','authenticated':True},'chat_id':'chat-one','revision':1,
                         'current_message_id':'current','current_sequence':2,'tail':[]}), 'security-trace')
-    guard._private_source = lambda storage_id, evidence=False: ({'items':[{'content_hash':'block-hash'}]} if evidence else library if storage_id == 'att_library' else remote)
     return guard, path, documents, remote, library
 
 

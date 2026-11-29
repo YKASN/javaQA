@@ -1,0 +1,65 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "CHUNK-INDEX-20261028-V1",
+  "label": "Chunk 索引直接返回与旧正文比较分支删除",
+  "kind": "implementation-regression",
+  "outcome": "targeted-passed-live-index-unverified",
+  "access_policy": "confluence_space_local",
+  "change": "Search uses returned chunk metadata; BM25/vector writers include provenance; removes pre-rerank body comparison gate and knowledge body/version checks",
+  "notes": "36 search tests and28 Agent targeted passed;17 subtests. Initial4 old-contract failures retained. No real index rebuild/write acceptance or full suite. Old index missing fields stay missing; no fabricated source provenance.",
+  "previous_id": "PIPELINE-20261028-SCREEN-V1",
+  "recorded_at_utc": "2026-10-28T04:52:11.710378+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/chunk-index-20261028-v1",
+  "source_revisions": [
+    {
+      "commit": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "dirty": true,
+      "source_sha256": "1ccc625380bdacfd788d801ed72047090bfed70becba93b29d502067dbc8fbdc"
+    }
+  ],
+  "runs": [
+    {
+      "name": "chunk-index-20261028-v1",
+      "selected": true,
+      "workload": {
+        "type": "targeted-regression",
+        "requests": 0
+      },
+      "source_sha256": "1ccc625380bdacfd788d801ed72047090bfed70becba93b29d502067dbc8fbdc",
+      "questions_sha256": null,
+      "comparability": null,
+      "requests": 0,
+      "successes": 0,
+      "p95_ms": null,
+      "successful_rps": null,
+      "gate_failures": [
+        "full_suite_and_live_index_write_unverified"
+      ]
+    }
+  ],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/CHUNK-INDEX-20261028-V1/plan.md",
+    "docs/optimizations/CHUNK-INDEX-20261028-V1/learning.md",
+    "docs/optimizations/CHUNK-INDEX-20261028-V1/results.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/chunk-index-20261028-v1/chunk-agent-tests.log": "aebea54781a62520994c7422194497580f45a45ea22de23f9968a9c2ffd67702",
+    "artifacts/performance/chunk-index-20261028-v1/chunk-index-tests-2.log": "eb7b6a7ba4c964c6e1a07d1e3a904b54243bf7fbd5a6f65ef72acbe4315e5f75",
+    "artifacts/performance/chunk-index-20261028-v1/chunk-index-tests.log": "b8fca808cd4e367cf78a6f1e2d283d657cf6c790ef57d800b67011aa4bdafa3f",
+    "artifacts/performance/chunk-index-20261028-v1/manifest.json": "9c4cf561af7ea1ff60ee6ef8a5d2e8aa43cec8e8520dfee55d53707a5899c8de",
+    "artifacts/performance/chunk-index-20261028-v1/source.zip": "64f042743af97429c48697e295dd0759d59a6c5bcec6cfdc51d72f915a7ac0f5",
+    "artifacts/performance/chunk-index-20261028-v1/summary.json": "0d5e8b499f2145e17c1d1389ceb63170e27c86aad229f05994d5b182c3895436",
+    "docs/optimizations/CHUNK-INDEX-20261028-V1/plan.md": "3b08a7fd1e1f6fdd1fc5f8fa33655c92291479b343c6e85582455bc14733eb70",
+    "docs/optimizations/CHUNK-INDEX-20261028-V1/learning.md": "bcdcd6bbc332176da20f2d35b55b454d58cd5ff2b3745b9eb8a92c6f890a8e5d",
+    "docs/optimizations/CHUNK-INDEX-20261028-V1/results.md": "012cb656fc5331c0698f97efc7d3807e11491346f5aeb7c42a98c03aec8b469d"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/CHUNK-INDEX-20261028-V1.zip",
+    "sha256": "fbc2c584af47057f0eb050029566cc92febd38c653ba10cd7ee5eda6fcdbbadb"
+  }
+}

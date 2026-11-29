@@ -7,8 +7,8 @@ import tempfile
 
 from rank_bm25 import BM25Okapi
 from retrieval.english_analyzer import EnglishAnalyzer
-from data_persistence.documents import resolve_documents_dir
-from data_persistence.vector import matches_normalized_filters, normalize_filters
+from backend_data.documents import resolve_documents_dir
+from backend_data.vectors import matches_normalized_filters, normalize_filters
 
 DOCS_DIR = str(resolve_documents_dir())
 
@@ -29,6 +29,13 @@ class BM25Index:
         self._bm25: BM25Okapi | None = None
         self._chunk_meta: list[dict] = []
         self._tokenized_corpus: list[list[str]] = []
+
+    def build_from_rows(self, rows):
+        """Compile a read-only in-memory model; persistence is owned by Java."""
+        self._chunk_meta = [dict(row) for row in rows]
+        self._tokenized_corpus = [self._analyzer.analyze(row.get('index_text') or row.get('text') or '') for row in rows]
+        self._bm25 = BM25Okapi(self._tokenized_corpus) if self._tokenized_corpus else None
+        return self
 
     def build_from_documents(self, docs_dir: str | None = None):
         """Build BM25 from all processed document chunks."""
@@ -59,7 +66,13 @@ class BM25Index:
             for ch in data.get("chunks", []):
                 text = ch.get("markdown_text") or ch.get("text", "")
                 index_text = ch.get("index_text") or text
+                from toolset.tool_layer.evidence_metadata import chunk_metadata
                 self._chunk_meta.append({
+                    **chunk_metadata({**data, "doc_id":doc_id}, {**ch, "text":text}),
+                    "index":ch.get("index",0),
+                    "section_path":ch.get("section_path",[]),
+                    "index_text":index_text,
+                    "space_id":str((data.get("metadata") or {}).get("space_id") or ""),
                     "chunk_id": ch.get("chunk_id", ""),
                     "doc_id": doc_id,
                     "chunk_index": ch.get("index", 0),
@@ -82,6 +95,23 @@ class BM25Index:
         ]
         self._bm25 = BM25Okapi(self._tokenized_corpus)
         print(f"BM25 index built with {len(corpus_texts)} chunks")
+
+    def document_chunks(self, doc_id):
+        return [dict(row) for row in self._chunk_meta if str(row.get('doc_id')) == str(doc_id)]
+
+    def chunk_by_id(self, doc_id, chunk_id):
+        return next((dict(row) for row in self._chunk_meta
+                     if str(row.get('doc_id')) == str(doc_id) and row.get('chunk_id') == chunk_id), None)
+
+    def document_titles(self, doc_ids: list[str]) -> dict[str, str]:
+        """Index metadata for query disambiguation, never authorization."""
+        allowed = set(doc_ids)
+        titles = {}
+        for row in self._chunk_meta:
+            doc_id = str(row.get('doc_id') or '')
+            if doc_id in allowed and doc_id not in titles:
+                titles[doc_id] = str(row.get('title') or '')
+        return titles
 
     def search(
         self,

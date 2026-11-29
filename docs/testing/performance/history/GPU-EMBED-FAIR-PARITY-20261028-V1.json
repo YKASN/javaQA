@@ -1,0 +1,33 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "GPU-EMBED-FAIR-PARITY-20261028-V1",
+  "label": "有界轮转GPU编码与重排混合一致性",
+  "kind": "real-gpu-correctness",
+  "outcome": "vector-and-score-parity-passed-all-budgets-drained",
+  "access_policy": "authorized-development-corpus",
+  "change": "Reserved up-to8 rerank turn between query encoding batches, cancel/deadline waiter cleanup",
+  "notes": "8query embeddings plus8rerank calls20pairs; score delta0, min vector cosine0.999999977; no generation, not API QPS.",
+  "previous_id": "GPU-EMBED-QUEUE-20261028-TRIAL3",
+  "recorded_at_utc": "2026-10-28T13:23:06.888086+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/gpu-embed-fair-parity-20261028-v1",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/GPU-EMBED-QUEUE-20261028-V1/trial-4-plan.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/gpu-embed-fair-parity-20261028-v1/probe.log": "75720e207f9b9f521a95b322bbc8f24229933042f9dd0bff9830d62018d87698",
+    "artifacts/performance/gpu-embed-fair-parity-20261028-v1/probe.py.txt": "cb619dac32af6969373d6de2a313b5ede7d385f7ba520982d5e56542fecdce87",
+    "artifacts/performance/gpu-embed-fair-parity-20261028-v1/results.json": "89a5cafaf5c518675c1c63b56f254ba6e18b65779980aa8787282ffd232c8ee2",
+    "docs/optimizations/GPU-EMBED-QUEUE-20261028-V1/trial-4-plan.md": "c2ed725e5c2541a5779043c36d7cbf7781713fb14aff1ffab6143efc83e02941"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/GPU-EMBED-FAIR-PARITY-20261028-V1.zip",
+    "sha256": "076649624c2591c758a08b9c52c9f638974f1db8086548f9ab34cfd6963c2714"
+  }
+}

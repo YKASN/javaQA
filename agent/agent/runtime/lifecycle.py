@@ -76,6 +76,16 @@ class ApplicationContainer:
             return
 
         try:
+            if getattr(search_tool, '_java_persistence', False):
+                # Startup has no employee identity. Check the service, never issue an unscoped source search.
+                from backend_data.client import request
+                from retrieval.embedding_runtime import embed_query
+                request('GET', '/internal/python/data/status')
+                embed_query('retrieval runtime warmup')
+                with self._lock:
+                    self._retrieval_ready = True
+                    self._retrieval_error = ''
+                return
             search_tool.search(
                 query="Agent architecture and weekly delivery reports",
                 top_k=1,

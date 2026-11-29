@@ -9,7 +9,6 @@ from agent.schemas.tool_execution import Evidence, ToolExecutionResult
 from agent.tools import ToolExecutor, ToolRegistryAdapter
 from toolset.tool_layer import BaseTool
 from toolset.tool_layer.registry import ToolRegistry as ToolsetRegistry
-from toolset.tool_layer.wiki_tool import WikiSearchTool
 
 
 pytestmark = pytest.mark.no_storage

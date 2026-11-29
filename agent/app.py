@@ -1,27 +1,27 @@
 # app.py
 import sys
 import asyncio
-import os
 from pathlib import Path
 
 agent_dir = Path(__file__).resolve().parent
 project_root = agent_dir.parent
-for folder in [project_root, project_root / "data-pipeline", project_root / "data-persistence", project_root / "toolset"]:
+for folder in [project_root, project_root / "data-pipeline", project_root / "toolset"]:
     if str(folder) not in sys.path:
         sys.path.insert(0, str(folder))
 
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Depends
 from fastapi.exceptions import RequestValidationError
 from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.responses import JSONResponse
-from fastapi.middleware.cors import CORSMiddleware
 
 from agent.api.chat_routes import router as chat_router
-from agent.api.config_routes import router as config_router
 from agent.api.internal_memory_routes import router as internal_memory_router
 from agent.api.access_routes import router as access_router
+from agent.api.compute_routes import router as compute_router
+from agent.api.performance_routes import router as performance_router
+from agent.api.internal_memory_routes import require_agent_internal_token
 from agent.service.permission_service import PermissionResolutionError
 from agent.config.settings import settings
 from agent.logger.logger import get_logger, setup_logger
@@ -45,25 +45,14 @@ async def lifespan(app: FastAPI):
     warmup_task = asyncio.create_task(asyncio.to_thread(container.warmup_retrieval))
     app.state.retrieval_warmup_task = warmup_task
 
-    from data_persistence.runtime import enabled as multi_instance_enabled
-    if multi_instance_enabled():
-        from data_persistence.runtime import RuntimeRepository, redis_client
-        with RuntimeRepository().transaction() as connection:
-            if not connection.execute('SELECT version FROM runtime_schema_versions WHERE version=1').fetchone():
-                raise RuntimeError('shared_runtime_migration_required')
-        for kind in ('session', 'quota', 'events'):
-            redis_client(kind).ping()
-
-    if private_files_app is not None:
-        async with private_files_app.router.lifespan_context(private_files_app):
-            yield
-    else:
+    try:
         yield
+    finally:
+        if not warmup_task.done():
+            warmup_task.cancel()
+        container.shutdown()
+        logger.info("Shutting down")
 
-    if not warmup_task.done():
-        warmup_task.cancel()
-    container.shutdown()
-    logger.info("Shutting down")
 
 
 app = FastAPI(
@@ -72,28 +61,11 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# Upload/storage APIs share the Agent process; parsing and ingestion belong to Pipeline.
-private_files_app = None
-if any(os.getenv(name, "false").lower() in {"true", "1", "yes"}
-       for name in ("ATTACHMENTS_ENABLED",)):
-    from agent.api.private_files import app as private_files_app
-    app.mount("/private-files", private_files_app)
-
-
 @app.exception_handler(RequestValidationError)
 async def private_validation_error(request: Request, exc: RequestValidationError):
     if request.url.path.startswith("/api/internal/"):
         return JSONResponse(status_code=422, content={"detail": "invalid_memory_context"})
     return await request_validation_exception_handler(request, exc)
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
 
 @app.get("/health")
 def health() -> dict[str, str]:
@@ -113,10 +85,31 @@ def readiness() -> dict[str, str | bool | int]:
     }
 
 
-app.include_router(chat_router, prefix="/api")
-app.include_router(config_router)
+app.include_router(chat_router, prefix="/api", dependencies=[Depends(require_agent_internal_token)])
 app.include_router(internal_memory_router, prefix="/api/internal")
-app.include_router(access_router, prefix="/api")
+app.include_router(access_router, prefix="/api", dependencies=[Depends(require_agent_internal_token)])
+app.include_router(compute_router, prefix="/api/internal")
+app.include_router(performance_router, prefix="/api/internal")
+
+
+@app.middleware("http")
+async def request_deadline(request: Request, call_next):
+    import time
+    from retrieval.reranker import RERANK_DEADLINE
+    raw = request.headers.get("X-Request-Deadline-Ms")
+    if raw is None:
+        return await call_next(request)
+    try:
+        remaining = min(180.0, (int(raw) - time.time() * 1000) / 1000)
+    except ValueError:
+        return JSONResponse(status_code=400, content={"detail": "invalid_request_deadline"})
+    if remaining <= 0:
+        return JSONResponse(status_code=504, content={"detail": "request_deadline_exceeded"})
+    token = RERANK_DEADLINE.set(time.monotonic() + remaining)
+    try:
+        return await call_next(request)
+    finally:
+        RERANK_DEADLINE.reset(token)
 
 
 @app.exception_handler(PermissionResolutionError)

@@ -3,17 +3,10 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from dotenv import load_dotenv
-from data_persistence.wiki import resolve_wiki_db_path
 
 from .base_tool import BaseTool
 from .attachment_tools import ReadAttachmentContextTool, SearchAttachmentsTool
 from .document_tools import FindDocumentsTool, GetDocumentTool
-from .wiki_tool import (
-    WikiReadPageTool,
-    WikiReadSourcesTool,
-    WikiSearchEvidenceTool,
-    WikiSearchTool,
-)
 from .search_tool import SearchTool
 
 
@@ -38,38 +31,11 @@ def _build_default_tools() -> List[BaseTool]:
     tools: List[BaseTool] = [
         search_tool,
         FindDocumentsTool(search_tool),
-        GetDocumentTool(search_tool.documents_dir),
+        GetDocumentTool(None if getattr(search_tool,'_java_persistence',False) else search_tool.documents_dir),
     ]
     if _env_bool("ATTACHMENTS_ENABLED"):
         tools.extend([SearchAttachmentsTool(), ReadAttachmentContextTool()])
-    if _env_bool("AGENTIC_EXPLORATION_ENABLED") and _env_bool(
-        "KNOWLEDGE_NAVIGATION_ENABLED"
-    ):
-        from pipeline.wiki.search import (
-            BgeM3WikiVectorSearch,
-            SQLiteFTSWikiSearch,
-            WikiSearchBackend,
-        )
-        from data_persistence.wiki import WikiStore
-
-        store = WikiStore(resolve_wiki_db_path(PROJECT_ROOT))
-        vector = (
-            BgeM3WikiVectorSearch(store)
-            if _env_bool("WIKI_VECTOR_SEARCH_ENABLED")
-            else None
-        )
-        backend = WikiSearchBackend(SQLiteFTSWikiSearch(store), vector)
-        kwargs = {
-            "enterprise_knowledge_base_id": os.getenv(
-                "ENTERPRISE_KNOWLEDGE_BASE_ID", "default"
-            )
-        }
-        tools.extend([
-            WikiSearchTool(store, search_backend=backend, **kwargs),
-            WikiReadPageTool(store, **kwargs),
-            WikiReadSourcesTool(store, **kwargs),
-            WikiSearchEvidenceTool(store, search_tool, **kwargs),
-        ])
+    # Historical Wiki/Topic persistence is archived, never activated by environment flags.
     return tools
 
 

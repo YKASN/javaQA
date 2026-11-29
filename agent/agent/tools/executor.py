@@ -14,6 +14,7 @@ from agent.service.access_guard import CURRENT_ACCESS_GUARD
 from agent.service.permission_service import PermissionResolutionError
 from agent.tools.argument_validation import parse_arguments, validate_arguments
 from agent.tools.execution_pool import ToolCapacityExhausted, run_with_timeout
+from retrieval.query_batcher import EmbeddingCapacityExhausted
 from agent.tools.registry import ToolRegistryAdapter
 from agent.tools.result_adapters import RETRIEVAL_TOOLS, execute_tool
 
@@ -73,9 +74,12 @@ class ToolExecutor:
             )
 
         try:
+            from retrieval.reranker import remaining_time
+            remaining_time()
             guard = CURRENT_ACCESS_GUARD.get()
             if guard is not None:
                 parsed_arguments = guard.prepare_tool(tool.name, parsed_arguments)
+            remaining_time()
             operation = partial(
                 execute_tool, tool, parsed_arguments,
                 trace_id=trace_id, retrieval_attempt=retrieval_attempt,
@@ -95,6 +99,9 @@ class ToolExecutor:
         except PermissionResolutionError:
             # Authorization failure terminates the turn, not a recoverable tool error.
             raise
+        except EmbeddingCapacityExhausted:
+            return self._failure(tool_call_id,tool_name,"embedding_capacity_exhausted",
+                "Query embedding capacity is temporarily exhausted.",started)
         except ToolCapacityExhausted:
             return self._failure(
                 tool_call_id,

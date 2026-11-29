@@ -1,0 +1,107 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "MODEL-GUARD-20261029-V2",
+  "label": "模型保护V2：复测、误熔断修正与Redis超时诊断",
+  "kind": "correctness-optimization-and-regression",
+  "outcome": "FALSE_SLOW_CIRCUIT_FIXED_REGRESSION_PASS_NO_CAPACITY_CLAIM",
+  "access_policy": "Java identity/execution/site+space,unchanged;durable Redis quota;controlled model only",
+  "change": "Measure provider HTTP completion before local quota settlement;add bounded Redis failure counters/types and diagnostic fixture;align default fixture fsync everysec,retain explicit always.",
+  "notes": "Before3x30pass;new false-slow negative failed2slow vs0 expected;after related48pass,full224=135pass89skip,Agent472pass1skip,tools43pass,durability7steps;final always30pass. One after-related1 SETNX timeout300ms retained,underlying intermittent root cause unestablished. No real generation/grading,no JMeter load or latency/capacity improvement claim;defaults unchanged,not deployed.",
+  "previous_id": "MODEL-GUARD-20261029-IMPL1",
+  "recorded_at_utc": "2026-10-29T11:33:00.468730+00:00",
+  "first_recorded_run_at_utc": "2026-10-29T11:33:00.433306+00:00",
+  "artifact_directory": "artifacts/performance/MODEL-GUARD-20261029-V2",
+  "source_revisions": [
+    {
+      "commit": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "dirty": true,
+      "source_sha256": "06429be8767ed9754886dd7fa9c6b4ce260ca1976474b4bd0cbe79775e00d1a4",
+      "scope": "complete-retrieval-workspace"
+    }
+  ],
+  "runs": [
+    {
+      "name": "MODEL-GUARD-20261029-V2",
+      "selected": false,
+      "workload": {
+        "profile": "functional-regression",
+        "model_provider": "controlled-loopback",
+        "real_generation": false,
+        "jmeter_load_executed": false
+      },
+      "source_sha256": "06429be8767ed9754886dd7fa9c6b4ce260ca1976474b4bd0cbe79775e00d1a4",
+      "questions_sha256": null,
+      "comparability": null,
+      "requests": 0,
+      "successes": 0,
+      "p95_ms": null,
+      "successful_rps": null,
+      "gate_failures": []
+    }
+  ],
+  "incomplete_runs": [],
+  "exclusions": [
+    {
+      "name": "regression-before-local-slow",
+      "reason": "expected negative regression, not capacity"
+    },
+    {
+      "name": "before-related1",
+      "reason": "test compilation failed before execution"
+    },
+    {
+      "name": "after-related1",
+      "reason": "Redis SETNX command timeout in AOF always fixture retained; not accepted stable execution"
+    }
+  ],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/MODEL-GUARD-20261029-V2/plan.md",
+    "docs/optimizations/MODEL-GUARD-20261029-V2/learning.md",
+    "docs/optimizations/MODEL-GUARD-20261029-V2/results.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/MODEL-GUARD-20261029-V2/after-always1.log": "29698b989ced79b622230e2fbeb6aee4ec8712aabe15ef9a2b0fbcd5122b5d45",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/after-full1.log": "30594ad005142803fe85b063a157713a34d99e6b6ae7316f7a5e2da84fd5e003",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/after-package1.log": "b20ed7f659b93a3ce7cf86050ca19cb3f6ad3ded8508457b6e8b1c3c648199c4",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/after-related1.log": "f28f82f665d8867274d52bad4f77a7d0fe79b9fe7eeb35b54738ce76aafe7a33",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/after-related2.log": "8dedcd31030b7865cb673148dd47de813e4c35e6a95369007a0acede1ab73fea",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/agent-all1.log": "c8ca67884ce8bc8e8de6d80431a3d69c0937ccc576a945a51c07bf4779dfdd2d",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/baseline-related1.log": "8427596bb1a82c45bcef0bfd4b39a1f7c1827bf4c5c40d6f94fa088dfc43c181",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/baseline-related2.log": "e0736b80ab0b967dce34ebf3e1b08e1cffee076552fa9799045a163157bc0437",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/baseline-related3.log": "7fa087ac5f962c78816fede0f7a2bf2d321d72784661250549bf5e4161c1027a",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/baseline.json": "eb1adb23c9d530cb00b45631b6ee8299f736133d99c4a37d51c284122dd1c5d4",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/before-python-gateway.log": "6054ad1e1769b478bdc4f1015fbfefa1cdcbbcd2862ff49f12fa8580e20b4ea0",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/before-related1.log": "c914ecef436a6ade9e6ca55ef4816403f0033a4701a6c4a0489c36f18dbd39d1",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/commands.json": "b49e8a4992e11eb01c88338f889f0091557537d33f694126ef2e557814b7bedf",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/final-validation.json": "60ffab87205dc5c02a44870539dd1fd9930df465d34b6711b9322b589a2e8ff7",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/freeze-after1.log": "90bf6229a8a1f52df77fd88f0bb7570d05578f351eb3a932e1e9aea8a050c21f",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/freeze-after2.log": "49c554a2248e55398def2289baa4a2b74fbec07989693eaf7bfb67bd05efb159",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/freeze-baseline.log": "9bfe722ca597e38ec734ce9fca2424226e3696689c99e03bd29a32bf7139412a",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/freeze-before.log": "67543459a07f5195913f5fcae2ba660085d59388e8245085b338d2efb24b87c2",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/freeze-regression-before.log": "a9a660d9a1ac2db8065f5228406b997d0c5fe3c9e86cca92660b57f78c6b2e1e",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/implementation-diff.txt": "6ba1263ddc20ecab7f9e538971ca42cdbe286c78cb1489b57d02ec62eda36cec",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/manifest.json": "e077b248245902d65ecaa467bf58f26d0be593d482d03599cbb9bdf4bda61224",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/performance-tools1.log": "9f77cd2a3bf7e072ddd7b5f74a354d91b6fa9485b2b1184b1337d11de1bccae8",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/persistence-drill1/compose.log": "c3b7438295b0d7f5f149a6bb4ed2ca4871b2d64379753c100f752aef7a3e2327",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/persistence-drill1/result.json": "7ede1907157d045f8f69fb61e4a98224209c61016583e945b3683c10bb30af65",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/persistence-drill1/steps.json": "146f038dfad8ca6b37f2f093e89d9cf601650e01d46592d850b934a99470d6d3",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/persistence-drill1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/python-test-source.zip": "f402c8fa1b5e08297f575073ec42850cd6ad06c79e4fc35a16500713436b3f3f",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/regression-before-local-slow.log": "dcd18aadca30ce06f319204265e8f8653ca05a91bf22edd08a09bffdcadc98f5",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/source-after1.zip": "3c6fd7c3ac96b2323a387542a8d1d7affc12caec46201642386c9737e819d740",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/source-after2.zip": "fe188d38351d13ed31a732df9319279e5fb33f1f77c9221732f71c7edac8728f",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/source-baseline.zip": "f62692f773baf5f8263228a7353c80e6208e5f4ca56bc103d3ac7de2f09f5d82",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/source-before.zip": "4c2bfae424ceb90fcafe5c33dc06943ae0e9de9c36459724809e0263134c83ab",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/source-regression-before.zip": "de3b0b70753980842a23feb422ebac16adb47c84756a127cb2e194d1e80ca567",
+    "artifacts/performance/MODEL-GUARD-20261029-V2/summary.json": "df56c42d1df18a4f5b3313f47595ea44ab3658a20b21adef02fefc7cdaf3411e",
+    "docs/optimizations/MODEL-GUARD-20261029-V2/plan.md": "e4460a7c076d4ee35bbe05d5d59aaa4740b0b445aec3ba4a5a69c81689f858c1",
+    "docs/optimizations/MODEL-GUARD-20261029-V2/learning.md": "ccfcee65955490278259b339033df4eb3ba9f8807ce6678229a9166f2e4dd104",
+    "docs/optimizations/MODEL-GUARD-20261029-V2/results.md": "dbdeba9c80d93e1745ef5a511511de4ff7223dc8e51376ca941861967fe80365"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/MODEL-GUARD-20261029-V2.zip",
+    "sha256": "b1be5d24dd33843d8d654c1e2b4ca2287b7272fcd184095f62ad180645b968f0"
+  }
+}

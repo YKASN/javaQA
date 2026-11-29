@@ -1,0 +1,35 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "CHAT-CONTEXT-CACHE-20261029-V1",
+  "label": "多轮会话缓存与MQ历史投影（仅规划）",
+  "kind": "planning-only",
+  "outcome": "PLANNED_UNIMPLEMENTED_UNMEASURED",
+  "access_policy": "confluence_space_local",
+  "change": "Planning only: bounded SQL baseline, Redis List/Pipeline/Lua, scoped hot-read protection, durable journal/outbox and RocketMQ history projection, TTL cleanup, evaluation and rollback",
+  "notes": "No implementation, dependency/config/database changes, build, tests, deployment or performance run. 18 selected static source files snapshotted and hashed; no runtime/data/workload fingerprint claimed. Preserve historical results; future execution requires a new evidence ID. Archive migration requires copying local archives and verifying SHA-256.",
+  "previous_id": null,
+  "recorded_at_utc": "2026-10-29T02:57:24.283829+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/CHAT-CONTEXT-CACHE-20261029-V1",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/CHAT-CONTEXT-CACHE-20261029-V1/plan.md",
+    "docs/optimizations/CHAT-CONTEXT-CACHE-20261029-V1/learning.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/CHAT-CONTEXT-CACHE-20261029-V1/planning-state.json": "93e8f3c39b303319d32835f826645869c4147a33b587574371b3e6c6cf60f792",
+    "artifacts/performance/CHAT-CONTEXT-CACHE-20261029-V1/source-fingerprints.json": "09953f047c2b3c5dd8cbe2dbae761433362c34372e42f610fe2d195f1e731757",
+    "artifacts/performance/CHAT-CONTEXT-CACHE-20261029-V1/source-snapshot.zip": "3567a1c7a8df6ff3cc5dbfbeb6f3106a3e4134672eccdea11d311cd40d303c03",
+    "docs/optimizations/CHAT-CONTEXT-CACHE-20261029-V1/plan.md": "d2311c804b7f24c2ee5f10026559553595f1e2365f7402838c89f07e3368f890",
+    "docs/optimizations/CHAT-CONTEXT-CACHE-20261029-V1/learning.md": "7448d0695fc14096f9ac52c1e7712e6580eee688c9454ac5f7d76c928987052e"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/CHAT-CONTEXT-CACHE-20261029-V1.zip",
+    "sha256": "7a80c27982fdcfdde582d3ba5048c5d152d32fc8e94d85e5ed5b3b76e77a14bd"
+  }
+}

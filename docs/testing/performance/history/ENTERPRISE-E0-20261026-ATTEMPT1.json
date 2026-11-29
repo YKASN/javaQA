@@ -1,0 +1,54 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "ENTERPRISE-E0-20261026-ATTEMPT1",
+  "label": "E0 rejected JMX: missing Arguments name",
+  "kind": "tooling",
+  "outcome": "failed",
+  "access_policy": "confluence_space_local",
+  "change": "Initial multi-user business JMX failed XML loading before load",
+  "notes": "No measured requests; cancellation/logout regressions passed after fix; raw failure and source snapshot retained.",
+  "previous_id": "ENTERPRISE-E0-20261026-CANCEL-BEFORE",
+  "recorded_at_utc": "2026-10-26T10:30:55.279958+00:00",
+  "first_recorded_run_at_utc": "2026-10-26T09:09:28.670827+00:00",
+  "artifact_directory": "artifacts/performance/enterprise-e0-20261026-v1/baseline-attempt-1",
+  "source_revisions": [
+    {
+      "commit": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "dirty": true,
+      "source_sha256": "b97f233959e91e6fd8e0120afad5f0ad4036228d41c77d6faee6e433cf6f073e"
+    }
+  ],
+  "runs": [],
+  "incomplete_runs": [
+    "r1-chat-read-closed"
+  ],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/ENTERPRISE-E0-20261026-V1/plan.md",
+    "docs/optimizations/ENTERPRISE-E0-20261026-V1/learning.md",
+    "docs/optimizations/ENTERPRISE-E0-20261026-V1/timing-finding.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/enterprise-e0-20261026-v1/baseline-attempt-1/fixture-manifest.json": "86ea6eb07aabe8f891350058a815f6f0dde6e6fa936cc5197defc593da190c33",
+    "artifacts/performance/enterprise-e0-20261026-v1/baseline-attempt-1/interruption.json": "d87426acd711991d1852d2bfc322b3ddf2281bc1165ced86ac669d19a156d695",
+    "artifacts/performance/enterprise-e0-20261026-v1/baseline-attempt-1/java-service.log": "297847387b2586b0367f2cd987d47f5a01d859472f5a5fc3bda82cffa35ddc33",
+    "artifacts/performance/enterprise-e0-20261026-v1/baseline-attempt-1/python-service.log": "7db24fad31320f6c01a82c18456b04dd2d1cb9ccd2ecea5d2345f744b9b85299",
+    "artifacts/performance/enterprise-e0-20261026-v1/baseline-attempt-1/r1-chat-read-closed/console.log": "655fe3b12a4cd1479dcca0aaac33155a9abbdac6a4c4269a68b309d5f83b63e6",
+    "artifacts/performance/enterprise-e0-20261026-v1/baseline-attempt-1/r1-chat-read-closed/jmeter.log": "575ce0b0935aa7896046d54756a624053c4060d08dbdbbd5c55ce3eef56f2567",
+    "artifacts/performance/enterprise-e0-20261026-v1/baseline-attempt-1/r1-chat-read-closed/manifest.json": "1cc02ffb287065f1af2d2946e53c370dcb27560601588d0596c0c45a0d762d6c",
+    "artifacts/performance/enterprise-e0-20261026-v1/baseline-attempt-1/r1-chat-read-closed/source-under-test.zip": "b611bd687d750c3f1f23d42cb8eb1d4848069349246153d345b6b8b59297fdc2",
+    "artifacts/performance/enterprise-e0-20261026-v1/baseline-attempt-1/r1-chat-read-closed-runner.log": "290e87eace6ea9418cc1a40f598936be29bf3daa5998993e117eed0b8c7885c4",
+    "artifacts/performance/enterprise-e0-20261026-v1/baseline-attempt-1/runs.json": "e7c6b7ef40f2ef7191a53066aecf14cce6e597161d107c0c2c775fcc68d898b0",
+    "artifacts/performance/enterprise-e0-20261026-v1/baseline-attempt-1/security.json": "651bf88f49020a9e2103d48de08078edd30d66c7f55785f0569f970432d80469",
+    "artifacts/performance/enterprise-e0-20261026-v1/baseline-attempt-1/simulator-service.log": "70b3ba5ddad0be2c3b28d51bcbac010d528f073436b5d6c149adb18fe9c673cf",
+    "docs/optimizations/ENTERPRISE-E0-20261026-V1/plan.md": "0ae88ea39d839d194f31cc6eee6c68d2904975f9c54b625b2c3a92253b620125",
+    "docs/optimizations/ENTERPRISE-E0-20261026-V1/learning.md": "4be62f21c0361dca63e1b70f97cb60347d6e6d25f1736ab6a71a928ae001ad04",
+    "docs/optimizations/ENTERPRISE-E0-20261026-V1/timing-finding.md": "e1648f5ad3811c5cd9fc539414b64f3a5d76d205a91c717507fdc01c1e61c755"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/ENTERPRISE-E0-20261026-ATTEMPT1.zip",
+    "sha256": "85e826516ef5d87829bebc1c2dc3491c1294360d5d908ab1306b1cebb44b5a51"
+  }
+}

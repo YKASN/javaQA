@@ -1,6 +1,6 @@
 import { createSharedComposable } from '@vueuse/core'
 import { ref, computed } from 'vue'
-import type { UserSession } from '../../server/utils/session'
+import type { UserSession } from '../types/api'
 import { $fetch } from 'ofetch'
 import { useCsrf } from './useCsrf'
 
@@ -25,12 +25,7 @@ export const useUserSession = createSharedComposable(() => {
         const res = await $fetch<{ success: boolean; user?: any }>('/api/auth/dev-login', {
           method: 'POST',
           headers: { [headerName]: csrf() },
-          body: {
-            userId: 'dev-user',
-            username: 'dev',
-            name: 'Development User',
-            role: 'admin',
-          }
+
         })
         if (res?.user) {
           session.value = await $fetch<UserSession>('/api/session').catch(() => null)

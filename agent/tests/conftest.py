@@ -7,6 +7,7 @@ from pathlib import Path
 # Add agent and project root folders to sys.path
 agent_dir = Path(__file__).resolve().parent.parent
 project_root = agent_dir.parent
+(project_root / ".cache/pytest-work").mkdir(parents=True, exist_ok=True)
 
 
 @pytest.fixture(autouse=True)
@@ -17,33 +18,11 @@ dependency_dirs = [
     agent_dir,
     project_root,
     project_root / "data-pipeline",
-    project_root / "data-persistence",
     project_root / "toolset",
 ]
 for dependency_dir in dependency_dirs:
     if str(dependency_dir) not in sys.path:
         sys.path.insert(0, str(dependency_dir))
-
-# Persistence is optional for Agent unit tests. Provide an import-only fallback
-# when pymilvus is not installed; retrieval calls remain explicitly mocked.
-try:
-    import pymilvus  # noqa: F401
-except ModuleNotFoundError:
-    pymilvus_stub = ModuleType("pymilvus")
-    def unavailable_milvus(*args, **kwargs):
-        raise RuntimeError("pymilvus is unavailable in this test environment")
-
-    pymilvus_stub.connections = SimpleNamespace(
-        connect=unavailable_milvus,
-        disconnect=unavailable_milvus,
-    )
-    pymilvus_stub.utility = SimpleNamespace()
-    pymilvus_stub.Collection = object
-    pymilvus_stub.CollectionSchema = object
-    pymilvus_stub.FieldSchema = object
-    pymilvus_stub.DataType = SimpleNamespace()
-    sys.modules["pymilvus"] = pymilvus_stub
-
 
 @pytest.fixture(autouse=True)
 def mock_llm_client_chat(monkeypatch):
@@ -139,23 +118,6 @@ def mock_search_tool(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
-def mock_sqlite_db_path(monkeypatch, tmp_path, request):
-    """Redirects the SQLite database to a temporary location for tests to ensure cleanliness."""
-    if request.node.get_closest_marker("no_storage"):
-        return
-
-    from data_persistence.chat import ChatHistoryStore
-    db_file = tmp_path / "test_chat_history.db"
-    
-    # Override initializer to use our temporary test database path
-    original_init = ChatHistoryStore.__init__
-    def patched_init(self, db_path=None):
-        original_init(self, db_path=str(db_file))
-        
-    monkeypatch.setattr(ChatHistoryStore, "__init__", patched_init)
-
-
-@pytest.fixture(autouse=True)
 def mock_agent_auth(monkeypatch, request):
     """General HTTP tests use a BFF credential; dedicated auth tests exercise rejection."""
     if request.module.__name__.endswith("test_auth"):
@@ -163,6 +125,15 @@ def mock_agent_auth(monkeypatch, request):
     from fastapi.testclient import TestClient
     from agent.config.settings import settings
     monkeypatch.setattr(settings, "AGENT_API_KEY", "integration-test-key")
+    monkeypatch.setattr(settings, "AGENT_INTERNAL_TOKEN", "integration-internal-token")
+    original_request = TestClient.request
+    def authenticated_request(self, method, url, **kwargs):
+        if str(url).startswith('/api/') and not str(url).startswith('/api/internal/'):
+            headers = dict(kwargs.get('headers') or {})
+            headers.setdefault('X-Agent-Internal-Token', settings.AGENT_INTERNAL_TOKEN)
+            kwargs['headers'] = headers
+        return original_request(self, method, url, **kwargs)
+    monkeypatch.setattr(TestClient, 'request', authenticated_request)
     original_init = TestClient.__init__
     def authenticated_init(self, *args, **kwargs):
         headers = dict(kwargs.pop("headers", {}) or {})

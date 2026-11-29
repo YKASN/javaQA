@@ -157,7 +157,7 @@ model feedback and verification inputs are not exposed.
 | `THINKING_TIMEOUT_SECONDS` | 180 | Loop wall-clock allowance; model/tool waits bounded by remaining time |
 | `MAX_REPEATED_TOOL_CALLS` | 2 | Equivalent argument executions before termination |
 | `LLM_MAX_TOKENS` | 2000 | Per-call output allowance; actual environment may override |
-| `MINICHECK_MODEL_PATH` | `data-persistence/models/minicheck` | Local approved model directory |
+| `MINICHECK_MODEL_PATH` | `local-assets/models/minicheck` | Local approved model directory |
 | `MINICHECK_CPU_THREADS` | 4 | Local inference threads |
 
 All failed attempts consume allowance. Production Thinking uses one HTTP attempt

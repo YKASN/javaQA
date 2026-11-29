@@ -20,7 +20,7 @@ from confluence_export import (
 
 HERE = Path(__file__).resolve().parent
 PROJECT_ROOT = HERE.parent
-DEFAULT_OUTPUT = PROJECT_ROOT / "data-persistence" / "data" / "raws" / "confluence"
+DEFAULT_OUTPUT = PROJECT_ROOT / "local-assets" / "data" / "raws" / "confluence"
 DEFAULT_ENV = HERE / ".confluence.env"
 
 

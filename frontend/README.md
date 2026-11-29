@@ -1,11 +1,7 @@
 # javaQA Web
 
-Vue/Vite client and Nitro BFF for ordinary enterprise Q&A. Current pages cover Chat, Favorites, enterprise source reading and chat attachment reading. Research, Topic, Personal Library and administration pages and dedicated APIs have been removed.
+Static Vue/Vite UI for chat, favorites, sources and attachments. Java in `../backend` owns authentication and business APIs; there is no Nitro server or database migration step here.
 
-Use `pnpm install --frozen-lockfile`, then `pnpm dev`. Configure a fresh Web database, server-owned session identity, Agent credentials and optional attachment secret using `.env.example`. Never reuse the original project's database during tests. Database migration history remains for compatibility; no cleanup operation drops saved records.
+Install with `pnpm install --frozen-lockfile`; copy `.env.example` to `.env` to set `JAVA_BACKEND_URL`. Run `pnpm dev` after Java/Python start, or use the repository launcher. Production `pnpm build` produces `dist/`; serve it with SPA fallback and proxy `/api` to Java. Never expose Python/internal callbacks publicly or put secrets in Vite variables.
 
-Run `pnpm test`, `pnpm exec vue-tsc -p tsconfig.app.json --noEmit` and `pnpm build`. Build applies SQLite migrations unless PostgreSQL is configured; use an isolated database for build verification. Optional shared runtime retains Chat workers and resumable streams only.
-
-Owned chats and favorites read persisted snapshots without source revalidation. New answers, Memory reuse and citation Reader recheck current permissions and evidence versions. Old personal evidence cannot be reused as a generation or Reader source. Topic membership no longer grants Chat access.
-
-See the [integration contract](../docs/access-evidence/access-evidence-integration.md).
+Checks: `pnpm test`, `pnpm exec vue-tsc -p tsconfig.app.json --noEmit`, `pnpm build`. Business API/security contracts now live in Java integration tests. See the root runbook for Java-owned storage/session configuration.

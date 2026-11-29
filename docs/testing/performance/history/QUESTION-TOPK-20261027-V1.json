@@ -1,0 +1,48 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "QUESTION-TOPK-20261027-V1",
+  "label": "相似问题Top5缓存：两级角色与RAG/raws部门模拟原型",
+  "kind": "optimization",
+  "outcome": "prototype-validated",
+  "access_policy": "confluence_space_local+department_config_v1",
+  "change": "前置问题列表选择；Java记录提问者等级及来源空间，模型选择后服务端二次校验；相似组模拟跳过检索重排，保留生成和来源发布检查",
+  "notes": "Agent482 passed/1 skipped; focused33 passed; Java42 passed/1 skipped. Mock Redis only, JMeter0, no real model. Middle fixture adapter422 failure retained. RAG1867781 verified; raws actual ID unconfirmed. Default off; no live user privilege changes. Source d3e49dafad446022c2e3b4893118fbf20e57474f8db78a33467a99dade03f3b6.",
+  "previous_id": "RERANK-GPU-20261027-V1-PLAN",
+  "recorded_at_utc": "2026-10-27T07:35:09.921251+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/question-topk-20261027-v1",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/QUESTION-TOPK-20261027-V1/plan.md",
+    "docs/optimizations/QUESTION-TOPK-20261027-V1/learning.md",
+    "docs/optimizations/QUESTION-TOPK-20261027-V1/runbook.md",
+    "docs/optimizations/QUESTION-TOPK-20261027-V1/results.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/question-topk-20261027-v1/agent-full-final.log": "15364fb5bd332b564988e00505e842511850c7c2ce528a9bf2e7a90ad2b631e6",
+    "artifacts/performance/question-topk-20261027-v1/agent-full.log": "6f158ca657a009c88766ded57f21549f3dd943e97a64d052bc2bd411e166ad21",
+    "artifacts/performance/question-topk-20261027-v1/commands.txt": "10ffbcb55566428bcfbcabfcb620c3c7070518eb9817681778381df0fffbeb4e",
+    "artifacts/performance/question-topk-20261027-v1/implementation.json": "92c92cc8a356c26bea254855f4afb3094e172f05f71e003a064481c6a6c0ce6b",
+    "artifacts/performance/question-topk-20261027-v1/java-tests-v2.log": "bf11c99d4b077a8fe95e0a26b1594c1421770a709989eef3353088aea2650fe9",
+    "artifacts/performance/question-topk-20261027-v1/java-tests-v3.log": "49ceaf3dcf2bfddf52861e532e5075079b6356e30a25862ecf53399597a22198",
+    "artifacts/performance/question-topk-20261027-v1/java-tests.log": "80ebb7687f5d1ddc8d44f565c6cdbb9acf4068b6ea95bba8d7ac4e1c78d5280b",
+    "artifacts/performance/question-topk-20261027-v1/python-focused-final.log": "691e0fc7ba47ca23afe541f048eef6a34d6014fd306fdc018ca5c6e556ac7b75",
+    "artifacts/performance/question-topk-20261027-v1/python-focused-v2.log": "50353d2a98834be117acec38411fbccde242287173c266ac1b1099c173aaf45b",
+    "artifacts/performance/question-topk-20261027-v1/python-focused-v3.log": "0b98452e35b2fdeca0278e0f1e82e80f4c8ffff314b6d235749cb3d1df0bf5ca",
+    "artifacts/performance/question-topk-20261027-v1/python-focused.log": "ee0a2de63508cd42180d642af7ef66277d0655ecf84240774c396bbbd708dc30",
+    "artifacts/performance/question-topk-20261027-v1/source-snapshot.zip": "afe8d57648e6756dc0d3ce4633d198bbcf77294d1a3aa63741101e026c4f2008",
+    "docs/optimizations/QUESTION-TOPK-20261027-V1/plan.md": "c2cd4cead04f4e3d2bb5bfb2b4bfd9fa291d792c6174ba1c4da05759a8dab7c7",
+    "docs/optimizations/QUESTION-TOPK-20261027-V1/learning.md": "0f6f45774ea982b5f16571ae6d4f4d8ab7eeec588433d21be93e2ac70a6b365d",
+    "docs/optimizations/QUESTION-TOPK-20261027-V1/runbook.md": "a7d8105d137d801f12bd3286e11b3f81d264e6b1d1bd938c0892b061c8fd505e",
+    "docs/optimizations/QUESTION-TOPK-20261027-V1/results.md": "6db70cd30b13617c2221db07db9374dc57cb4f884964172c477efb400b377eeb"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/QUESTION-TOPK-20261027-V1.zip",
+    "sha256": "60d268950a6ebf94189f81073334f197bc224cfee1c090ae57f4c8820dfda57a"
+  }
+}

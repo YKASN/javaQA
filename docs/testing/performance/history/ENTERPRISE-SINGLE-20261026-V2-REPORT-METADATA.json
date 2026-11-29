@@ -1,0 +1,31 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "ENTERPRISE-SINGLE-20261026-V2-REPORT-METADATA",
+  "label": "企业V2报告恢复元数据编码更正",
+  "kind": "archive-metadata-correction",
+  "outcome": "passed",
+  "access_policy": "confluence_space_local",
+  "change": "显式UTF8补充主档案与报告档案恢复映射，保留GBK元数据生成失败记录，既有档案与分数不变",
+  "notes": "最终HTML已核对与REPORT档案字节相同；只有先前恢复元数据因GBK解码失败缺失，本记录追加修复，不涉及性能结果重试或评分变化。",
+  "previous_id": "ENTERPRISE-SINGLE-20261026-V2-REPORT",
+  "recorded_at_utc": "2026-10-26T14:16:29.353363+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/enterprise-single-20261026-v2-report-metadata",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/ENTERPRISE-SINGLE-20261026-V2/report-archive-metadata.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/enterprise-single-20261026-v2-report-metadata/report-supplement.json": "0a5b4559661e3dba0f23bf05a56ae0e58d6580d315b3dfd39891dc53f1ce878b",
+    "docs/optimizations/ENTERPRISE-SINGLE-20261026-V2/report-archive-metadata.md": "bd7c79239332bf64db90777dee8294d0def74a4a8166f657c9a1044a18e89d96"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/ENTERPRISE-SINGLE-20261026-V2-REPORT-METADATA.zip",
+    "sha256": "f3be8921e21aa933aba1fe5986d07e3d437eb1936eea3c4ab4fc91d7f239655d"
+  }
+}

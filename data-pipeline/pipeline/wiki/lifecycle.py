@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from data_persistence.documents import resolve_documents_dir
+from backend_data.documents import resolve_documents_dir
 from models.document import Document
 from pipeline.confluence.snapshot import complete_confluence_export_pages
 
@@ -30,7 +30,7 @@ class WikiDocumentProjection:
         self.documents_dir = Path(documents_dir)
         self.knowledge_base_id = knowledge_base_id.strip()
         self.confluence_export_dir = Path(confluence_export_dir) if confluence_export_dir is not None else (
-            Path(__file__).resolve().parents[3] / "data-persistence" / "data" / "raws" / "confluence"
+            Path(__file__).resolve().parents[3] / "local-assets" / "data" / "raws" / "confluence"
         )
 
     def _complete_export_pages(self) -> dict[str, set[str]]:

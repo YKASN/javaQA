@@ -1,0 +1,61 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "PIPELINE-20261028-V1-PARTIAL-2",
+  "label": "模型等待和本地截止时间：部分实施",
+  "kind": "implementation-unverified",
+  "outcome": "incomplete",
+  "access_policy": "confluence_space_local",
+  "change": "Event-driven model waiting and optional token diagnostics; local deadline propagation",
+  "notes": "Not tested. Permission signals, content-version policy, full Java deadline and HTTP reuse remain incomplete; plan has been superseded where conflicting.",
+  "previous_id": "PIPELINE-20261028-V1-PARTIAL",
+  "recorded_at_utc": "2026-10-28T03:16:43.066469+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/pipeline-20261028-v1-partial-2",
+  "source_revisions": [
+    {
+      "commit": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "dirty": true,
+      "source_sha256": "e1db75f5dd3adf4e5d60e0c06913b6cd50920382615bd2989f92c17309b8411e"
+    }
+  ],
+  "runs": [
+    {
+      "name": "pipeline-20261028-v1-partial-2",
+      "selected": true,
+      "workload": {
+        "type": "partial-implementation",
+        "requests": 0
+      },
+      "source_sha256": "e1db75f5dd3adf4e5d60e0c06913b6cd50920382615bd2989f92c17309b8411e",
+      "questions_sha256": null,
+      "comparability": null,
+      "requests": 0,
+      "successes": 0,
+      "p95_ms": null,
+      "successful_rps": null,
+      "gate_failures": [
+        "incomplete_not_tested"
+      ]
+    }
+  ],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/PIPELINE-20261028-V1/plan.md",
+    "docs/optimizations/PIPELINE-20261028-V1/learning.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/pipeline-20261028-v1-partial-2/change.txt": "ffd8e38202ae867592c25433349d13f2701d16a1ebf631ab1de2430a2ce3e9d4",
+    "artifacts/performance/pipeline-20261028-v1-partial-2/manifest.json": "f2b346bc02c0be97937318edd70e5b4d8285c5a895d561105927acd4ec1ae268",
+    "artifacts/performance/pipeline-20261028-v1-partial-2/source.zip": "b06881986597ea7f5a39b43f2a059f0be08047b4ac588ca27b57d94002a9fdfe",
+    "artifacts/performance/pipeline-20261028-v1-partial-2/summary.json": "6dd25baa26725c0eb5dd1273298e8df205569f4a695825c2391f723a9ab42333",
+    "docs/optimizations/PIPELINE-20261028-V1/plan.md": "5b13c01b5fcf8c9763c9ec2dd3b6b37ebe58928a3f9bd7cfd939293dc904a2d0",
+    "docs/optimizations/PIPELINE-20261028-V1/learning.md": "b2fa93717b61503a42b5be572fad557ef222ce554d4fc9a90a6fbaf22088d1cd"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/PIPELINE-20261028-V1-PARTIAL-2.zip",
+    "sha256": "fd82cba8611066f294529484e111e7fb9a2f88bdd81a17bc03e6615ba691c90e"
+  }
+}

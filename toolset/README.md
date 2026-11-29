@@ -12,7 +12,7 @@ cross-source pool; attachment file context remains separately scoped.
 
 Default model: `cross-encoder/ms-marco-MiniLM-L6-v2`, pinned local installation at
 revision `233902d25c440f23af6f7d6e94d2946bac0bee0a`. Default weight directory is
-`data-persistence/models/ms-marco-MiniLM-L6-v2`; set `RERANK_MODEL_PATH` to relocate.
+`local-assets/models/ms-marco-MiniLM-L6-v2`; set `RERANK_MODEL_PATH` to relocate.
 Install with `huggingface_hub.snapshot_download` using that repo ID and revision
 before starting services. Requests use local files only, never remote model code.
 
@@ -137,7 +137,7 @@ results = tool.search(
 加载时会提示重建。升级时保留原索引并另外构建、验证新索引，本次代码修改不会自动覆盖运行数据。
 大纲导航则从活动文档记录中读取 Section 元数据。向量检索使用配置的 Embedding 提供方和 Milvus。
 相关实现位于 `retrieval/`、`tool_layer/search_tool.py`、`data-pipeline/` 和
-`data-persistence/`。
+`local-assets/`。
 
 ## 附件解析工具
 

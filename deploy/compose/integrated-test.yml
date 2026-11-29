@@ -1,0 +1,76 @@
+# One infrastructure image, independent roles/stores. Local app and model dependencies stay local.
+x-infra: &infra
+  image: javaqa/infra:test-prep-20261030-v1
+  pull_policy: never
+  restart: "no"
+  labels:
+    io.javaqa.testprep: "20261030-v1"
+services:
+  mysql:
+    <<: *infra
+    command: [mysql]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${JAVAQA_INFRA_PASSWORD:?Generate a private test password}
+    volumes:
+      - ${JAVAQA_INFRA_DATA_ROOT:?Use a new D-drive test directory}/mysql:/var/lib/mysql
+    ports: ["127.0.0.1:23306:3306"]
+  cache:
+    <<: *infra
+    command: [redis, --save, "", --appendonly, "no", --maxmemory, 128mb, --maxmemory-policy, allkeys-lru]
+    ports: ["127.0.0.1:36379:6379"]
+  quota:
+    <<: *infra
+    command: [redis, --dir, /data, --appendonly, "yes", --appendfsync, everysec, --maxmemory-policy, noeviction, --requirepass, "${JAVAQA_QUOTA_PASSWORD:?Generate a private quota password}"]
+    volumes:
+      - ${JAVAQA_INFRA_DATA_ROOT}/quota:/data
+    ports: ["127.0.0.1:36380:6379"]
+  etcd:
+    <<: *infra
+    command: [etcd, --advertise-client-urls=http://etcd:2379, --listen-client-urls=http://0.0.0.0:2379, --data-dir=/etcd]
+    volumes:
+      - ${JAVAQA_INFRA_DATA_ROOT}/etcd:/etcd
+  minio:
+    <<: *infra
+    command: [minio, server, /minio_data]
+    environment:
+      MINIO_ROOT_USER: javaqatest
+      MINIO_ROOT_PASSWORD: ${JAVAQA_INFRA_PASSWORD}
+    volumes:
+      - ${JAVAQA_INFRA_DATA_ROOT}/minio:/minio_data
+  milvus:
+    <<: *infra
+    command: [milvus]
+    environment:
+      ETCD_ENDPOINTS: etcd:2379
+      MINIO_ADDRESS: minio:9000
+      MINIO_ACCESS_KEY_ID: javaqatest
+      MINIO_SECRET_ACCESS_KEY: ${JAVAQA_INFRA_PASSWORD}
+    volumes:
+      - ${JAVAQA_INFRA_DATA_ROOT}/milvus:/var/lib/milvus
+    ports: ["127.0.0.1:29539:19530", "127.0.0.1:29099:9091"]
+    depends_on: [etcd, minio]
+  namesrv:
+    <<: *infra
+    command: [namesrv]
+  broker:
+    <<: *infra
+    command: [broker, -n, "namesrv:9876", -c, /opt/javaqa/broker.conf]
+    volumes:
+      - ../images/infrastructure/broker.conf:/opt/javaqa/broker.conf:ro
+      - ${JAVAQA_INFRA_DATA_ROOT}/broker:/data
+    depends_on: [namesrv]
+    healthcheck:
+      test: [CMD-SHELL, "java -cp '/opt/rocketmq/lib/*' org.apache.rocketmq.tools.command.MQAdminStartup clusterList -n namesrv:9876 | grep -q javaqa-prep-broker"]
+      interval: 10s
+      timeout: 8s
+      retries: 12
+      start_period: 20s
+  proxy:
+    <<: *infra
+    command: [proxy, -pc, /opt/javaqa/proxy.json]
+    volumes:
+      - ../images/infrastructure/proxy.json:/opt/javaqa/proxy.json:ro
+    ports: ["127.0.0.1:38081:8081"]
+    depends_on:
+      broker:
+        condition: service_healthy

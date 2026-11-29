@@ -1,0 +1,5 @@
+[
+  {"name":"before", "rate":0.1, "seconds":60},
+  {"name":"surge", "rate":0.6, "seconds":30},
+  {"name":"recovery", "rate":0.1, "seconds":180}
+]

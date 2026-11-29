@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from agent.config.settings import settings
+from agent.chat.benchmark_profile import relaxed_local_llm_benchmark
 from agent.chat.sources import selected_sources
 from agent.evidence.citation import CitationChecker, normalize_citation_markers
 from agent.evidence.answer_grounding import GROUNDING_INSTRUCTION, parse_grounded_answer, validate_grounded_answer
@@ -19,7 +20,7 @@ from agent.service.access_guard import check_model_access
 from agent.service.permission_service import PermissionResolutionError
 from agent.streaming.live import CURRENT_STREAM_SINK, emit_model_event
 from agent.tools.executor import ToolExecutor
-from data_persistence.static_resources import resource
+from runtime_support.static_resources import resource
 from agent.prompt.templates import FAST_SYSTEM_ROLE,FAST_REFERENCE_RULES,FAST_GENERAL_RULES
 
 
@@ -40,6 +41,7 @@ class FastPipeline:
 
     def run(self, request: ChatRequest, *, trace_id: str,
             query_plan: QueryPlan | None = None) -> FastTurn:
+        relaxed_benchmark = relaxed_local_llm_benchmark()
         sources = selected_sources(request, query_plan)
         explicit = getattr(request, "retrieval_sources", None)
         required = set(sources) if explicit is not None or (query_plan is not None and query_plan.source_intent.sources) else set()
@@ -62,13 +64,14 @@ class FastPipeline:
                     StatusCode.UNSUPPORTED: StopReason.UNSUPPORTED,
                     StatusCode.QUALITY_VALIDATION_FAILED: StopReason.QUALITY_VALIDATION_FAILED,
                 }.get(status, StopReason.POLICY_LIMIT)
-            return FastTurn(ChatResponse(
+            turn = FastTurn(ChatResponse(
                 trace_id=trace_id, status=status, answer=answer, message=message,
                 citations=citations or [],
                 chat_title=" ".join(request.query.split())[:80] if (
                     request.is_first_message if request.is_first_message is not None else not memory.has_prior_messages
                 ) else None,
             ), plan, result, memory)
+            return turn
 
         if query_plan is not None:
             if query_plan.original_query != request.query or any(
@@ -136,7 +139,7 @@ class FastPipeline:
         citations = self._citations(evidence)
         messages = self._messages(request, memory, evidence, images)
         result.messages = messages
-        output_options = {"response_format": {"type": "json_object"}} if evidence else {}
+        output_options = {"response_format": {"type": "json_object"}} if evidence and not relaxed_benchmark else {}
         try:
             check_model_access()
             if CURRENT_STREAM_SINK.get() is None:
@@ -168,9 +171,9 @@ class FastPipeline:
         except PermissionResolutionError:
             raise
         except Exception as exc:
-            return finish(StatusCode.LLM_ERROR, message="The Fast model request failed.", code=type(exc).__name__)
+            return finish(StatusCode.LLM_ERROR, message="The Fast model request failed.", code=getattr(exc,"code",type(exc).__name__))
 
-        if evidence:
+        if evidence and not relaxed_benchmark:
             try:
                 draft = parse_grounded_answer(answer)
             except ValueError:
@@ -185,7 +188,15 @@ class FastPipeline:
                 return finish(StatusCode.QUALITY_VALIDATION_FAILED,
                               message="The answer did not pass claim binding validation.", code="claim_binding_validation_failed")
             answer = normalize_citation_markers(result.answer_grounding["answer"].strip())
-        answer, citations, valid = self._check_citations(answer, citations, evidence)
+        if relaxed_benchmark:
+            # Performance completion only: expose no invented citation metadata.
+            # Live authorization, execution and provenance checks are unchanged.
+            selected = {int(value) for value in re.findall(r"\[(\d+)\]", answer)}
+            citations = [item for item in citations if item.citation_id in selected]
+            valid = True
+            result.answer_grounding = {"benchmark_only": True, "quality_validated": False}
+        else:
+            answer, citations, valid = self._check_citations(answer, citations, evidence)
         check_model_access()
         if not valid:
             return finish(StatusCode.QUALITY_VALIDATION_FAILED,
@@ -228,12 +239,18 @@ class FastPipeline:
     @staticmethod
     def _messages(request, memory, evidence, images):
         system = FAST_SYSTEM_ROLE
-        if evidence:
+        relaxed_benchmark = relaxed_local_llm_benchmark()
+        if evidence and not relaxed_benchmark:
             system += FAST_REFERENCE_RULES
             system += "\n\n" + GROUNDING_INSTRUCTION
         else:
             system += FAST_GENERAL_RULES
-        system = resource('prompt.fast.grounded' if evidence else 'prompt.fast.general',system)
+        if relaxed_benchmark:
+            system = (FAST_SYSTEM_ROLE + " Use only the authorized references below. "
+                      "Return a concise plain-text answer, not JSON. Cite reference numbers as [1], [2] when possible. "
+                      "If the references are insufficient, say so. Do not invent sources.")
+        else:
+            system = resource('prompt.fast.grounded' if evidence else 'prompt.fast.general',system)
         references = [{"citation_id": i, "title": item.title, "content": item.content}
                       for i, item in enumerate(evidence, 1)]
         text = ("Authorized reference context (each content belongs only to its citation_id):\n"

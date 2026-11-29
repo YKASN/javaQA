@@ -8,8 +8,7 @@ from models.document import Document
 from pipeline.ingestion.preparation import prepare_document
 from pipeline.indexing.vectors import index_document_vectors
 from pipeline.indexing.embedder import embed_texts
-from data_persistence.documents import save_document
-from data_persistence.wiki import resolve_wiki_db_path
+from backend_data.documents import save_document
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
@@ -22,6 +21,7 @@ def index_document(
     evidence_milvus: Any,
     has_milvus: bool,
     section_milvus: Any | None = None,
+    source_catalog: Any | None = None,
 ) -> bool:
     prepare_document(doc, chunk_size=chunk_size, overlap=overlap)
     chunks = doc.chunks
@@ -29,6 +29,11 @@ def index_document(
     if not chunks:
         print("  [Warning] 分块内容为空，跳过该文档")
         return False
+
+    from pipeline.confluence.catalog import SourceCatalogClient, is_confluence
+    if is_confluence(doc.model_dump(mode='json')):
+        publisher = source_catalog or SourceCatalogClient()
+        publisher.stage(doc.model_dump(mode='json'))
 
     # Retrieval vectors are deliberately built from the semantic view; the
     # stored chunk remains Markdown so citations and model context retain the
@@ -67,26 +72,4 @@ def index_document(
     # The active JSON projection is switched only after all enabled indexes succeed.
     save_document(doc.doc_id, doc.model_dump(mode="json"))
     print(f"  → Saved document: {doc.doc_id}")
-    if os.getenv("WIKI_INGEST_ENABLED", "false").strip().casefold() in {
-        "1", "true", "yes",
-    }:
-        space_id = str(doc.metadata.get("space_id") or "").strip()
-        if space_id:
-            from pipeline.wiki.domain import WikiScope
-            from pipeline.wiki.queue import WikiLifecycleCoordinator
-            from pipeline.wiki.source import document_to_wiki_source
-            from data_persistence.wiki import WikiStore
-
-            source = document_to_wiki_source(
-                doc,
-                WikiScope(
-                    source_scope="enterprise",
-                    knowledge_base_id=os.getenv(
-                        "ENTERPRISE_KNOWLEDGE_BASE_ID", "default"
-                    ),
-                ),
-            )
-            WikiLifecycleCoordinator(
-                WikiStore(resolve_wiki_db_path(PROJECT_ROOT))
-            ).document_ingested(source)
     return True

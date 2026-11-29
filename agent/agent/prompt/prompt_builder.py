@@ -1,7 +1,7 @@
 from typing import Any
 
 from agent.prompt.templates import ANSWER_RULES, SYSTEM_ROLE
-from data_persistence.static_resources import resource
+from runtime_support.static_resources import resource
 
 
 class PromptBuilder:

@@ -1,0 +1,32 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "PAYLOAD-QPS-20261028-START-FAIL",
+  "label": "生成前QPS：首次预检失败与修复",
+  "kind": "preflight-failure",
+  "outcome": "failed-no-jmeter-samples",
+  "access_policy": "confluence_space_local",
+  "change": "ObservedLLM pure preparation delegation missing; fixed and regression added",
+  "notes": "",
+  "previous_id": "CHUNK-REBUILD-20261028-V1",
+  "recorded_at_utc": "2026-10-28T09:01:03.464905+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/payload-qps-20261028-v1",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [],
+  "file_hashes": {
+    "artifacts/performance/payload-qps-20261028-v1/diagnosis.md": "30c099e695fee747916df28e4b56d29a498b03bfef8d1e2ee0d2262b3838bc13",
+    "artifacts/performance/payload-qps-20261028-v1/environment.json": "87dde23d31c3b6f7610cb394125e23b9100df06f7a9707eb2143d8f25b0aeb2d",
+    "artifacts/performance/payload-qps-20261028-v1/interruption.json": "b2686a28bc3f648e7ed60a17171521573c14285b499df23e042b538a6b2281d2",
+    "artifacts/performance/payload-qps-20261028-v1/java-initial.json": "bc63d4a9d2bd494b9deffb6fca17f9421f04cfae84a42a50189892f6292a0b85",
+    "artifacts/performance/payload-qps-20261028-v1/private-log-health.json": "e01e357bd2bce582a0176d080e01b45b69edcb803998e138aaf21ec9e4cb7182"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/PAYLOAD-QPS-20261028-START-FAIL.zip",
+    "sha256": "d80cbb6b40b1fcee672ef188571f6e3e010a5237dfcc2ba7eb44bbb811d8787e"
+  }
+}

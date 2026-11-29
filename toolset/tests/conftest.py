@@ -4,9 +4,10 @@ from pathlib import Path
 
 # Add toolset folder to sys.path to allow importing tool_layer and agent_layer packages
 toolset_dir = Path(__file__).resolve().parent.parent
+(toolset_dir.parent / ".cache/packages").mkdir(parents=True, exist_ok=True)
 if str(toolset_dir) not in sys.path:
     sys.path.insert(0, str(toolset_dir))
-for folder in (toolset_dir.parent, toolset_dir.parent / "data-pipeline", toolset_dir.parent / "data-persistence", toolset_dir.parent / "agent"):
+for folder in (toolset_dir.parent, toolset_dir.parent / "data-pipeline", toolset_dir.parent / "agent"):
     if str(folder) not in sys.path:
         sys.path.insert(0, str(folder))
 
@@ -16,3 +17,7 @@ def isolated_reranker(monkeypatch):
     # Legacy unit tests never run installed production model weights.
     # Reranker-specific tests explicitly enable it and inject a predictor.
     monkeypatch.setenv('RERANK_ENABLED', 'false')
+    monkeypatch.setenv('QUERY_EMBEDDING_BATCH_ENABLED', 'false')
+    monkeypatch.setenv('RERANK_CONCURRENCY', '1')
+    monkeypatch.setenv('RERANK_DTYPE', 'fp32')
+    monkeypatch.setenv('RERANK_DEVICE', 'cpu')

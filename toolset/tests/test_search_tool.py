@@ -50,7 +50,7 @@ class SearchToolTest(unittest.TestCase):
         self.assertEqual(backend.calls, [{"query": question, "top_k": 2, "mode": "hybrid", "filters": filters}])
         self.assertEqual([row["chunk_index"] for row in rows], [0, 2])
 
-    def test_named_authorized_page_expands_relevant_section(self):
+    def test_named_page_does_not_expand_from_current_document(self):
         class OpeningOnlyBackend:
             def search(self, query, top_k, mode, filters=None):
                 return [{"doc_id": "access", "chunk_index": 0, "text": "Purpose", "score": 0.5}]
@@ -73,9 +73,9 @@ class SearchToolTest(unittest.TestCase):
                 "How does Source Access and Citation System check permissions for retrieval, generation, history and Reader?",
                 filters={"doc_ids": ["access", "other"]},
             )
-        self.assertEqual([row["chunk_index"] for row in rows[:3]], [1, 2, 3])
+        self.assertEqual([row["chunk_index"] for row in rows], [0])
 
-    def test_dated_page_keeps_matching_section_evidence_together(self):
+    def test_dated_page_does_not_expand_from_current_document(self):
         class TitleOnlyBackend:
             def search(self, query, top_k, mode, filters=None):
                 return [{"doc_id": "meeting", "chunk_index": 0, "text": "Meeting 2026/05/18", "score": 0.5}]
@@ -97,8 +97,8 @@ class SearchToolTest(unittest.TestCase):
             allowed = {"doc_ids": ["meeting", "other"]}
             proposal = tool.search("What did they propose in May 18 Plan Sharing?", filters=allowed)
             actions = tool.search("List all four action items from the May 18 Plan Sharing meeting", filters=allowed)
-        self.assertEqual([row["chunk_index"] for row in proposal[:2]], [1, 2])
-        self.assertEqual([row["chunk_index"] for row in actions[:2]], [3, 4])
+        self.assertEqual([row["chunk_index"] for row in proposal], [0])
+        self.assertEqual([row["chunk_index"] for row in actions], [0])
         self.assertEqual(allowed, {"doc_ids": ["meeting", "other"]})
 
 
@@ -182,7 +182,7 @@ class SearchToolTest(unittest.TestCase):
         self.assertEqual(results[0]["doc_id"], "doc_001")
         self.assertEqual(results[0]["chunk_id"], "doc_001::chunk_0")
         self.assertEqual(results[0]["chunk_text"], "first chunk")
-        self.assertEqual(results[0]["title"], "Title doc_001")
+        self.assertEqual(results[0]["title"], "doc_001")
         self.assertEqual(results[0]["source_url"], "")
         self.assertTrue(0.0 <= results[0]["score"] <= 1.0)
         self.assertEqual(results[0]["vector_score"], 0.9)

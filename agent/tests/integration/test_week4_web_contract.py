@@ -22,6 +22,10 @@ def test_readiness_reports_retrieval_preload(monkeypatch) -> None:
     import app as application
     from agent.runtime.lifecycle import ApplicationContainer
     container = ApplicationContainer()
+    import backend_data.client
+    import retrieval.embedding_runtime
+    monkeypatch.setattr(backend_data.client,'request',lambda *args,**kwargs:{'database':'available'})
+    monkeypatch.setattr(retrieval.embedding_runtime,'embed_query',lambda *args,**kwargs:[1.0,0.0])
     monkeypatch.setattr(application, 'get_application_container', lambda: container)
     with TestClient(app) as client:
         response = client.get("/ready")
@@ -83,7 +87,7 @@ def test_chat_error_response_keeps_web_contract() -> None:
     }
 
 
-def test_cors_preflight_for_web() -> None:
+def test_python_compute_service_has_no_browser_cors() -> None:
     client = TestClient(app)
 
     response = client.options(
@@ -94,8 +98,8 @@ def test_cors_preflight_for_web() -> None:
         },
     )
 
-    assert response.status_code == 200
-    assert response.headers["access-control-allow-origin"] == "*"
+    assert response.status_code == 405
+    assert "access-control-allow-origin" not in response.headers
 
 
 @pytest.mark.parametrize("weight_mode", ["fast", "thinking", "auto"])

@@ -1,0 +1,33 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "MODEL-GUARD-20261029-IMPL1-EVIDENCE1",
+  "label": "模型保护实施：测试源码与隔离服务清理补充",
+  "kind": "evidence-supplement",
+  "outcome": "ARCHIVED_NO_NEW_EXECUTION",
+  "access_policy": "unchanged",
+  "change": "Add Python test-source snapshot and dedicated quota Redis stopped-state evidence without modifying previous archives.",
+  "notes": "No new runtime/performance acceptance. Existing performance and intermittent Redis failure limitations remain. Test source saved after execution; exact run evidence remains original logs.",
+  "previous_id": "MODEL-GUARD-20261029-IMPL1",
+  "recorded_at_utc": "2026-10-29T06:39:32.540350+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/MODEL-GUARD-20261029-IMPL1-EVIDENCE1",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/MODEL-GUARD-20261029-IMPL1/evidence-supplement.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/MODEL-GUARD-20261029-IMPL1-EVIDENCE1/cleanup.json": "c16395dba299c251120430f0ff29bb69259173e8666b449f903f3792519a288b",
+    "artifacts/performance/MODEL-GUARD-20261029-IMPL1-EVIDENCE1/python-test-source.json": "77fef01907cfc222b657cfbbc16916394c7f71d9a17354b8d77fa426a5246966",
+    "artifacts/performance/MODEL-GUARD-20261029-IMPL1-EVIDENCE1/python-test-source.zip": "a5eb5aab6c52e36256d23e1796182fa10e05519b77e62ad79d2ef571a918d60f",
+    "docs/optimizations/MODEL-GUARD-20261029-IMPL1/evidence-supplement.md": "aa9825b2bccf4d31c2db2a0a98003ba83b0d58733e9bb9a1c28f86a1e6eae752"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/MODEL-GUARD-20261029-IMPL1-EVIDENCE1.zip",
+    "sha256": "c7dafb0a85b18ec08e83972fa847b8dc6feed86282034b6f9b60c6bcfb9dfd78"
+  }
+}

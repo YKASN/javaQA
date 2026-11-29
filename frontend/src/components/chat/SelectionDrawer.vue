@@ -3,7 +3,6 @@ import { ref, computed, watch, shallowRef, nextTick, onMounted, onBeforeUnmount 
 import { $fetch } from 'ofetch'
 import { Chat } from '@ai-sdk/vue'
 import { DefaultChatTransport, type UIMessage } from 'ai'
-import { createResumableChatFetch,cancelActiveRuntimeChat } from '../../utils/resumableChat'
 import { useClipboard } from '@vueuse/core'
 import { getTextFromMessage } from '@nuxt/ui/utils/ai'
 import { useRouter } from 'vue-router'
@@ -44,9 +43,9 @@ function createChat() {
   return new Chat({
     transport: new DefaultChatTransport({
       api: '/api/chats/temp-ask',
-      fetch:createResumableChatFetch(true),
       headers: { [headerName]: csrf() },
       body: () => ({
+        sourceChatId: props.chatId,
         selectedText: props.selectedText,
         contextText: props.contextText,
         tempChatId: tempChatId.value
@@ -75,7 +74,7 @@ const chatInstance = shallowRef(createChat())
 
 async function stopSelectionResponse(){
   if(tempChatId.value){
-    try{await cancelActiveRuntimeChat(tempChatId.value,{[headerName]:csrf()})}catch{
+    try{await $fetch(`/api/chats/${tempChatId.value}/cancel`, { method: 'POST', headers: { [headerName]: csrf() } })}catch{
       toast.add({description:'The cancellation request could not be confirmed.',color:'error'});return
     }
   }

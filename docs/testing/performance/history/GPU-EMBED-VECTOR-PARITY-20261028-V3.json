@@ -1,0 +1,33 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "GPU-EMBED-VECTOR-PARITY-20261028-V3",
+  "label": "GPU阶段门控向量回归",
+  "kind": "real-gpu-correctness",
+  "outcome": "same-fp32-vector-thresholds-passed",
+  "access_policy": "authorized-development-queries",
+  "change": "GPU embedding phase context; query deadline filtering and future routing unchanged",
+  "notes": "GPU vectors remain numerically close; weight preparation moved outside phase with separate24-case regressions; not API QPS.",
+  "previous_id": "GPU-EMBED-QUEUE-20261028-TRIAL2",
+  "recorded_at_utc": "2026-10-28T13:12:56.690167+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/gpu-embed-vector-parity-20261028-v3",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/GPU-EMBED-QUEUE-20261028-V1/trial-3-plan.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/gpu-embed-vector-parity-20261028-v3/probe.log": "d931c5917a47a5903a25154112dd32fa96bb872f10eefc0f1f2a2395f5ca1647",
+    "artifacts/performance/gpu-embed-vector-parity-20261028-v3/probe.py.txt": "68a468f2618db6dbd04a4bc5057c4fe5c42f32bda52be7a51eb67bc94bbdf272",
+    "artifacts/performance/gpu-embed-vector-parity-20261028-v3/results.json": "9259e2933cb2a435cc92e05021086e287035816321da9d1f668be28c33b81ca3",
+    "docs/optimizations/GPU-EMBED-QUEUE-20261028-V1/trial-3-plan.md": "7d320e6e74b3cb5667ad3a41acd2e7a355dea4ed1e8f8a4917f04ff70ac84afb"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/GPU-EMBED-VECTOR-PARITY-20261028-V3.zip",
+    "sha256": "d1fa5c02a0d1a76d81604cfe6d386f6f8cb29acd5a8fe657ab7f6fdd3947451a"
+  }
+}

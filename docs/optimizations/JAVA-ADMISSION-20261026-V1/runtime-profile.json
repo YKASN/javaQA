@@ -1,0 +1,18 @@
+{
+  "schema": "javaqa-java-admission-runtime-profile-v1",
+  "status": "measured-local-development-opt-in",
+  "evaluation_id": "JAVA-ADMISSION-20261026-FINAL",
+  "weight_mode": "fast",
+  "scope": "Single Java instance main Chat/performance logical model RPC budget",
+  "settings": {
+    "MODEL_ADMISSION_ENABLED": "true",
+    "MODEL_ADMISSION_MAX_ACTIVE": "8",
+    "MODEL_ADMISSION_MAX_QUEUED": "16",
+    "MODEL_ADMISSION_MAX_PER_USER": "3",
+    "MODEL_ADMISSION_WAIT_MS": "15000"
+  },
+  "ordinary_performance_test_enabled": false,
+  "portable_defaults_enabled": false,
+  "rollback": "MODEL_ADMISSION_ENABLED=false; restart Java; retain data/history",
+  "limits": "Fast JSON real-retrieval benchmarks and normal SSE correctness regressions; no production/Thinking/SSE capacity, cross-node budget or strict remote physical execution guarantee"
+}

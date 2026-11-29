@@ -2,8 +2,8 @@
 import os
 from pathlib import Path
 from models.document import Document
-from data_persistence._paths import data_dir
-from data_persistence.documents import resolve_documents_dir
+from runtime_support.paths import data_dir
+from backend_data.documents import resolve_documents_dir
 from pipeline.ingestion.batch import run_batch
 from pipeline.ingestion.discovery import scan_folder, get_new_or_modified_files, raw_source_metadata
 from pipeline.confluence.lifecycle import pending_confluence_retractions, withdrawn_confluence_documents
@@ -17,7 +17,6 @@ def auto_process_raws(
     raws = Path(raws_dir) if raws_dir is not None else data_dir() / "raws"
     documents = Path(documents_dir) if documents_dir is not None else resolve_documents_dir()
     raws.mkdir(parents=True, exist_ok=True)
-    documents.mkdir(parents=True, exist_ok=True)
     retractions = pending_confluence_retractions(documents, raws / "confluence")
     withdrawn_ids = {item.document_id for item in withdrawn_confluence_documents(documents, raws / "confluence")}
     files = [path for path in scan_folder(str(raws))

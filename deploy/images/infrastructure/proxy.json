@@ -1,0 +1,6 @@
+{
+  "rocketMQClusterName": "javaqa-prep",
+  "namesrvAddr": "namesrv:9876",
+  "grpcServerPort": 8081,
+  "grpcServerBindAddress": "0.0.0.0"
+}

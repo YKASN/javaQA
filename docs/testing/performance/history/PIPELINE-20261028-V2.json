@@ -1,0 +1,73 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "PIPELINE-20261028-V2",
+  "label": "角色空间授权信号与五项流水线优化",
+  "kind": "implementation-regression",
+  "outcome": "regressions-passed-performance-unmeasured",
+  "access_policy": "confluence_space_local",
+  "change": "Signal-invalidated Java role/space permissions; remove enterprise body/version rechecks; event/deadline model waits; opt-in token diagnostics; Java deadline propagation; request-owned cache HTTP reuse",
+  "notes": "475 Agent passed,1 skipped;21 deadline/reranker passed with overlap;39 clean Java tests passed. Initial 6 and 9 test failures preserved. No large load tests, live deployment or measured gains. Earlier version-check policy superseded by user.",
+  "previous_id": "PIPELINE-20261028-V1-PARTIAL-4",
+  "recorded_at_utc": "2026-10-28T03:28:34.079380+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/pipeline-20261028-v2",
+  "source_revisions": [
+    {
+      "commit": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "dirty": true,
+      "source_sha256": "87fd4694216f8164bdd627985cceec74a71290e14b9b31cb7139dab4d6441bac"
+    }
+  ],
+  "runs": [
+    {
+      "name": "pipeline-20261028-v2",
+      "selected": true,
+      "workload": {
+        "type": "implementation-and-local-regressions",
+        "requests": 0
+      },
+      "source_sha256": "87fd4694216f8164bdd627985cceec74a71290e14b9b31cb7139dab4d6441bac",
+      "questions_sha256": null,
+      "comparability": null,
+      "requests": 0,
+      "successes": 0,
+      "p95_ms": null,
+      "successful_rps": null,
+      "gate_failures": []
+    }
+  ],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/PIPELINE-20261028-V2/plan.md",
+    "docs/optimizations/PIPELINE-20261028-V2/learning.md",
+    "docs/optimizations/PIPELINE-20261028-V2/results.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/pipeline-20261028-v2/manifest.json": "27907cf328fd9c37a542594e8ed3b6398f8a0ce84b29adf1e696c3850b8c05a9",
+    "artifacts/performance/pipeline-20261028-v2/pipeline-agent-full.log": "5bdd7d343a6beb2bca4c4862e06771c8b736af1848a7b35041b6df6c829f2cb7",
+    "artifacts/performance/pipeline-20261028-v2/pipeline-deadline-tests.log": "eae0862bbda1b8d1a2f462a57d3f9f911beca9cfe44bbe76bdd9f79ddb99e0f3",
+    "artifacts/performance/pipeline-20261028-v2/pipeline-final-mvn-2.log": "f6881dc2ac49e4eff9fb44970cdb9eb140e41b4b1e5f9e6eaab5fc8bb6af3ed7",
+    "artifacts/performance/pipeline-20261028-v2/pipeline-final-mvn-clean.log": "2ee0c644619cdc27284ace1c6eb8364bae9a17066c20a02dbbce95c865da9c30",
+    "artifacts/performance/pipeline-20261028-v2/pipeline-final-mvn.log": "80fcb5e8d412b3a2f0fd01834c94e32f451937c149cad5c25ed17d6797955631",
+    "artifacts/performance/pipeline-20261028-v2/pipeline-final-pytest-2.log": "2a1cd573a6cf3af6e2d46afb46189351290ac125c500dcc21a0f25befbc38a57",
+    "artifacts/performance/pipeline-20261028-v2/pipeline-final-pytest-3.log": "b445a2751edcb9a4cb36c272b07a1143321e94b36a88d5abb933ff413a411e52",
+    "artifacts/performance/pipeline-20261028-v2/pipeline-final-pytest.log": "03f5ae21446d608cf97473a7284634d34384b6a629b4b798a00c5e3d23da2c8a",
+    "artifacts/performance/pipeline-20261028-v2/source-and-contracts.zip": "40fb009f8d7e6140ec6e818f4be2571753dea8aa59cd63cc718be4d5a6158a3c",
+    "artifacts/performance/pipeline-20261028-v2/summary.json": "3bbea7339d837703d6654f0bcf1d3051e9087d5db4ce7c2661a6a79b16e806fe",
+    "artifacts/performance/pipeline-20261028-v2/TEST-com.javaqa.backend.BackendIntegrationTest.xml.txt": "45637eb7137fe2fc01d5d4133e715ef3d27df0439a237cba850edd7147886bbe",
+    "artifacts/performance/pipeline-20261028-v2/TEST-com.javaqa.backend.ModelAdmissionTest.xml.txt": "8b566447ebf88f1856d5e78052f33947aff3fec83a880ab94ffe80c80eaebfcb",
+    "artifacts/performance/pipeline-20261028-v2/TEST-com.javaqa.backend.QuestionTopKCacheTest.xml.txt": "e337fcc0e4d72c685d4979677c4b1500f612c1b2be81596fa218548e734034a0",
+    "artifacts/performance/pipeline-20261028-v2/TEST-com.javaqa.backend.RpcTelemetryTest.xml.txt": "3c5075fa5cee2c8b791d6a1cbc2fe5fe6da04bdebe98028aaf2b13c78a19e773",
+    "artifacts/performance/pipeline-20261028-v2/TEST-com.javaqa.backend.SqlObservationTest.xml.txt": "7d2daa180d9ba5a591b1e246aeea7063ee5a981510bcfb67a82e40bfa3b1a44a",
+    "docs/optimizations/PIPELINE-20261028-V2/plan.md": "14e5703074ef2cf96771d14da13d6627e9088d8e0d1937ab7ba1b1c799aeb033",
+    "docs/optimizations/PIPELINE-20261028-V2/learning.md": "ca4db83182b9e56c6ab65d573c08c2a81f183e47241247b745c0a2ca0e6e6eb2",
+    "docs/optimizations/PIPELINE-20261028-V2/results.md": "6328f5af5bec8c613dd42f5699b31a5e2a0a6f51e86dc5fdc057bbc688b43176"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/PIPELINE-20261028-V2.zip",
+    "sha256": "466776330f3203f8d8821c16d5fc64cffe46d6f5a6f5ba85799f0ae72a30c7ee"
+  }
+}

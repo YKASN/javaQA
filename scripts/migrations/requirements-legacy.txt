@@ -1,0 +1,2 @@
+# Explicit read-only legacy imports only, never installed in the Agent runtime.
+pymilvus==2.3.7

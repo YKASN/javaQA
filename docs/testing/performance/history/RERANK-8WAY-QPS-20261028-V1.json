@@ -1,0 +1,300 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "RERANK-8WAY-QPS-20261028-V1",
+  "label": "8路GPU与Java32：16QPS工具池容量失败",
+  "kind": "real-kb-qps-screen",
+  "outcome": "8rps-pass-16rps-failed-252-tool-capacity-503",
+  "access_policy": "confluence_space_local",
+  "change": "Test user-requested8-model32-Java configuration with unchanged Python tool pool8+16; no generation",
+  "notes": "720 probes,468 successes,252 dependency503. 24/32rps not run. No throughput gain established. Post-failure HTTP checks skipped; offline read-only30-chat check and private simulator HTTP counts retained. No business code changed.",
+  "previous_id": "RERANK-8WAY-20261028-V1",
+  "recorded_at_utc": "2026-10-28T11:45:24.688036+00:00",
+  "first_recorded_run_at_utc": "2026-10-28T11:38:26.136116+00:00",
+  "artifact_directory": "artifacts/performance/rerank-8way-qps-20261028-v1",
+  "source_revisions": [
+    {
+      "commit": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "dirty": true,
+      "source_sha256": "42717d983ff300726f69853c90609345e05554943c4e58e9848fb688c766d706"
+    }
+  ],
+  "runs": [
+    {
+      "name": "r1-compute-16.0",
+      "selected": true,
+      "workload": {
+        "model": "arrival",
+        "users": 30,
+        "loops": 2,
+        "ramp_seconds": 0,
+        "rate": 16.0,
+        "duration_seconds": 30,
+        "drain_seconds": 15,
+        "arrival_seed": 42,
+        "warmup": 0,
+        "top_k": 5,
+        "weight_mode": "fast",
+        "access_policy": "confluence_space_local",
+        "allow_admission_rejections": true,
+        "employee_pattern": "balanced",
+        "track": "retrieval",
+        "identity_mode": "independent",
+        "identity_topology_sha256": "bda96cdc21dafa1e3c6cc3451fe50971eaeeed403ea11ea0f2faf4757112bc91",
+        "stages": [
+          {
+            "name": "steady",
+            "rate": 16.0,
+            "seconds": 30
+          }
+        ]
+      },
+      "source_sha256": "42717d983ff300726f69853c90609345e05554943c4e58e9848fb688c766d706",
+      "questions_sha256": "ef6cd7c89ed9c9790ae38eda3711871b6267e18b8418c90eafc0142dd322f145",
+      "comparability": {
+        "engine": "Apache JMeter",
+        "jmeter_version": "5.6.3",
+        "java_runtime": "java version \"21.0.11\" 2026-04-21 LTS\nJava(TM) SE Runtime Environment (build 21.0.11+9-LTS-211)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.11+9-LTS-211, mixed mode, sharing)",
+        "jmeter_heap": "-Xms256m -Xmx1g",
+        "simulator": {
+          "status": "ok",
+          "profile": "simulated-generation",
+          "min_delay_seconds": 3.0,
+          "max_delay_seconds": 4.0,
+          "max_inflight": 1000,
+          "response_chars": 256
+        },
+        "machine": {
+          "system": "Windows",
+          "architecture": "AMD64",
+          "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+          "logical_cpus": 24
+        },
+        "workload": {
+          "model": "arrival",
+          "users": 30,
+          "loops": 2,
+          "ramp_seconds": 0,
+          "rate": 16.0,
+          "duration_seconds": 30,
+          "drain_seconds": 15,
+          "arrival_seed": 42,
+          "warmup": 0,
+          "top_k": 5,
+          "weight_mode": "fast",
+          "access_policy": "confluence_space_local",
+          "allow_admission_rejections": true,
+          "employee_pattern": "balanced",
+          "track": "retrieval",
+          "identity_mode": "independent",
+          "identity_topology_sha256": "bda96cdc21dafa1e3c6cc3451fe50971eaeeed403ea11ea0f2faf4757112bc91",
+          "stages": [
+            {
+              "name": "steady",
+              "rate": 16.0,
+              "seconds": 30
+            }
+          ]
+        },
+        "questions_sha256": "ef6cd7c89ed9c9790ae38eda3711871b6267e18b8418c90eafc0142dd322f145",
+        "environment_id": "javaqa-real-85docs-771chunks-30-employees-compute-screen-v3",
+        "auth_mode": "independent",
+        "contract": "generation-payload-ready-v1",
+        "plan_files": {
+          "arrival.jmx": "a6807ae54a9807388339961c7badefbe3d0e490a701cd29a05ff9f16563cdb56",
+          "check_chat.groovy": "2e8e888d9b9c8ab4446c0809b08dc202467a64b976b8eaa8f148039f1e903cba",
+          "check_probe.groovy": "029a4a36712d529ad8a7e31e67ada32d10057df9445c1daf8377802322d62dc2",
+          "check_setup.groovy": "9733cb7e14a5cb807529c6b4e2a279ebc6f45e0817cc3f28361cde24ee4188c8",
+          "closed.jmx": "5e96bc7aad059cdaaac692e5d9789265af7485c606ddf6c07f7326288e5589a4",
+          "enterprise-arrival-chat-read.jmx": "198c67cbd28ed3639e999da528e240bb09ade41e2b409f332073448ec15069f0",
+          "enterprise-arrival-retrieval.jmx": "0664fc73201271bf7e45bd96b8aa0f2edd58415cedd1b2a3d404d267e6ffae38",
+          "enterprise-burst-chat-read.jmx": "198c67cbd28ed3639e999da528e240bb09ade41e2b409f332073448ec15069f0",
+          "enterprise-burst-retrieval.jmx": "0664fc73201271bf7e45bd96b8aa0f2edd58415cedd1b2a3d404d267e6ffae38",
+          "enterprise-closed-chat-read.jmx": "b68dc2543e9c70083746ac4d432a84d6091a8de9bab76c9924a78a7c88a25243",
+          "enterprise-closed-retrieval.jmx": "a0674e1d9228c6321686c294e2230582587754d69237eda6632dc754c7cb99c1",
+          "load_clock.groovy": "d2a2675edb8a351fa7ab3c6ad441ffcf801a9dfa25720934c5626ed62088ae07",
+          "prepare_probe.groovy": "d1bfad4f9c29df49cebf9dfa5b87b3cdad62b459df0ebc901f06c326f6be3de4",
+          "prepare_setup.groovy": "53393879d147b183fa86dfdc3c8636d476db27442eed63390fe5a2c9633bb8c1"
+        }
+      },
+      "requests": 480,
+      "successes": 228,
+      "p95_ms": 4009.0,
+      "successful_rps": 7.451,
+      "gate_failures": [
+        "failed_or_empty_context_probes"
+      ]
+    },
+    {
+      "name": "r1-compute-8.0",
+      "selected": true,
+      "workload": {
+        "model": "arrival",
+        "users": 30,
+        "loops": 2,
+        "ramp_seconds": 0,
+        "rate": 8.0,
+        "duration_seconds": 30,
+        "drain_seconds": 15,
+        "arrival_seed": 42,
+        "warmup": 0,
+        "top_k": 5,
+        "weight_mode": "fast",
+        "access_policy": "confluence_space_local",
+        "allow_admission_rejections": true,
+        "employee_pattern": "balanced",
+        "track": "retrieval",
+        "identity_mode": "independent",
+        "identity_topology_sha256": "bda96cdc21dafa1e3c6cc3451fe50971eaeeed403ea11ea0f2faf4757112bc91",
+        "stages": [
+          {
+            "name": "steady",
+            "rate": 8.0,
+            "seconds": 30
+          }
+        ]
+      },
+      "source_sha256": "42717d983ff300726f69853c90609345e05554943c4e58e9848fb688c766d706",
+      "questions_sha256": "ef6cd7c89ed9c9790ae38eda3711871b6267e18b8418c90eafc0142dd322f145",
+      "comparability": {
+        "engine": "Apache JMeter",
+        "jmeter_version": "5.6.3",
+        "java_runtime": "java version \"21.0.11\" 2026-04-21 LTS\nJava(TM) SE Runtime Environment (build 21.0.11+9-LTS-211)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.11+9-LTS-211, mixed mode, sharing)",
+        "jmeter_heap": "-Xms256m -Xmx1g",
+        "simulator": {
+          "status": "ok",
+          "profile": "simulated-generation",
+          "min_delay_seconds": 3.0,
+          "max_delay_seconds": 4.0,
+          "max_inflight": 1000,
+          "response_chars": 256
+        },
+        "machine": {
+          "system": "Windows",
+          "architecture": "AMD64",
+          "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+          "logical_cpus": 24
+        },
+        "workload": {
+          "model": "arrival",
+          "users": 30,
+          "loops": 2,
+          "ramp_seconds": 0,
+          "rate": 8.0,
+          "duration_seconds": 30,
+          "drain_seconds": 15,
+          "arrival_seed": 42,
+          "warmup": 0,
+          "top_k": 5,
+          "weight_mode": "fast",
+          "access_policy": "confluence_space_local",
+          "allow_admission_rejections": true,
+          "employee_pattern": "balanced",
+          "track": "retrieval",
+          "identity_mode": "independent",
+          "identity_topology_sha256": "bda96cdc21dafa1e3c6cc3451fe50971eaeeed403ea11ea0f2faf4757112bc91",
+          "stages": [
+            {
+              "name": "steady",
+              "rate": 8.0,
+              "seconds": 30
+            }
+          ]
+        },
+        "questions_sha256": "ef6cd7c89ed9c9790ae38eda3711871b6267e18b8418c90eafc0142dd322f145",
+        "environment_id": "javaqa-real-85docs-771chunks-30-employees-compute-screen-v3",
+        "auth_mode": "independent",
+        "contract": "generation-payload-ready-v1",
+        "plan_files": {
+          "arrival.jmx": "a6807ae54a9807388339961c7badefbe3d0e490a701cd29a05ff9f16563cdb56",
+          "check_chat.groovy": "2e8e888d9b9c8ab4446c0809b08dc202467a64b976b8eaa8f148039f1e903cba",
+          "check_probe.groovy": "029a4a36712d529ad8a7e31e67ada32d10057df9445c1daf8377802322d62dc2",
+          "check_setup.groovy": "9733cb7e14a5cb807529c6b4e2a279ebc6f45e0817cc3f28361cde24ee4188c8",
+          "closed.jmx": "5e96bc7aad059cdaaac692e5d9789265af7485c606ddf6c07f7326288e5589a4",
+          "enterprise-arrival-chat-read.jmx": "198c67cbd28ed3639e999da528e240bb09ade41e2b409f332073448ec15069f0",
+          "enterprise-arrival-retrieval.jmx": "0664fc73201271bf7e45bd96b8aa0f2edd58415cedd1b2a3d404d267e6ffae38",
+          "enterprise-burst-chat-read.jmx": "198c67cbd28ed3639e999da528e240bb09ade41e2b409f332073448ec15069f0",
+          "enterprise-burst-retrieval.jmx": "0664fc73201271bf7e45bd96b8aa0f2edd58415cedd1b2a3d404d267e6ffae38",
+          "enterprise-closed-chat-read.jmx": "b68dc2543e9c70083746ac4d432a84d6091a8de9bab76c9924a78a7c88a25243",
+          "enterprise-closed-retrieval.jmx": "a0674e1d9228c6321686c294e2230582587754d69237eda6632dc754c7cb99c1",
+          "load_clock.groovy": "d2a2675edb8a351fa7ab3c6ad441ffcf801a9dfa25720934c5626ed62088ae07",
+          "prepare_probe.groovy": "d1bfad4f9c29df49cebf9dfa5b87b3cdad62b459df0ebc901f06c326f6be3de4",
+          "prepare_setup.groovy": "53393879d147b183fa86dfdc3c8636d476db27442eed63390fe5a2c9633bb8c1"
+        }
+      },
+      "requests": 240,
+      "successes": 240,
+      "p95_ms": 1273.0,
+      "successful_rps": 8.44,
+      "gate_failures": []
+    }
+  ],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 720,
+  "accepted_successes": 468,
+  "reports": [
+    "docs/optimizations/RERANK-8WAY-QPS-20261028-V1/plan.md",
+    "docs/optimizations/RERANK-8WAY-QPS-20261028-V1/learning.md",
+    "docs/optimizations/RERANK-8WAY-QPS-20261028-V1/results.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/rerank-8way-qps-20261028-v1/analysis-script.py.txt": "003525423fcbfb157be67281c9649abc2a3bd18f060fb0f7d53e9c648843b11f",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/analysis.json": "bdb7a9996a41e88f111f36fb816b50f905a7f749b5c3c73e92bafe318c41ee4d",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/commands.json": "60327c727ffff7f339939480fc857a100c2a31825e2dedec8c712b7086efe977",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/environment.json": "1fd007c93f9f02b81293a8255e456281e64d8167874bb8e32dd6f69b58672d3d",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/external-warmup.json": "ac1344255921d82325d574417d108a9aebc5dc1ad8504d2cec363220f4d76eea",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/failure-diagnosis.json": "b61b6b99a7432f760828258ff166699191ee3b146880487e7a68b24d81bedae7",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/gpu-resources.csv": "59975ddd7121cf80a98606d0ac4b96749847db0c28401b5afca027c1cd55802f",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/independent-end-check.json": "20a01915028a3ad3633c4b815abcf7f3e7eb190f3f77dc680737e0207c767ef2",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/interruption.json": "1df5e284193f47738962a04cf568beea5e684f0e89ecca1266d0a3141f03ba64",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/java-initial.json": "c355d34efb3468398cc4629b2b808e7df2bfe5792ed029e97535edb239645dc5",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/java-observations.jsonl": "2253c6aca00269ce9ea017edaae7a738f9451116a7ed3bc706f41c9184423b75",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/offline-chat-check.json": "f47635caf6ec0ea45deb382df39d9b98d2975aa0955295567c9e058bc836e8ad",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/private-log-health.json": "a5931a91f709ea9bb634ead21429dc2da493f70fc07459b34136f972e8acd3a7",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-16.0/console.log": "80e8c685e10e06327de1b8e5c381c21514348ba8baafe63ecfb67c0af6fbe063",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-16.0/dashboard-jmeter.log": "58f9a1ee7b102df110030dfb252a12e18215c617610daef9cee455094689693a",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-16.0/dashboard.log": "53c9a5bec33acd10c70cff8eaa2550cbb66838c8e74cddcce0a238d2d86d450f",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-16.0/jmeter.log": "b80543baeccb2f9c66277bf18420a9f57fdb69684ac5fb18d23be2492190e75a",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-16.0/manifest.json": "b5049101743b70056e85c2d9a62b5bc8ce4bc10544c66efdea80ca4bb31fa287",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-16.0/results.jtl": "fda5b849482aa6fdac40210ae8e4d671fa44735e4816af2ff58c5b29654af98c",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-16.0/source-under-test.zip": "fd4fcfd270c9d4e77bc7341fd558a72fed3fdbba11310d49b244939e4e6d335d",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-16.0/summary.json": "50cebe59737a140c528307115d0966f4e92a2575c32205d0fa8ff77909b91482",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-16.0-java-before.json": "6862c860cdfb65b0087d28bf961d5e203f0308b0ae2c07ebffac1cec41aa7e19",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-16.0-java-final.json": "a21531cc0e8a51e1b310428be19d4c4eed6fb034167dd715059d709251d53358",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-16.0-runner.log": "4f437a6e53f2ed07aa5ca80bb30ce222b6ac0d952ab95a33044b4ee0deb5eb97",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-8.0/console.log": "b605b55cbc373718afb3abeb767b16678a08efb798d486dda51800cf75eb9564",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-8.0/dashboard-jmeter.log": "fa40bbfe2f0bd54353348f034ab121646fb8c50caca31501f6610c7f193e8da2",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-8.0/dashboard.log": "53c9a5bec33acd10c70cff8eaa2550cbb66838c8e74cddcce0a238d2d86d450f",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-8.0/jmeter.log": "aaaaec2ac063f7f869a117ea564d5fe3c8754c02b3a7b38fce00887d26b5a5f3",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-8.0/manifest.json": "f7c50c5495c55787587200f36751ded653606ae11b88c834671c835f34914227",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-8.0/results.jtl": "09d4fbfcaa2bc7834e956dab2d533993ba85cc5f4965cc13dbdb8b66de252abe",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-8.0/source-under-test.zip": "fd4fcfd270c9d4e77bc7341fd558a72fed3fdbba11310d49b244939e4e6d335d",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-8.0/summary.json": "701f33dcf478bd11b9c233fc54fb64589d113dbcfa3b9a02edb5a8ff0159619b",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-8.0-java-before.json": "b070eb521814c2e3c6ff6984bb297ac1d4f9d910e7168a2119c959425fbefbf1",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-8.0-java-final.json": "6862c860cdfb65b0087d28bf961d5e203f0308b0ae2c07ebffac1cec41aa7e19",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/r1-compute-8.0-runner.log": "9614983f8e689fda070fb722bf2b99fe8a6d20205943ea4979571c5b4c1db0ea",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/report-zh.html": "009d83b53c14584188eb9d0d0ddd19c71091c7c77ff10ada825e8549f51274f4",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/resource-analysis.json": "89d3791d0b65266c625aaec7704cd261e3b7025e75ba34031e67c2f3c966a584",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/resources.csv": "7b9ac67a61b355ce17cc20411c95db1380ec2b2238629a1fe1ef134d1909ea67",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/runner.log": "9bdaa3e0a226bb5fbac4b455bcb44601ec6c140eb39caa00c904909619aac0ce",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/runs.json": "7579d6493404aa51eb80b5d261e3eaa72d8a9cd09a1aaf872fbb1408259bc51a",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/service-cleanup.json": "96caee6ea1e30874676873a48a97960ac931db17d33040138990714929f98566",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/source/agent__agent__api__performance_routes.py.txt": "2087239a55fd08589e0932b4397987cf0f3d70571795f28290e1427713e16b68",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/source/agent__agent__config__settings.py.txt": "d4480605382963850f66910f9cb8ffd2ad713e99823f9858360278dc707a20a8",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/source/agent__agent__tools__execution_pool.py.txt": "41a7c60adf50f33bf7fdb436f33e5691f46bc5550f92ebf6be1360c79b8b8751",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/source/agent__agent__tools__executor.py.txt": "15f19c23c14e64f9b02e61dd9bbf78ee16b85b1a82d3acceba0f013d943898b2",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/source/backend__src__main__java__com__javaqa__backend__ModelAdmission.java.txt": "09ef6c8083cb66fb9251225f858eea74531f0ede8a4177e5c696574539be0a41",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/source/backend__src__main__resources__application.yml.txt": "e99b56c7947ebc9196910355396b2934420fd1a435f8640ce07345e9eac4f522",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/source/scripts__performance__jmeter__check_probe.groovy.txt": "029a4a36712d529ad8a7e31e67ada32d10057df9445c1daf8377802322d62dc2",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/source/scripts__performance__jmeter__run.py.txt": "89f1e9f787591cfa0e09ba9969540e88ae834252f4ba6ab8b49b5ceb4e5ba4a2",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/source/scripts__performance__real_kb.py.txt": "c3ebaef830c6159944054b3342c254ed8f24707385dd372ba7fe6e95f242833a",
+    "artifacts/performance/rerank-8way-qps-20261028-v1/source/toolset__retrieval__reranker.py.txt": "9edbfa4761494c55a6991241d6858ef5fcce506485a8833aabdbb6d53efa0900",
+    "docs/optimizations/RERANK-8WAY-QPS-20261028-V1/plan.md": "612b392c1a75aa42977a7cbbfe6b60941b864c11d405da42ac635d47a96a201b",
+    "docs/optimizations/RERANK-8WAY-QPS-20261028-V1/learning.md": "34032ab214791195fa47a0e52ed13c4b5e084a76edfa906913825bbe49d0f95e",
+    "docs/optimizations/RERANK-8WAY-QPS-20261028-V1/results.md": "af2eab6e639a42754e4a1de2e4021fa632ce7cfb41581e6086879dba799e3831"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/RERANK-8WAY-QPS-20261028-V1.zip",
+    "sha256": "81b04b0454f7fedc779de0bd816e43393e3fc08e7e6fdaf32aea547ebf9019ff"
+  }
+}

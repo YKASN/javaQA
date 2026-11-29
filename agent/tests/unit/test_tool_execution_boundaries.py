@@ -150,3 +150,33 @@ def test_search_without_structured_method_retains_generic_fallback():
     assert result.success
     assert result.data == {"result": "raw result"}
     assert result.evidence == []
+
+
+def test_32_workers_allow_java_budget_and_keep_total_capacity_bounded(monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+    pool=_BoundedToolExecutor(max_workers=32,max_pending=16)
+    barrier=Barrier(33);release=Event()
+    def block():
+        barrier.wait(timeout=5)
+        assert release.wait(5)
+        return "done"
+    try:
+        active=[pool.submit(block) for _ in range(32)]
+        barrier.wait(timeout=5)
+        queued=[pool.submit(lambda:"queued") for _ in range(16)]
+        with pytest.raises(ToolCapacityExhausted):pool.submit(lambda:None)
+        release.set()
+        assert all(f.result(timeout=5)=="done" for f in active)
+        assert all(f.result(timeout=5)=="queued" for f in queued)
+        assert pool.submit(lambda:"recovered").result(timeout=5)=="recovered"
+    finally:
+        release.set();pool._executor.shutdown(wait=True,cancel_futures=True)
+
+
+def test_embedding_queue_capacity_survives_tool_worker_boundary():
+    from retrieval.query_batcher import EmbeddingCapacityExhausted
+    def full(**kwargs):raise EmbeddingCapacityExhausted('embedding_capacity_exhausted')
+    tool=SimpleNamespace(name='echo',parameters={},execute=full)
+    result=execute(tool)
+    assert not result.success and result.error_code=='embedding_capacity_exhausted'

@@ -3,6 +3,7 @@ import { ref, computed, onMounted, watch } from 'vue'
 import { $fetch } from 'ofetch'
 import { useColorMode } from '@vueuse/core'
 import { useUserSession } from '../composables/useUserSession'
+import { useCsrf } from '../composables/useCsrf'
 
 const props = defineProps<{
   open: boolean
@@ -17,150 +18,32 @@ const activeTab = ref<'general' | 'model' | 'personalization' | 'account'>('gene
 const colorMode = useColorMode()
 const { user, clearSession, loggedIn } = useUserSession()
 const toast = useToast()
+const { csrf, headerName } = useCsrf()
 
-// LLM API Config State
-const testingLLM = ref(false)
 const savingLLM = ref(false)
-const showApiKey = ref(false)
-
-const testResult = ref<{
-  tested: boolean
-  success: boolean
-  latency_ms: number
-  reply?: string
-  error?: string
-}>({
-  tested: false,
-  success: false,
-  latency_ms: 0,
-})
-
-const llmConfig = ref({
-  llm_api_base: '',
-  llm_model: 'gemini-3.5-flash',
-  llm_api_key: '',
-  llm_api_key_masked: '',
-  has_api_key: false,
-  llm_http_proxy: '',
-})
-
-const presets = [
-  {
-    name: 'Gemini',
-    icon: 'i-lucide-sparkles',
-    base: 'https://generativelanguage.googleapis.com/v1beta/openai/',
-    model: 'gemini-3.5-flash',
-    proxy: 'http://127.0.0.1:7897',
-  },
-  {
-    name: 'OpenAI',
-    icon: 'i-lucide-bot',
-    base: 'https://api.openai.com/v1',
-    model: 'gpt-4o-mini',
-    proxy: 'http://127.0.0.1:7897',
-  },
-  {
-    name: 'Claude',
-    icon: 'i-lucide-brain',
-    base: 'https://api.anthropic.com/v1',
-    model: 'claude-3-5-sonnet-20241022',
-    proxy: 'http://127.0.0.1:7897',
-  },
-  {
-    name: 'DeepSeek',
-    icon: 'i-lucide-cpu',
-    base: 'https://api.deepseek.com/v1',
-    model: 'deepseek-chat',
-    proxy: '',
-  },
-]
-
-function applyPreset(p: typeof presets[0]) {
-  llmConfig.value.llm_api_base = p.base
-  llmConfig.value.llm_model = p.model
-  if (p.proxy) {
-    llmConfig.value.llm_http_proxy = p.proxy
-  }
-}
-
+const llmConfig = ref({ llm_model: '', fast_model: '' })
 async function loadLLMConfig() {
-  try {
-    const data = await $fetch<any>('/api/settings/llm')
-    if (data && !('error' in data && data.error && !data.llm_api_base)) {
-      llmConfig.value = {
-        llm_api_base: data.llm_api_base || '',
-        llm_model: data.llm_model || 'gemini-3.5-flash',
-        llm_api_key: '',
-        llm_api_key_masked: data.llm_api_key_masked || '',
-        has_api_key: !!data.has_api_key,
-        llm_http_proxy: data.llm_http_proxy || '',
-      }
-    }
-  } catch {
-    // ignore
-  }
+  try { llmConfig.value = await $fetch('/api/settings/llm') } catch { /* service may be starting */ }
 }
 
-async function testLLMConnection() {
-  if (!llmConfig.value.llm_api_base) {
-    toast.add({ title: 'Please enter an API Base URL', color: 'error' })
-    return
-  }
-  testingLLM.value = true
-  testResult.value = { tested: false, success: false, latency_ms: 0 }
-
-  try {
-    const res: any = await $fetch('/api/settings/llm/test', {
-      method: 'POST',
-      body: {
-        llm_api_base: llmConfig.value.llm_api_base,
-        llm_api_key: llmConfig.value.llm_api_key || undefined,
-        llm_model: llmConfig.value.llm_model,
-        llm_http_proxy: llmConfig.value.llm_http_proxy || undefined,
-      },
-    })
-
-    testResult.value = {
-      tested: true,
-      success: res.success,
-      latency_ms: res.latency_ms || 0,
-      reply: res.reply,
-      error: res.error,
-    }
-
-    if (res.success) {
-      toast.add({
-        title: 'Connection Successful',
-        description: `Response verified in ${res.latency_ms}ms`,
-        color: 'success',
-      })
-    } else {
-      toast.add({
-        title: 'Connection Failed',
-        description: res.error || 'Unable to connect to model endpoint',
-        color: 'error',
-      })
-    }
-  } catch (err: any) {
-    const msg = err?.data?.statusMessage || err?.message || 'Request failed'
-    testResult.value = {
-      tested: true,
-      success: false,
-      latency_ms: 0,
-      error: msg,
-    }
-    toast.add({ title: 'Connection Failed', description: msg, color: 'error' })
-  } finally {
-    testingLLM.value = false
-  }
-}
-
-// Personalization settings stored in localStorage
+// Local rendering cache; Java owns persisted preferences.
 const styleTone = ref<string>(localStorage.getItem('sys_style_tone') || 'Default')
 const customInstructions = ref<string>(localStorage.getItem('sys_custom_instructions') || '')
 const userNickname = ref<string>(localStorage.getItem('sys_user_nickname') || '')
 const userOccupation = ref<string>(localStorage.getItem('sys_user_occupation') || '')
 const userDetails = ref<string>(localStorage.getItem('sys_user_details') || '')
+
+async function loadPreferences() {
+  try {
+    const saved = await $fetch<Record<string, any>>('/api/settings')
+    styleTone.value = saved.styleTone ?? 'Default'
+    customInstructions.value = saved.customInstructions ?? ''
+    userNickname.value = saved.nickname ?? ''
+    userOccupation.value = saved.occupation ?? ''
+    userDetails.value = saved.details ?? ''
+    if (['system', 'light', 'dark'].includes(saved.theme)) colorMode.value = saved.theme === 'system' ? 'auto' : saved.theme
+  } catch { /* Keep local appearance while the session/service is starting. */ }
+}
 
 // 8 Style & Tone Options
 const styleToneOptions = [
@@ -202,18 +85,12 @@ async function saveSettings() {
     localStorage.setItem('sys_user_occupation', userOccupation.value)
     localStorage.setItem('sys_user_details', userDetails.value)
 
-    // 2. Save API Config to backend .env if base URL is provided
-    if (llmConfig.value.llm_api_base) {
-      await $fetch('/api/settings/llm/save', {
-        method: 'POST',
-        body: {
-          llm_api_base: llmConfig.value.llm_api_base,
-          llm_api_key: llmConfig.value.llm_api_key || undefined,
-          llm_model: llmConfig.value.llm_model,
-          llm_http_proxy: llmConfig.value.llm_http_proxy,
-        },
-      })
-    }
+    await $fetch('/api/settings', {
+      method: 'POST', headers: { [headerName]: csrf() },
+      body: { theme: colorMode.value === 'auto' ? 'system' : colorMode.value,
+        styleTone: styleTone.value, customInstructions: customInstructions.value,
+        nickname: userNickname.value, occupation: userOccupation.value, details: userDetails.value }
+    })
 
     toast.add({
       title: 'Settings Saved',
@@ -245,6 +122,7 @@ function resetDefaults() {
 watch(() => props.open, (isOpen) => {
   if (isOpen) {
     loadLLMConfig()
+    loadPreferences()
   }
 })
 
@@ -372,111 +250,12 @@ const tabs = [
               </div>
             </div>
 
-            <!-- Tab 2: Model & API -->
-            <div v-else-if="activeTab === 'model'" class="space-y-5">
-              <!-- Quick Presets -->
-              <div class="p-4 px-5 bg-zinc-50 dark:bg-zinc-800/40 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <span class="text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-300">Quick Presets</span>
-                <div class="flex flex-wrap gap-2">
-                  <button
-                    v-for="p in presets"
-                    :key="p.name"
-                    type="button"
-                    class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white border border-zinc-200 dark:border-zinc-700 shadow-2xs hover:shadow-xs transition-all cursor-pointer flex items-center gap-2"
-                    @click="applyPreset(p)"
-                  >
-                    <UIcon :name="p.icon" class="w-4 h-4 text-zinc-500 dark:text-zinc-400" />
-                    <span>{{ p.name }}</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Base URL -->
-              <div class="space-y-2">
-                <label class="text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-300">API Base URL</label>
-                <input
-                  v-model="llmConfig.llm_api_base"
-                  type="text"
-                  placeholder="https://generativelanguage.googleapis.com/v1beta/openai/"
-                  class="w-full bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 font-mono focus:outline-none focus:ring-2 focus:ring-zinc-400 dark:focus:ring-zinc-500"
-                />
-              </div>
-
-              <!-- API Key with inline Test Button -->
-              <div class="space-y-2">
-                <div class="flex items-center justify-between">
-                  <label class="text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-300">API Key</label>
-                  <span v-if="llmConfig.has_api_key" class="text-xs text-zinc-500 dark:text-zinc-400 font-mono">
-                    Configured: {{ llmConfig.llm_api_key_masked }}
-                  </span>
-                </div>
-                <div class="flex gap-2.5">
-                  <div class="relative flex-1">
-                    <input
-                      v-model="llmConfig.llm_api_key"
-                      :type="showApiKey ? 'text' : 'password'"
-                      :placeholder="llmConfig.has_api_key ? 'Leave empty to keep existing key' : 'Enter API Key...'"
-                      class="w-full bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 font-mono focus:outline-none focus:ring-2 focus:ring-zinc-400 dark:focus:ring-zinc-500 pr-10"
-                    />
-                    <button
-                      type="button"
-                      class="absolute inset-y-0 right-0 px-3 flex items-center text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
-                      @click="showApiKey = !showApiKey"
-                    >
-                      <UIcon :name="showApiKey ? 'i-lucide-eye-off' : 'i-lucide-eye'" class="w-4.5 h-4.5" />
-                    </button>
-                  </div>
-                  <button
-                    type="button"
-                    :disabled="testingLLM"
-                    class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-900 dark:bg-zinc-800 text-white dark:text-zinc-100 hover:bg-zinc-800 dark:hover:bg-zinc-700 transition-colors cursor-pointer flex items-center gap-2 shrink-0 disabled:opacity-50"
-                    @click="testLLMConnection"
-                  >
-                    <UIcon :name="testingLLM ? 'i-lucide-loader-2' : 'i-lucide-zap'" class="w-4 h-4 text-zinc-400" :class="{ 'animate-spin': testingLLM }" />
-                    <span>{{ testingLLM ? 'Testing...' : 'Test Connection' }}</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Model Name -->
-              <div class="space-y-2">
-                <label class="text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-300">Model Name</label>
-                <input
-                  v-model="llmConfig.llm_model"
-                  type="text"
-                  placeholder="gemini-3.6-flash"
-                  class="w-full bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 font-mono focus:outline-none focus:ring-2 focus:ring-zinc-400 dark:focus:ring-zinc-500"
-                />
-              </div>
-
-              <!-- Proxy -->
-              <div class="space-y-2">
-                <label class="text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-300">HTTP Proxy (Optional)</label>
-                <input
-                  v-model="llmConfig.llm_http_proxy"
-                  type="text"
-                  placeholder="http://127.0.0.1:7897"
-                  class="w-full bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 font-mono focus:outline-none focus:ring-2 focus:ring-zinc-400 dark:focus:ring-zinc-500"
-                />
-              </div>
-
-              <!-- Test Result Status -->
-              <div
-                v-if="testResult.tested"
-                class="p-3.5 rounded-xl border text-xs sm:text-sm transition-all flex items-center justify-between"
-                :class="testResult.success
-                  ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-emerald-400'
-                  : 'bg-rose-500/10 border-rose-500/20 text-rose-600 dark:text-rose-400'"
-              >
-                <div class="flex items-center gap-2.5">
-                  <UIcon :name="testResult.success ? 'i-lucide-check-circle' : 'i-lucide-alert-circle'" class="w-4.5 h-4.5 shrink-0" />
-                  <span v-if="testResult.success">Connection verified (Latency: {{ testResult.latency_ms }}ms)</span>
-                  <span v-else class="truncate max-w-md">{{ testResult.error }}</span>
-                </div>
-              </div>
+            <div v-else-if="activeTab === 'model'" class="space-y-4">
+              <p class="text-sm text-muted">Models are configured by the service operator.</p>
+              <p class="text-sm">Thinking: {{ llmConfig.llm_model || 'Unavailable' }}</p>
+              <p class="text-sm">Fast: {{ llmConfig.fast_model || 'Unavailable' }}</p>
             </div>
 
-            <!-- Tab 3: Personalization -->
             <div v-else-if="activeTab === 'personalization'" class="space-y-6">
               <!-- Base Style & Tone -->
               <div class="flex items-center justify-between p-5 bg-zinc-50 dark:bg-zinc-800/40 rounded-2xl border border-zinc-200/80 dark:border-zinc-800">

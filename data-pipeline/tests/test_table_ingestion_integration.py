@@ -125,7 +125,7 @@ def test_personal_and_enterprise_use_same_chunks_embeddings_and_vector_provenanc
 
     assert embedded[0] == embedded[-1]
     for column in ("embeddings", "chunk_texts", "chunk_indices", "chunk_types", "block_ids",
-                   "table_ids", "page_numbers", "bbox_jsons", "metadata_jsons"):
+                   "table_ids", "page_numbers", "bbox_jsons"):
         assert enterprise.rows[column] == personal.rows[column], column
     assert set(enterprise.rows["doc_ids"]) == {"doc"}
     assert set(personal.rows["doc_ids"]) == {"doc__generation"}

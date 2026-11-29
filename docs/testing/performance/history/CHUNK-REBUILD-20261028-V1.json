@@ -1,0 +1,57 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "CHUNK-REBUILD-20261028-V1",
+  "label": "当前向量与 BM25 索引元数据重建",
+  "kind": "index-rebuild",
+  "outcome": "validated-configured-not-restarted",
+  "access_policy": "confluence_space_local",
+  "change": "Build new chunk metadata collection from existing embeddings and verified source chunks, rebuild BM25, switch agent configuration; retain old indexes",
+  "notes": "85 docs771 chunks. 5 lexical/SearchTool hits and3 real vector hits verified. Preserved3 failed verification attempts. No generation, no pressure test or service restart; final-result.json corrects BM25 fingerprint after probe rebuilt it. Private source backups stay outside archive.",
+  "previous_id": "CHUNK-INDEX-20261028-V1",
+  "recorded_at_utc": "2026-10-28T04:56:22.218832+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/chunk-rebuild-20261028-v1",
+  "source_revisions": [
+    {
+      "commit": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "dirty": true,
+      "source_sha256": "1ccc625380bdacfd788d801ed72047090bfed70becba93b29d502067dbc8fbdc"
+    }
+  ],
+  "runs": [],
+  "incomplete_runs": [
+    "chunk-rebuild-20261028-v1"
+  ],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/CHUNK-INDEX-20261028-V1/plan.md",
+    "docs/optimizations/CHUNK-INDEX-20261028-V1/learning.md",
+    "docs/optimizations/CHUNK-INDEX-20261028-V1/rebuild-results.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/chunk-rebuild-20261028-v1/diagnose.py.txt": "871fafae0e011234d0c6ce717b1fd7d56398bda6fc3504765a204f4b979a0a12",
+    "artifacts/performance/chunk-rebuild-20261028-v1/final-result.json": "b4140782c49c8a0f984a780f5b3842658d71de1cc990a1469fd0a33a5a1bed44",
+    "artifacts/performance/chunk-rebuild-20261028-v1/manifest.json": "ffed77d85ced05da58b69bc3034cdc5b19a9ae03748240a9ca806eb1aa070bdf",
+    "artifacts/performance/chunk-rebuild-20261028-v1/probe-2.log": "71db6435fe6e1e677ba396c223acb260111b4927457c97053dd0667e77a910a4",
+    "artifacts/performance/chunk-rebuild-20261028-v1/probe-2.py.txt": "1d269fcf0c8c10b2876ad007135f181233bfc31b33a46ab04fb7d5b99dc4f5da",
+    "artifacts/performance/chunk-rebuild-20261028-v1/probe.json": "531056ecf77c30abfbbb9056fea4401a1bdb5e289843ff68ef10069bbbc43b91",
+    "artifacts/performance/chunk-rebuild-20261028-v1/probe.log": "f076667101ebc45bb78e8bb97ff88c8343a79365de5d4b818cf6ec09af91d587",
+    "artifacts/performance/chunk-rebuild-20261028-v1/probe.py.txt": "49866b6f99311b116cef1f8bafe52f6c8c970bea7f1dd7790908d76dbc364409",
+    "artifacts/performance/chunk-rebuild-20261028-v1/rebuild.py.txt": "166a165b95465d6fe73c35c388ae7680719d54c8166c1c775b2f0d2681843521",
+    "artifacts/performance/chunk-rebuild-20261028-v1/result.json": "0199a37d0e3ab01c635d22551ab67a83eb2a8a8d0056136557886030b5ef63c5",
+    "artifacts/performance/chunk-rebuild-20261028-v1/resume-2.log": "6289f28c41b92e61317c1367d429acb4e129cd14117ab585e0595084e7570d26",
+    "artifacts/performance/chunk-rebuild-20261028-v1/resume-2.py.txt": "2314077d2b32ef8ef0025133923dacc393fe2190e8b9662a056983c6baaee118",
+    "artifacts/performance/chunk-rebuild-20261028-v1/resume.log": "55d27db2cf15f0ad7bbc0cc3e1121089200c2c935b06f4d86bc1f128e5e7af6e",
+    "artifacts/performance/chunk-rebuild-20261028-v1/resume.py.txt": "6814c5a032cad95fbbb5cd6c1bdf81402fea58a4af2b8b0654bad135afaf30df",
+    "artifacts/performance/chunk-rebuild-20261028-v1/run.log": "1893999d5464a7d78d54068e88ad2cc2b85a6876db15c1f8328280783e773747",
+    "docs/optimizations/CHUNK-INDEX-20261028-V1/plan.md": "3b08a7fd1e1f6fdd1fc5f8fa33655c92291479b343c6e85582455bc14733eb70",
+    "docs/optimizations/CHUNK-INDEX-20261028-V1/learning.md": "bcdcd6bbc332176da20f2d35b55b454d58cd5ff2b3745b9eb8a92c6f890a8e5d",
+    "docs/optimizations/CHUNK-INDEX-20261028-V1/rebuild-results.md": "f3e3c5183e5ea9f6a1faca3a66e8fb0c589e633800861cf70a3e4e7b01f6425c"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/CHUNK-REBUILD-20261028-V1.zip",
+    "sha256": "53746341e101eee33b2ea6c0e633ce4ad5db52fc8b0c2c2636282e7cbffa999a"
+  }
+}

@@ -19,17 +19,38 @@ jobs:
       PYTHONPATH: ${{ github.workspace }};${{ github.workspace }}\agent;${{ github.workspace }}\toolset;${{ github.workspace }}\data-pipeline;${{ github.workspace }}\data-persistence
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Test Java backend
+        working-directory: backend
+        run: mvn -B -ntp package
       - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           cache: pip
+          cache-dependency-path: agent/requirements.txt
       - name: Install Python dependencies
-        run: python -m pip install -r requirements.txt
+        run: python -m pip install -r agent/requirements.txt
       - name: Test Agent
         working-directory: agent
         run: python -m pytest
+      - name: Test model simulator
+        run: python -m pytest infrastructure/model_simulator/tests -q -o cache_dir=.cache/simulator/cache --basetemp=.cache/simulator/tmp
+      - name: Install pinned JMeter (official SHA-512 verified)
+        run: python scripts/performance/jmeter/install.py
+      - name: Test JMeter result gates
+        run: python -m pytest scripts/performance/jmeter/tests -q -o cache_dir=.cache/jmeter-tests/cache --basetemp=.cache/jmeter-tests/tmp
+      - name: JMeter closed workload HTTP smoke (controlled retrieval fixture)
+        run: python scripts/performance/smoke.py --engine jmeter
+      - name: JMeter open arrival HTTP smoke (controlled retrieval fixture)
+        run: python scripts/performance/smoke.py --engine jmeter-arrival
+      - name: JMeter empty-context rejection smoke
+        run: python scripts/performance/smoke.py --engine jmeter --empty-context
       - name: Test retrieval, parsing and storage
-        run: python -m pytest toolset/tests data-pipeline/tests data-persistence/tests -q
+        run: python -m pytest -c agent/pytest-packages.ini -q
       - uses: pnpm/action-setup@v6
         with:
           version: 10
@@ -47,8 +68,6 @@ jobs:
       - name: Typecheck Web
         working-directory: frontend
         run: pnpm exec vue-tsc -p tsconfig.app.json --noEmit
-      - name: Build Web with a disposable database
+      - name: Build static Web
         working-directory: frontend
-        run: |
-          $env:TURSO_DATABASE_URL = 'file:' + (Join-Path $env:RUNNER_TEMP 'javaqa-build.db').Replace('\','/')
-          pnpm build
+        run: pnpm build

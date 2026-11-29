@@ -1,0 +1,38 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "REDIS-FOUNDATION-20261026-CANCELLED",
+  "label": "用户纠正为默认单机，撤回多实例方向",
+  "kind": "diagnostic",
+  "outcome": "cancelled-by-user",
+  "access_policy": "confluence_space_local",
+  "change": "撤回临时Redis会话依赖；更新当前路线图与仓库约束为单机单Java；保留原方案和终止记录",
+  "notes": "无运行时改动、无新增压测或功能验收；运行源码SHA与JAVA-ADMISSION-20261026-FINAL完全一致；三次Maven依赖检查及其失败原因保留；原历史分数不变；归档须备份迁移",
+  "previous_id": "JAVA-ADMISSION-20261026-FINAL",
+  "recorded_at_utc": "2026-10-26T13:16:19.090596+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/redis-foundation-20261026-v1-cancelled",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/REDIS-FOUNDATION-20261026-V1/plan.md",
+    "docs/optimizations/REDIS-FOUNDATION-20261026-V1/learning.md",
+    "docs/optimizations/REDIS-FOUNDATION-20261026-V1/results.md",
+    "docs/java-backend-roadmap.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/redis-foundation-20261026-v1-cancelled/scope-adjustment.json": "d23dc07f53e2330e404aa79d4c5d7e65e40229c1be531aaa38e55c3ea6191b37",
+    "artifacts/performance/redis-foundation-20261026-v1-cancelled/source-and-current-instructions.zip": "373ac9127600f59e5bda52d72e3348f4ca9c35cc69855ab1b1d5d1e41a462850",
+    "docs/optimizations/REDIS-FOUNDATION-20261026-V1/plan.md": "092c60e432b0de5f371db5360b1c14b4bc6eee0beadafb8661aaa03972f2df96",
+    "docs/optimizations/REDIS-FOUNDATION-20261026-V1/learning.md": "bbb554d3184dfdce0e4852c9dabc82e49b62591bc7d6de18500873e1c3495322",
+    "docs/optimizations/REDIS-FOUNDATION-20261026-V1/results.md": "60cc8f70cc458f711e530a82215e04b780d458724d252a8117f03f3f1189c5ea",
+    "docs/java-backend-roadmap.md": "51589534d2bc5a0b3b1c049f473a615e803513a7e6be84f9023a576f988ac6d1"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/REDIS-FOUNDATION-20261026-CANCELLED.zip",
+    "sha256": "0c3a501f4ce5c010446303c5fdb996956dd23b815eb29c9a6ed5c365f79afb43"
+  }
+}

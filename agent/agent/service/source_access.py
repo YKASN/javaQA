@@ -6,6 +6,8 @@ silently fall back to snapshot permissions when an upstream check fails.
 """
 
 from __future__ import annotations
+from contextvars import copy_context
+from runtime_support.performance import observe, span, count
 
 import json
 import os
@@ -46,19 +48,19 @@ class SourceAccessProvider:
 
         self.documents_dir = Path(documents_dir or settings.RESEARCH_DOCUMENTS_DIR).resolve()
         self.mode = mode or os.getenv("SOURCE_ACCESS_MODE", "native")
-        if self.mode not in {"native", "approved_snapshot"}:
+        if self.mode not in {"native", "approved_snapshot", "confluence_space_local"}:
             raise SourceAccessError("source_access_mode_invalid")
         # The exporter credential file is a local secret, never an output or an
         # automatic grant to application users. Explicit env values take priority.
         credentials: dict[str, Any] = {}
         configured_file = os.getenv("CONFLUENCE_AUTH_ENV_FILE")
-        if configured_file:
+        if configured_file and self.mode == "native":
             credential_path = Path(configured_file)
             if not credential_path.is_file():
                 raise SourceAccessError("source_credentials_unavailable")
             credentials = dict(dotenv_values(credential_path))
         try:
-            self.account_bindings = account_bindings if account_bindings is not None else json.loads(
+            self.account_bindings = {} if self.mode == 'confluence_space_local' else account_bindings if account_bindings is not None else json.loads(
                 os.getenv("CONFLUENCE_ACCOUNT_BINDINGS") or credentials.get("CONFLUENCE_ACCOUNT_BINDINGS") or "{}"
             )
             if not isinstance(self.account_bindings, dict):
@@ -78,13 +80,20 @@ class SourceAccessProvider:
     def list_document_ids(self) -> list[str]:
         if self.document_ids_loader is not None:
             return self.document_ids_loader()
+        if self.mode == 'confluence_space_local':
+            from backend_data.client import request, actor
+            return [row['doc_id'] for row in request('GET','/internal/python/data/catalog',params={'user_id':actor()})['documents']]
         from toolset.tool_layer.document_tools import DocumentRepository
 
         return [str(item["doc_id"]) for item in DocumentRepository(self.documents_dir).list() if item.get("doc_id")]
 
+    @observe('source.load')
     def _load(self, doc_id: str) -> dict | None:
         if self.document_loader is not None:
             return self.document_loader(doc_id)
+        if self.mode == 'confluence_space_local':
+            from backend_data.documents import load_document
+            return load_document(doc_id)
         from toolset.tool_layer.document_tools import DocumentRepository
 
         try:
@@ -103,10 +112,33 @@ class SourceAccessProvider:
         status = document.get("sync_status") or metadata.get("sync_status")
         return status not in {"not_visible", "quarantined", "deleted", "deleted_confirmed", "updating", "partial"}
 
+    @observe('space.local_sources')
+    def filter_local_allowed(self, user_id, doc_ids, sources):
+        from runtime_support.source_catalog import confluence_snapshot
+        if not user_id or not isinstance(sources, dict) or set(sources) != set(doc_ids):
+            raise SourceAccessError('source_mapping_unavailable')
+        allowed = []
+        for doc_id in dict.fromkeys(doc_ids):
+            document = self._load(doc_id)
+            if not document or not self._active(document):
+                continue
+            try:
+                actual = confluence_snapshot(document)
+            except (ValueError, KeyError, TypeError):
+                raise SourceAccessError('source_mapping_unavailable') from None
+            expected = sources[doc_id]
+            if not isinstance(expected, dict) or any(actual[k] != expected.get(k) for k in ('site', 'space_id', 'source_version', 'content_hash')):
+                raise SourceAccessError('document_version_changed', 409)
+            allowed.append(doc_id)
+        count('space.local_documents', len(allowed))
+        return allowed
+
+    @observe('native.batch')
     def filter_allowed(self, user_id: str, doc_ids: list[str]) -> list[str]:
         if not user_id:
             raise SourceAccessError("source_identity_required", 401)
         candidates = list(dict.fromkeys(doc_ids))
+        count("native.batch_documents", len(candidates))
         def check(doc_id: str) -> bool:
             document = self._load(doc_id)
             if document is None or str(document.get("doc_id")) != doc_id or not self._active(document):
@@ -127,9 +159,18 @@ class SourceAccessProvider:
         # positive result survives the boundary or substitutes for a later read.
         from concurrent.futures import ThreadPoolExecutor
         with ThreadPoolExecutor(max_workers=min(16, max(1, len(candidates)))) as pool:
-            decisions = list(pool.map(check, candidates))
+            contexts = [(copy_context(), doc_id) for doc_id in candidates]
+            decisions = list(pool.map(lambda item: item[0].run(check, item[1]), contexts))
         return [doc_id for doc_id, granted in zip(candidates, decisions) if granted]
 
+    @observe('native.http')
+    def _permission_request(self, *args, **kwargs):
+        count('native.http_attempts')
+        response = self.transport.post(*args, **kwargs)
+        count('native.http_status.' + str(int(response.status_code)))
+        return response
+
+    @observe('native.document')
     def _check_confluence(self, user_id: str, document: dict, parsed: Any) -> bool:
         binding = self.account_bindings.get(user_id)
         if not binding:
@@ -168,7 +209,7 @@ class SourceAccessProvider:
         try:
             for attempt in range(2):
                 try:
-                    response = self.transport.post(
+                    response = self._permission_request(
                         endpoint,
                         auth=(self.email, self.token),
                         headers={"Accept": "application/json", "Content-Type": "application/json"},
@@ -179,10 +220,12 @@ class SourceAccessProvider:
                 except (requests.ConnectionError, requests.Timeout):
                     if attempt:
                         raise
-                    time.sleep(0.25)
+                    with span("native.retry_backoff"):
+                        time.sleep(0.25)
                     continue
                 if response.status_code in {502, 503, 504} and not attempt:
-                    time.sleep(0.25)
+                    with span("native.retry_backoff"):
+                        time.sleep(0.25)
                     continue
                 break
             if response.status_code == 404:

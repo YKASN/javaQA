@@ -1,0 +1,103 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "SQL-OBSERVATION-20261026-FINAL",
+  "label": "单机JDBC分段观测及真实企业窗口诊断",
+  "kind": "diagnostic",
+  "outcome": "passed",
+  "access_policy": "confluence_space_local",
+  "change": "默认关闭的DataSource/Statement代理、连接获取占用SQL与事务固定类别直方图，保留Hikari unwrap及异常事务语义",
+  "notes": "Java34/Agent463+1skip/frontend79+types+build/tool38通过；51458连接获取均值0.00273ms，SQL零失败。诊断无独立压测请求数，实际810请求归企业V2；源码d8eab82c489f1b1810f0da51f1fc9ef84181bf00db19990c5f4cf620b1450187。无A/B埋点开销或提速结论；私有数据不导出；archives迁移须备份并校验。",
+  "previous_id": "REDIS-FOUNDATION-20261026-CANCELLED",
+  "recorded_at_utc": "2026-10-26T14:13:34.819671+00:00",
+  "first_recorded_run_at_utc": "2026-10-26T13:28:25.898874+00:00",
+  "artifact_directory": "artifacts/performance/sql-observation-20261026-v1",
+  "source_revisions": [
+    {
+      "commit": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "dirty": true,
+      "source_sha256": "d8eab82c489f1b1810f0da51f1fc9ef84181bf00db19990c5f4cf620b1450187"
+    }
+  ],
+  "runs": [
+    {
+      "name": "sql-observation-20261026-v1",
+      "selected": true,
+      "workload": {
+        "kind": "SQL diagnostic facility regression and real enterprise windows",
+        "sql_observation": true,
+        "formal_performance_requests_in_this_record": 0,
+        "real_workload_record": "ENTERPRISE-SINGLE-20261026-V2-FINAL"
+      },
+      "source_sha256": "d8eab82c489f1b1810f0da51f1fc9ef84181bf00db19990c5f4cf620b1450187",
+      "questions_sha256": null,
+      "comparability": null,
+      "requests": 0,
+      "successes": 0,
+      "p95_ms": null,
+      "successful_rps": null,
+      "gate_failures": []
+    }
+  ],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/SQL-OBSERVATION-20261026-V1/plan.md",
+    "docs/optimizations/SQL-OBSERVATION-20261026-V1/learning.md",
+    "docs/optimizations/SQL-OBSERVATION-20261026-V1/scope-update.md",
+    "docs/optimizations/SQL-OBSERVATION-20261026-V1/implementation-walkthrough.md",
+    "docs/optimizations/SQL-OBSERVATION-20261026-V1/results.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/sql-observation-20261026-v1/agent-regression.log": "4cf9194f625d90e5f018488dd909f92528749570e2a49173e998b65ae95a064f",
+    "artifacts/performance/sql-observation-20261026-v1/environment.json": "040bf91ccc7a97e5ab00993fab99ab356315278615df3f6b10168a21a2a27bbe",
+    "artifacts/performance/sql-observation-20261026-v1/frontend-build.log": "8b8ff1745ae3c9ed1df2c5f0cda05c1fb1c51c4c2555c9a91070fd1603033b47",
+    "artifacts/performance/sql-observation-20261026-v1/frontend-test.log": "4fa31a503c71a970f489afd6ff84da898fcb21d84bb10fabcbfd4aeb077155f3",
+    "artifacts/performance/sql-observation-20261026-v1/frontend-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/performance/sql-observation-20261026-v1/java-test-reports.zip": "f4e8d68f47a7d694c91ee91204e6289a2986893f55bd8396db648a530d7a538f",
+    "artifacts/performance/sql-observation-20261026-v1/manifest.json": "2e6407530b6c609cb46d08b5fd099a3c8d4591ad03e9ecedfd09ba5f74cf7265",
+    "artifacts/performance/sql-observation-20261026-v1/maven-package-final.log": "5969f70fe265c324e25c250b434217d9378e5be400cc7276d82c0853cfb954ac",
+    "artifacts/performance/sql-observation-20261026-v1/maven-test-attempt1.log": "2e68cd2413c9dbae5fe3ef4699676f35f062783acf19ad8450a1ac0c82022713",
+    "artifacts/performance/sql-observation-20261026-v1/real-input-postcheck.json": "b8ac653e4322516797901b99c656436c6abadcfe5829916237e2750ac1c10669",
+    "artifacts/performance/sql-observation-20261026-v1/regression-summary.json": "13a774fc8c0f538c11f1cd7190242a595e8068873370b2d85584d27ab44fbf59",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r1-balanced-java-before.json": "7bfdae75cf512f8fd31ed721d12bdc7893015698e30b602bcde0f53a8dee9e48",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r1-balanced-java-final.json": "9b9ee184c43a51d4d7ff7fc52266dfe2f62336795dcd3293f5014228fa9db9af",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r1-hotspot-java-before.json": "5ebca5c25492d20fa080d83ee0fe599b884b875bbdc8872bbc38dd52d1a44a12",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r1-hotspot-java-final.json": "f4bfbc1a8d49a515bd680f8eec9a914a6b59768742e3b991def4051a05872899",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r1-recovery-balanced-java-before.json": "24d7f4e9a14ff3e1c4bc2c6fa2bdef9ac839dbf942b432fd7cf3c6e623189cdb",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r1-recovery-balanced-java-final.json": "27b0800333632c9307b2d8fadd689acb3e53cea5f064fa2f9a0dfab738cc7d2f",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r1-recovery-hotspot-java-before.json": "6fc52ccb3a194ad3241551d44a28d7ee6f40ad426e041a2f89aab32da83505e7",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r1-recovery-hotspot-java-final.json": "d25652f964a0e2bf273ee20ab0eb2f57f693720722016fef38b22febf9e797d8",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r2-balanced-java-before.json": "73c3f59a7b3e5efd01f4598fd4c47eeebac1ca39e2f346d508dab04cabcfcef6",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r2-balanced-java-final.json": "413e4f7552131341976045d732b824d5c39d35658de778383c5e52ff9986a228",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r2-hotspot-java-before.json": "18a2c3dc252a4711b9dd506340dac2f302a9442d57b1732ad7f068bdde8008c8",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r2-hotspot-java-final.json": "840c660c49664949e1f21cb5ca11ddb9e518412da97c922785579a94a0fbb9e1",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r2-recovery-balanced-java-before.json": "879e5104d2f991077c8f7e9c7607726567c335a7d1f33d77940d6cefa6582b16",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r2-recovery-balanced-java-final.json": "5e8a33f1636bcbe1d08f7bd6e2cf2a2ed4bf2b55238d6bcde1f7d5b1bcb91b06",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r2-recovery-hotspot-java-before.json": "50eed9e247e8227833cc45f3c0980dc38255962320fafc64ada3e8c23a4dedf3",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r2-recovery-hotspot-java-final.json": "b483d70e65902a010aa4b9d29823625d05050655ea5fe77be8c5ad914e5e9da0",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r3-balanced-java-before.json": "a1e307bc0823d1b9e2a40a21458251900ce8b8848b8d3e19527e8532b7232965",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r3-balanced-java-final.json": "0df6f02703d5a32a41b68feaf02d1236b0b36c49d387bcd50f090f9246d7a3e3",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r3-hotspot-java-before.json": "987144e94cf2d3d1320008fc687a39cde60ed3fdf2bbec5a9e643cc3704b8d3d",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r3-hotspot-java-final.json": "3f98bb81e44dd2eb04a7c02408570c690ac78395f3704f15781d4b3a1819454d",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r3-recovery-balanced-java-before.json": "094ae6b97b98d8b69048a861477f810c52709c7cd1860b8e6c73803ab15ac5f9",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r3-recovery-balanced-java-final.json": "39d4bf817c6ad12b7d3dd51b8da436ae0e72b096e7845a6cff27cfec40425e49",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r3-recovery-hotspot-java-before.json": "f452cb1bcf5b32d3f5b0dd59060ab52c8129b1f650a49e0c64a652a7a2b6b161",
+    "artifacts/performance/sql-observation-20261026-v1/runtime-snapshots/r3-recovery-hotspot-java-final.json": "4a46b09f5b0413f701aa107ee70a6c57d1e34f443efd1862b72d4068e2bc214f",
+    "artifacts/performance/sql-observation-20261026-v1/source-under-test.zip": "5ea9a66fb5b7eb47fceb67fd9ae6e587bd325359b38a9533741f211524ab1aa3",
+    "artifacts/performance/sql-observation-20261026-v1/sql-window-analysis.json": "1c3f43367ab84c41be2f0711d1bf6899cc57db27a95ac6834c7b491e9fe975f5",
+    "artifacts/performance/sql-observation-20261026-v1/summary.json": "287a6292eaf243902a74781bbbd2485a551c13535f78a4e8ab8e16d45b7309cb",
+    "artifacts/performance/sql-observation-20261026-v1/tool-tests-attempt1.log": "aba9d59cc970853d45018fb6361f0121dc158596fa854ba0d0e8fd8eab218c26",
+    "artifacts/performance/sql-observation-20261026-v1/tool-tests-final.log": "7cf0579d9ed124aa4c875ef7ad3757a7187cca6b967a4e5000bf9fd4d9586f72",
+    "docs/optimizations/SQL-OBSERVATION-20261026-V1/plan.md": "8557f1f79661c08eaf2ebf00551d97869e2f76104e0524803b6a3b36b3f89b49",
+    "docs/optimizations/SQL-OBSERVATION-20261026-V1/learning.md": "33dda64525f69c0210a5d74f75587570bb47c953dfab75ecf195e4c0ce9927c4",
+    "docs/optimizations/SQL-OBSERVATION-20261026-V1/scope-update.md": "870f46be25069e271a2347d7764013920a48ae44d1551704c8c9af29b2fb31f8",
+    "docs/optimizations/SQL-OBSERVATION-20261026-V1/implementation-walkthrough.md": "127f2f27ea6006beb926c74a66b0e089c60f71e09793a69c75b24a33e1db8f37",
+    "docs/optimizations/SQL-OBSERVATION-20261026-V1/results.md": "4febfc0c40981e672d74815770ad1b1e4df312b4b00fbc7b65b17766cdaa8afb"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/SQL-OBSERVATION-20261026-FINAL.zip",
+    "sha256": "e1745690ae783d5a5417bfc7f160de406266f56a70f91b6d636716505871217d"
+  }
+}

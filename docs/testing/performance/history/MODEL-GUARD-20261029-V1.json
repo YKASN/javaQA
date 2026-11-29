@@ -1,0 +1,63 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "MODEL-GUARD-20261029-V1",
+  "label": "模型限流与配额保护及Redis持久化：规划未实施",
+  "kind": "optimization-plan",
+  "outcome": "planned-not-executed",
+  "access_policy": "confluence_space_local",
+  "change": "规划Redis ZSet与Lua多级限流、逐attempt Token/RPM预扣结算、隔离取消与Resilience4j；同版纳入AOF/RDB/数据卷/备份恢复和恢复保护。仅新增文档与规划证据。",
+  "notes": "PLANNED/UNIMPLEMENTED/UNVERIFIED。0请求、0真实生成、未编译/测试/部署。manifest只记录静态规划输入，incomplete_runs不代表运行失败。静态文档检查通过；既有16QPS准备链路短测不可作完整生成基线。工作区原有大量改动保留，未提交或推送。源码快照不含环境/凭证/数据库/权重。迁移需复制本地archives并校验SHA-256。",
+  "previous_id": "EMBED-PARALLEL-20261028-V1",
+  "recorded_at_utc": "2026-10-29T02:58:34.059526+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/MODEL-GUARD-20261029-V1",
+  "source_revisions": [
+    {
+      "git_head": "3aeb86fd2d0e9d9e81c3b6361621eea2f172b411",
+      "git_dirty": true,
+      "git_status_sha256": "97a0bb5e668bd37acc582f9347f6c01e16e54f61ea1316e5a1deda33d0dfbc99",
+      "source_sha256": "1d80e5a21cd620ff091d42fdb968e9b6c4d7eee16274497bbf1518114e545a7d",
+      "files": {
+        "AGENTS.md": "f52d552983ff2671a25366cd43ee53ee4d89d82d6954bb9611ac2f3aae6b2820",
+        "backend/pom.xml": "bf6511516458c6d8eaaccc89dca6d01722ff73500210bf8d849a3569b9723d91",
+        "backend/src/main/resources/application.yml": "e1e5184aa441d73845606a93012af54e011aa5a41f74f0b5b4bfcad3da4e49e0",
+        "backend/src/main/java/com/javaqa/backend/ModelAdmission.java": "09ef6c8083cb66fb9251225f858eea74531f0ede8a4177e5c696574539be0a41",
+        "backend/src/main/java/com/javaqa/backend/AnswerOrchestrator.java": "b84d7d1ef06b4e9ff345e616b01f40ec37a0548e25c76633bdcd304cc0c461c3",
+        "backend/src/main/java/com/javaqa/backend/PythonClient.java": "9028b8be4432f372d8ab41e693fe15525abe21cbf10e9a5b181447063e1624cb",
+        "backend/src/main/java/com/javaqa/backend/ChatService.java": "917a01f5eac1bcfa5a382f3b3de1b6284c89775094d125e99e8c609b53132825",
+        "backend/src/main/java/com/javaqa/backend/ExecutionRegistry.java": "150a8cfacfeda425944013eccbc4d9fdddf9ca559e6ac0812b54a0519be73d45",
+        "backend/src/main/java/com/javaqa/backend/PerformanceOrchestrator.java": "5982e5bd75c4920f2adf1dd53e8e152c0252ba97326df3c11c50e9c3169c6856",
+        "agent/agent/llm/llm_client.py": "1a12f7cab5286bff95d396bd42dc0d597ba3f2165ae5fa0187a99ad34cf64718",
+        "agent/agent/llm/transport.py": "2277d7a527a0e13878b924253bdbee7ddda8f5d7c2d549154afdc52c71555638",
+        "deploy/compose/redis.yml": "c36f6545a8f1ee236efaf5c6d377dce12dca83bb555353a73d6b156a953fa5d0",
+        "scripts/performance/jmeter/run.py": "a51e8b13af47bd0060bda1b7d41da552ff0ad8ad1cb47e1473e97d159f25c2fc",
+        "docs/testing/performance/evaluation-recording.md": "5cc36c91bd4fce324ff4841d71237edd6ee8ebf11284cf828ed3a5ff26fa8358",
+        "docs/optimizations/EMBED-PARALLEL-20261028-V1/results.md": "51a35c733c5bbfbb5fb06962cad4fb1f8b73897b75b622479566050ff0efd212"
+      },
+      "snapshot": "source-planning.zip"
+    }
+  ],
+  "runs": [],
+  "incomplete_runs": [
+    "MODEL-GUARD-20261029-V1"
+  ],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/MODEL-GUARD-20261029-V1/plan.md",
+    "docs/optimizations/MODEL-GUARD-20261029-V1/learning.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/MODEL-GUARD-20261029-V1/document-checks.json": "331ba23c36b66c277ca7cf8883449b4e73c77cca3010799768f00b9eb510a8c6",
+    "artifacts/performance/MODEL-GUARD-20261029-V1/manifest.json": "ba954e56f0f5ddb525499c5b0422ad001883eff4f663160ba613e55fc102321e",
+    "artifacts/performance/MODEL-GUARD-20261029-V1/planning.json": "a829d302feb00460087d47b65d2ed6ede22851324b9e8c4d0a650487f8f35b73",
+    "artifacts/performance/MODEL-GUARD-20261029-V1/source-planning.zip": "80cf6d10ca79801e50343082d5705f7ac7b0d5acc20f50d4af9e960e33536c7e",
+    "docs/optimizations/MODEL-GUARD-20261029-V1/plan.md": "b31f048760c3bf3dfc724d71fdcabf8344df2aaa29bb156dae9e402f1bbc4fea",
+    "docs/optimizations/MODEL-GUARD-20261029-V1/learning.md": "bddfc83d46ab18461df6ff28c6e2395e0909c3ff6b3b49f2ab7694651f470161"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/MODEL-GUARD-20261029-V1.zip",
+    "sha256": "a424e6e4fa0e9793c25962265ecbe17b77b958cc7aaacbdb0b987a11fa7475d9"
+  }
+}

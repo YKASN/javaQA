@@ -1,0 +1,33 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "GPU-EMBED-MIXED-PROBE-20261028-V1",
+  "label": "同GPU编码与重排混合计算线程短诊断",
+  "kind": "offline-gpu-compute-diagnostic",
+  "outcome": "completed-not-api-capacity",
+  "access_policy": "authorized-development-corpus",
+  "change": "Torch8/4/2/1,32query encodings plus8 reranker calls20pairs; no generation",
+  "notes": "Input candidate excerpts are not actual per-query retrieval outputs; no extrapolated API QPS.",
+  "previous_id": "GPU-EMBED-QUEUE-20261028-TRIAL1",
+  "recorded_at_utc": "2026-10-28T13:01:25.220492+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/gpu-embed-mixed-probe-20261028-v1",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/GPU-EMBED-QUEUE-20261028-V1/trial-2-plan.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/gpu-embed-mixed-probe-20261028-v1/probe.log": "74662c259dbbda6b982d5638f7386bd62704da79f77b10b05d6a2efd757645f3",
+    "artifacts/performance/gpu-embed-mixed-probe-20261028-v1/probe.py.txt": "8fca9f732f7b5b2e0e190ef26d2bd86d846e58f8a42707749fa693855b81b268",
+    "artifacts/performance/gpu-embed-mixed-probe-20261028-v1/results.json": "9d2b6ee0638a395b9a1d17b1b68d8a2cfc029a921ae27747406a64fa46bba87a",
+    "docs/optimizations/GPU-EMBED-QUEUE-20261028-V1/trial-2-plan.md": "3423c2222c8f24c350e857d78fa5e4f87bcfc067c5a0909a0f22fff8d918e849"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/GPU-EMBED-MIXED-PROBE-20261028-V1.zip",
+    "sha256": "09b7bcddb68b16e9ba184efab87445d20101b777b1d15d8e4aab81d7aa3f235f"
+  }
+}

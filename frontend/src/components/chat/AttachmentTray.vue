@@ -19,6 +19,7 @@ interface TrayAttachment {
   cancelled?: boolean
   file?: File
   pollFailures?: number
+  pollAttempts?: number
 }
 
 const props = withDefaults(defineProps<{
@@ -66,6 +67,7 @@ function controlledMime(file: File): string {
 function statusText(item: TrayAttachment): string {
   const labels: Record<string, string> = {
     uploading: 'Uploading...',
+    queued: 'Waiting to process...',
     scanning: 'Processing...',
     parsing: 'Processing...',
     chunking: 'Processing...',
@@ -167,7 +169,7 @@ async function poll(item: TrayAttachment) {
   }
   notify()
   if (!item.cancelled && !['ready', 'needs_review', 'failed', 'quarantined', 'expired', 'deleted'].includes(item.status)) {
-    polling.set(item.id, setTimeout(() => poll(item), 1500))
+    polling.set(item.id, setTimeout(() => poll(item), Math.min(10000, 1500 * Math.pow(1.3, item.pollAttempts = (item.pollAttempts || 0) + 1))))
   }
 }
 
@@ -220,7 +222,7 @@ function resetAfterSend() {
 
 function hasBlockingAttachments(): boolean {
   return items.value.some(item =>
-    ['uploading', 'scanning', 'parsing', 'chunking', 'embedding', 'indexing'].includes(item.status)
+    ['uploading', 'queued', 'scanning', 'parsing', 'chunking', 'embedding', 'indexing'].includes(item.status)
     || (item.status === 'needs_review' && !item.acceptedReview),
   )
 }

@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from pipeline.confluence.snapshot import complete_confluence_export_pages
+from backend_data.documents import load_document, save_document, iter_documents
 
 
 @dataclass(frozen=True)
@@ -22,7 +23,7 @@ def pending_confluence_retractions(
     """Select only indexed documents omitted by a successful full export."""
     pending: list[Retraction] = []
     for retraction in withdrawn_confluence_documents(documents_dir, export_dir):
-        raw = json.loads(retraction.path.read_text(encoding="utf-8"))
+        raw = load_document(retraction.document_id, publisher=True)
         metadata = raw.get("metadata") or {}
         if raw.get("active_version", True) is not False or metadata.get("rag_retraction_pending"):
             pending.append(retraction)
@@ -45,8 +46,8 @@ def withdrawn_confluence_documents(
             raise ValueError(f"invalid complete attachment manifest: {manifest_path}")
         complete_attachments[space] = set(attachments)
     withdrawn: list[Retraction] = []
-    for path in sorted(Path(documents_dir).glob("*.json")):
-        raw = json.loads(path.read_text(encoding="utf-8"))
+    for raw in iter_documents():
+        path = Path(documents_dir) / (str(raw.get("doc_id", "")) + ".json")
         if not isinstance(raw, dict):
             raise ValueError(f"invalid RAG document projection: {path}")
         metadata = raw.get("metadata") or {}
@@ -75,32 +76,25 @@ def withdrawn_confluence_documents(
 
 def mark_retraction_pending(retraction: Retraction) -> None:
     """Hide the old source before touching slower external indexes."""
-    raw = json.loads(retraction.path.read_text(encoding="utf-8"))
+    raw = load_document(retraction.document_id, publisher=True)
     metadata = dict(raw.get("metadata") or {})
+    from backend_data.client import request
+    request('POST','/internal/python/catalog/deactivate',publisher=True,body={'doc_ids':[retraction.document_id]})
     raw["active_version"] = False
     metadata["rag_retraction_pending"] = True
     metadata["sync_status"] = "quarantined"
     metadata["source_visibility"] = "not_visible"
     metadata["deletion_confirmed"] = False
     raw["metadata"] = metadata
-    _atomic_write(retraction.path, raw)
+    save_document(retraction.document_id, raw)
 
 
 def finish_retraction(retraction: Retraction) -> None:
     """Clear the pending marker after both indexes were updated."""
-    raw = json.loads(retraction.path.read_text(encoding="utf-8"))
+    raw = load_document(retraction.document_id, publisher=True)
     metadata = dict(raw.get("metadata") or {})
     if raw.get("active_version") is not False:
         raise ValueError("cannot finish an active RAG document retraction")
     metadata.pop("rag_retraction_pending", None)
     raw["metadata"] = metadata
-    _atomic_write(retraction.path, raw)
-
-
-def _atomic_write(path: Path, raw: dict) -> None:
-    temporary = path.with_name(f".{path.name}.{os.getpid()}.tmp")
-    try:
-        temporary.write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
-        os.replace(temporary, path)
-    finally:
-        temporary.unlink(missing_ok=True)
+    save_document(retraction.document_id, raw)

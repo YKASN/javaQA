@@ -1,0 +1,34 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "PIPELINE-SCORE-PARITY-20261028-V1",
+  "label": "GPU批量回传与原评分逐项一致",
+  "kind": "real-gpu-correctness",
+  "outcome": "scores-identical-top5-identical-8parallel-calls-passed",
+  "access_policy": "authorized-development-corpus",
+  "change": "CrossEncoder native tensor output and one batch CPU conversion; no generation",
+  "notes": "20 real text pairs, max absolute score delta0; offline compatibility, not API QPS.",
+  "previous_id": "PIPELINE-EMBED-PROBE-20261028-V1",
+  "recorded_at_utc": "2026-10-28T12:10:03.497523+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/pipeline-score-parity-20261028-v1",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/PIPELINE-CAPACITY-20261028-V1/trial-2-plan.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/pipeline-score-parity-20261028-v1/context.json": "1d4d15cdd55e0d6b9793ea84f4d84ec8a32b671f7175dff641cd10d90e3d46ca",
+    "artifacts/performance/pipeline-score-parity-20261028-v1/probe.log": "a44719f6356c31c88c55daa0f414b60f1e6e211255dea4fb0e927ae0101306be",
+    "artifacts/performance/pipeline-score-parity-20261028-v1/probe.py.txt": "2cb6d168cd3547794befec2d603dc2fc9053713972fbfa291236651caff8e74b",
+    "artifacts/performance/pipeline-score-parity-20261028-v1/results.json": "1333f54d387d0c208c9c5a7c7187bbd11b36ee407e6eaa55f3879e86ad0a4091",
+    "docs/optimizations/PIPELINE-CAPACITY-20261028-V1/trial-2-plan.md": "38d007dfa77bdfbece467a4c1a8ab671c20abeffe8664056ce2f78d272f0c4a7"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/PIPELINE-SCORE-PARITY-20261028-V1.zip",
+    "sha256": "0ad43fa532f58572710392e795d59e728835672ba61a143342e9c8e588a939c2"
+  }
+}

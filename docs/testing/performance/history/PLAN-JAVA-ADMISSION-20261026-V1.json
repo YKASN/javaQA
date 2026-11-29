@@ -1,0 +1,37 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "PLAN-JAVA-ADMISSION-20261026-V1",
+  "label": "E1 Java bounded model admission: frozen comparison plan",
+  "kind": "optimization-plan",
+  "outcome": "planned",
+  "access_policy": "confluence_space_local",
+  "change": "Instance-local bounded FIFO model admission, shared Chat/performance budget, resource/RPC observations and explicit overload gates",
+  "notes": "Real 85-doc/771-vector workload required. Java29 and tooling36 passed; initial misplaced unit assertion retained. Default off. Formal performance effects and adoption not yet known.",
+  "previous_id": "ENTERPRISE-REAL-20261026-FINAL",
+  "recorded_at_utc": "2026-10-26T11:37:07.782706+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/java-admission-20261026-v1/preparation",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/JAVA-ADMISSION-20261026-V1/plan.md",
+    "docs/optimizations/JAVA-ADMISSION-20261026-V1/learning.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/java-admission-20261026-v1/preparation/preparation.json": "8c7153a0934aa7e3bdf3f2f4d719f44e50f66bd1ab1ac57be1a362a0f0c121bd",
+    "artifacts/performance/java-admission-20261026-v1/preparation/regressions/maven-package-final.log": "77f7e8b353092ca60232063927cdc96ffb9d3feb2129372a2738a9c3564c44e2",
+    "artifacts/performance/java-admission-20261026-v1/preparation/regressions/maven-package.log": "4a6b251de050873fdd3206403699347ecfc9e94498fb82bfdfb00142a6ca6811",
+    "artifacts/performance/java-admission-20261026-v1/preparation/regressions/tooling-final.log": "d86a33d06887001cf1e8ae27fa55be71bf5b762fc63b8ec1c9bd780536595b7f",
+    "artifacts/performance/java-admission-20261026-v1/preparation/regressions/tooling.log": "57392d79b29d45cc74a8e17b114600afac4326dc44eb1c907b9caaa3101fdd73",
+    "docs/optimizations/JAVA-ADMISSION-20261026-V1/plan.md": "d1aa31a05b776150da70baa2a55e3b74a2a5a823a5bc7b21629d875ee925ebc7",
+    "docs/optimizations/JAVA-ADMISSION-20261026-V1/learning.md": "65315fc88570cac1aab24c867d6b6f383e7949e07a467f64a2d96ab28bbc05b7"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/PLAN-JAVA-ADMISSION-20261026-V1.zip",
+    "sha256": "2777bb8c92067bb134cabe559e25a5b8418e805444d6dca40511429a53a8b1c4"
+  }
+}

@@ -1,0 +1,23 @@
+name: javaqa-persistence-v1
+services:
+  mysql:
+    image: mysql:8.4.7
+    ports:
+      - "127.0.0.1:${JAVAQA_MYSQL_PORT:-13306}:3306"
+    environment:
+      MYSQL_DATABASE: javaqa
+      MYSQL_USER: javaqa
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set an isolated development database password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set an independent root password}
+    command: ["--max-allowed-packet=134217728", "--character-set-server=utf8mb4", "--collation-server=utf8mb4_bin"]
+    volumes:
+      - javaqa_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    mem_limit: 1g
+    cpus: 2
+volumes:
+  javaqa_mysql_data:

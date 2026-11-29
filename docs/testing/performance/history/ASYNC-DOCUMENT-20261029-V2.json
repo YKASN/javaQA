@@ -1,0 +1,39 @@
+{
+  "schema": "javaqa-evaluation-history-v1",
+  "evaluation_id": "ASYNC-DOCUMENT-20261029-V2",
+  "label": "异步文档实施改为先迁Java持久层",
+  "kind": "implementation-reprioritized",
+  "outcome": "document-mq-incomplete",
+  "access_policy": "confluence_space_local",
+  "change": "开始MyBatis适配后，按用户指令优先整体持久层迁移；文档附件MQ流程尚未完成",
+  "notes": "保留59项改动前组件基线和适配失败重试；尝试时未独立冻结完整源码；无容量基线或性能收益结论",
+  "previous_id": "ASYNC-DOCUMENT-20261029-V1",
+  "recorded_at_utc": "2026-10-29T04:22:48.408072+00:00",
+  "first_recorded_run_at_utc": null,
+  "artifact_directory": "artifacts/performance/ASYNC-DOCUMENT-20261029-V2",
+  "source_revisions": [],
+  "runs": [],
+  "incomplete_runs": [],
+  "exclusions": [],
+  "accepted_requests": 0,
+  "accepted_successes": 0,
+  "reports": [
+    "docs/optimizations/ASYNC-DOCUMENT-20261029-V2/plan.md",
+    "docs/optimizations/ASYNC-DOCUMENT-20261029-V2/learning.md",
+    "docs/optimizations/ASYNC-DOCUMENT-20261029-V2/results.md"
+  ],
+  "file_hashes": {
+    "artifacts/performance/ASYNC-DOCUMENT-20261029-V2/milvus-dependencies.log": "c8f2ef73b9cf2d818fdea1c23f40fb6805150f7323d568dac8b5c4c2ccab5ee3",
+    "artifacts/performance/ASYNC-DOCUMENT-20261029-V2/mybatis-backend.log": "b25287b0b82164da829023151319d120ba7ed625d05331c815b1745e0b942b2d",
+    "artifacts/performance/ASYNC-DOCUMENT-20261029-V2/persistence-backend-clean.log": "83f362e0eea231d269902b1ad66a7af4148205d9c126dfab9e0f5ad605418d4c",
+    "artifacts/performance/ASYNC-DOCUMENT-20261029-V2/persistence-backend-initial.log": "0b2d04175326987d5671c4fb1064e9cd5e572b67022da0f6290e4ed5cf46f146",
+    "artifacts/performance/ASYNC-DOCUMENT-20261029-V2/prechange-backend.log": "5e8992ef310e42d1ec58b6b6902b581ba001e21e79a13aa6aee33c81363b996b",
+    "docs/optimizations/ASYNC-DOCUMENT-20261029-V2/plan.md": "64bc9ec2a2448317db060949bbe5cc4f4a87604a00f1f52635cc104b6992bbe2",
+    "docs/optimizations/ASYNC-DOCUMENT-20261029-V2/learning.md": "107fd560c05d90fafa1032f20e79a9f1dc26446e59701ea7373b06277a437862",
+    "docs/optimizations/ASYNC-DOCUMENT-20261029-V2/results.md": "6ad63c3cab10a87ada05700d63200c9380fc7367a202a1404aa2057fe0a754bd"
+  },
+  "archive": {
+    "path": "artifacts/performance/archives/ASYNC-DOCUMENT-20261029-V2.zip",
+    "sha256": "f052649aedc67e0b5867bfe260c6bac52c456bba2b1458218e647e4a4b259eff"
+  }
+}

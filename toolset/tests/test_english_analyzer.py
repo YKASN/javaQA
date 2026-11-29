@@ -27,7 +27,7 @@ def test_missing_dependency_is_lazy_and_never_creates_a_fallback_analyzer(monkey
     for create in (isolated.EnglishAnalyzer, BM25Index):
         with pytest.raises(RuntimeError, match=package) as error:
             create()
-        assert "python -m pip install -r requirements.txt" in str(error.value)
+        assert "python -m pip install -r agent/requirements.txt" in str(error.value)
         assert isinstance(error.value.__cause__, ImportError)
 
 

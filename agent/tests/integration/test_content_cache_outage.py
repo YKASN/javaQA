@@ -1,6 +1,6 @@
 """Real loopback connection refusal with the installed Redis client."""
 import socket
-from data_persistence import content_cache as cache
+from runtime_support import content_cache as cache
 
 
 def test_optional_cache_connection_refusal_uses_authoritative_loader(monkeypatch):

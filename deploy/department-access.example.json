@@ -1,0 +1,12 @@
+{
+  "site": "example.atlassian.net",
+  "departments": {
+    "RAG": {"space_key": "RAG", "space_id": "1867781"},
+    "raws": {"space_key": "raws", "space_id": "REPLACE_WITH_CONFIRMED_SPACE_ID"}
+  },
+  "users": {
+    "example-rag-employee": {"role": "employee", "department": "RAG"},
+    "example-raws-employee": {"role": "employee", "department": "raws"},
+    "example-supervisor": {"role": "supervisor"}
+  }
+}

@@ -118,60 +118,15 @@ def prepare_reviewed_case(case: dict, documents: Path, *, token_counter=None, ma
                                      max_context_chars=max_context_chars)[0]
 
 
-def check_acl_denial(permissions, user_id: str, doc_id: str, output: Path) -> dict:
-    """Downscope a marked disposable SQLite copy, restoring it in finally.
-
-    The positive actor/native binding and the live database are never modified.
-    A real existing document is denied by local ACL, not by question scope.
-    """
-    from agent.service.permission_service import PermissionService
+def check_acl_denial(permissions, user_id, doc_id, output):
+    """Read an explicitly denied Java fixture; never mutate business databases."""
     if not permissions.source_provider._load(doc_id):
-        raise ValueError("forbidden_document_must_exist")
-    if doc_id not in permissions.get_accessible_doc_ids_strict(user_id, doc_ids=[doc_id]):
-        raise ValueError("negative_fixture_requires_verified_existing_source")
-    path = output / "acl-denied.sqlite"
-    fixture = sqlite3.connect(path)
-    snapshot = sqlite3.connect(":memory:")
-    original = sqlite3.connect(f"file:{Path(permissions.db_path).as_posix()}?mode=ro", uri=True)
-    try:
-        original.backup(fixture)
-    finally:
-        original.close()
-    fixture.execute("CREATE TABLE claim_eval_disposable_fixture (marker TEXT)")
-    fixture.execute("INSERT INTO claim_eval_disposable_fixture VALUES ('disposable')")
-    fixture.commit()
-    fixture.backup(snapshot)
-    baseline = "\n".join(fixture.iterdump())
-    denied = False
-    try:
-        owner = fixture.execute("SELECT id FROM users WHERE id != ? LIMIT 1", (user_id,)).fetchone()
-        files = fixture.execute("SELECT id FROM files WHERE doc_id=?", (doc_id,)).fetchall()
-        if not files:
-            raise ValueError("acl_fixture_requires_existing_file")
-        if not owner:
-            owner = ("claim-eval-disposable-owner",)
-            fixture.execute("""INSERT INTO users
-                (id,email,name,avatar,username,provider,provider_id,created_at,role,disabled)
-                VALUES (?,?,?,?,?,?,?,?,?,?)""", (owner[0], "claim-eval@example.invalid",
-                "Disposable ACL Owner", "", owner[0], "fixture", owner[0], int(time.time()), "user", 0))
-        fixture.execute("UPDATE users SET role='user' WHERE id=?", (user_id,))
-        fixture.execute("UPDATE files SET user_id=?, visibility='private' WHERE doc_id=?", (owner[0], doc_id))
-        for file_id, in files:
-            fixture.execute("DELETE FROM file_permissions WHERE file_id=?", (file_id,))
-        fixture.commit()
-        probe = PermissionService(str(path), source_provider=permissions.source_provider)
-        denied = probe.get_accessible_doc_ids_strict(user_id, doc_ids=[doc_id]) == []
-        if not denied:
-            raise ValueError("acl_negative_not_denied")
-    finally:
-        snapshot.backup(fixture)
-        restored = baseline == "\n".join(fixture.iterdump())
-        fixture.close()
-        snapshot.close()
-        if not restored:
-            raise ValueError("acl_fixture_restore_failed")
-    return {"forbidden_doc_id": doc_id, "local_acl_denied": denied,
-            "disposable_copy_restored": restored, "live_database_modified": False}
+        raise ValueError("acl_fixture_requires_existing_file")
+    result = permissions.authority.access(user_id, [doc_id])
+    if result["allowed_doc_ids"]:
+        raise ValueError("acl_negative_not_denied")
+    return {"forbidden_doc_id": doc_id, "local_acl_denied": True,
+            "live_database_modified": False}
 
 
 def summarize(rows: list[dict]) -> dict:
@@ -210,7 +165,7 @@ def process_memory_mb() -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    for key in ("dataset", "documents", "permission-db", "model-dir", "output"):
+    for key in ("dataset", "documents", "model-dir", "output"):
         parser.add_argument("--"+key, type=Path, required=True)
     parser.add_argument("--dataset-sha256", required=True)
     parser.add_argument("--split", nargs="+", choices=["dev", "holdout", "regression"], required=True)
@@ -238,7 +193,7 @@ def main() -> None:
         raise ValueError("empty_case_selection")
     from agent.service.permission_service import PermissionService
     from agent.service.source_access import SourceAccessProvider
-    permissions = PermissionService(str(args.permission_db), source_provider=SourceAccessProvider(
+    permissions = PermissionService(source_provider=SourceAccessProvider(
         documents_dir=args.documents, mode="native"))
     verify_sources(cases, args.documents, permissions, args.user_id)
     args.output.mkdir(parents=True)
